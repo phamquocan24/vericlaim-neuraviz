@@ -1,0 +1,50 @@
+1
+00:00:00,000 --> 00:00:14,000
+Even one of the most cited papers in AI history — Attention Is All You Need —
+has a numeric discrepancy between its prose and its experimental table.
+
+2
+00:00:14,500 --> 00:00:30,000
+Section 6.1 states 41.0 BLEU, while Table 2 reports 41.8.
+Peer reviewers verify hundreds of numbers like this by hand,
+while pure LLMs often hallucinate cells or miscalculate percentage points.
+
+3
+00:00:30,500 --> 00:00:52,000
+VeriClaim is an evidence-verification architecture with a deterministic canonical evidence layer.
+Directly alongside arXiv in Chrome's Side Panel, one click auto-resolves the abstract to PDF,
+parses every table into a cell-level canonical grid, and streams real-time audit progress.
+
+4
+00:00:52,500 --> 00:01:15,000
+Every verdict is traceable to verified table coordinates.
+Let's inspect a Supported claim: clicking jumps directly to Page 8,
+highlighting verified cell [11, 1] = 28.4 and Python's exact delta check (+2.04 BLEU > 2.0).
+
+5
+00:01:15,500 --> 00:01:45,000
+Now look at the Contradicted claim: 41.0 in prose versus 41.8 in Table 2.
+Python confirms the mismatch beyond rounding tolerance, and VeriClaim displays a
+Human Review Required banner — never accusing misconduct.
+
+6
+00:01:45,500 --> 00:02:05,000
+When evidence is absent from all tables, or lives only in charts,
+VeriClaim safely abstains as Insufficient Evidence rather than guessing.
+
+7
+00:02:05,500 --> 00:02:45,000
+VeriClaim also supports HTML5 and DOCX with an XSS-safe Canonical Reader,
+Quick Scan and Deep Audit modes, multi-device responsive UI,
+10+ pre-LLM guardrails blocking non-tabular files and SSRF,
+and one-click Clear that deletes temporary manuscripts from disk.
+
+8
+00:02:45,500 --> 00:03:25,000
+To prove where deterministic verification beats raw LLMs, we built a Fair 3-Way Ablation
+on a locked, human-verified Two-Slice Holdout using identical claims, documents, and locked Gemini model —
+comparing Pure LLM, LLM + Docling Tables, and VeriClaim Full on Evidence Attribution Accuracy and False-Contradiction Rate.
+
+9
+00:03:25,500 --> 00:03:45,000
+VeriClaim: transparent, evidence-grounded scientific auditing built to assist — never replace — human reviewers.

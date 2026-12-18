@@ -9,39 +9,39 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
+<body class="bg-slate-50 text-slate-800 h-[100dvh] flex flex-col overflow-hidden">
 
-  <!-- Header -->
-  <header class="bg-slate-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow">
-    <div class="flex items-center gap-3">
-      <img src="/static/logo.svg" alt="VeriClaim Logo" class="w-7 h-7 rounded-md shadow-sm" />
-      <span class="bg-emerald-500 text-slate-950 font-bold px-2.5 py-0.5 rounded text-sm tracking-tight">VeriClaim</span>
-      <span class="text-sm text-slate-300 hidden md:inline">Evidence-Grounded Scientific Claim Auditor (PoC)</span>
+  <!-- Header (Responsive across Mobile, Tablet, Desktop) -->
+  <header class="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shadow shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="/static/logo.svg" alt="VeriClaim Logo" class="w-7 h-7 rounded-md shadow-sm shrink-0" />
+      <span class="bg-emerald-500 text-slate-950 font-bold px-2.5 py-0.5 rounded text-sm tracking-tight shrink-0">VeriClaim</span>
+      <span class="text-xs sm:text-sm text-slate-300 hidden lg:inline truncate">Evidence-Grounded Scientific Claim Auditor (PoC)</span>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
       <input id="fileInput" type="file" accept=".pdf,.docx,.html,.htm" onchange="resetAuditUI(false)"
-        class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer" />
+        class="text-xs text-slate-300 max-w-full sm:max-w-[210px] file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer" />
       <select id="auditModeSelect" title="Select claim extraction depth"
-        class="bg-slate-800 border border-slate-600 text-slate-200 text-xs px-2 py-1.5 rounded focus:outline-none focus:border-emerald-400">
+        class="bg-slate-800 border border-slate-600 text-slate-200 text-xs px-2 py-1.5 rounded min-h-[32px] focus:outline-none focus:border-emerald-400">
         <option value="quick">Quick Scan (8–12)</option>
         <option value="deep">Deep Audit (Sections)</option>
       </select>
       <button id="toggleCustomBtn" onclick="toggleCustomClaims()"
-        class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs px-3 py-1.5 rounded" title="Optionally specify custom claims to test">
+        class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs px-2.5 sm:px-3 py-1.5 rounded min-h-[32px]" title="Optionally specify custom claims to test">
         Custom Claims
       </button>
       <button id="auditBtn" onclick="uploadAndAudit()"
-        class="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold px-4 py-1.5 rounded">
+        class="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold px-3.5 sm:px-4 py-1.5 rounded min-h-[32px]">
         Run Audit
       </button>
       <button id="clearBtn" onclick="resetAuditUI(true)"
-        class="bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white text-xs px-3 py-1.5 rounded transition" title="Clear current session and remove temporary file">
+        class="bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white text-xs px-2.5 sm:px-3 py-1.5 rounded min-h-[32px] transition" title="Clear current session and remove temporary file">
         Clear
       </button>
       <button id="exportMdBtn" onclick="exportMarkdown()"
-        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded">Export MD</button>
+        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 sm:px-3 py-1.5 rounded min-h-[32px]">Export MD</button>
       <button id="exportJsonBtn" onclick="exportJSON()"
-        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded">Export JSON</button>
+        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-2.5 sm:px-3 py-1.5 rounded min-h-[32px]">Export JSON</button>
     </div>
   </header>
 
@@ -62,44 +62,51 @@
   </div>
 
   <!-- Stats Bar -->
-  <div id="statsBar" class="hidden bg-white border-b px-5 py-2 flex flex-wrap items-center gap-3 text-xs">
-    <span id="statMeta" class="text-slate-500 font-medium"></span>
+  <div id="statsBar" class="hidden bg-white border-b px-3 sm:px-5 py-2 flex flex-wrap items-center gap-2 sm:gap-3 text-xs shrink-0">
+    <span id="statMeta" class="text-slate-500 font-medium break-words"></span>
     <span id="statSup" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold"></span>
     <span id="statCon" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold"></span>
     <span id="statWeak" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold"></span>
     <span id="statIns" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold"></span>
-    <span id="statVal" class="ml-auto text-[11px] text-slate-500 font-mono"></span>
+    <span id="statVal" class="sm:ml-auto text-[11px] text-slate-500 font-mono"></span>
   </div>
 
-  <!-- Main Split View (always 50/50 left Document/Tables, right Claims) -->
-  <main class="flex-1 flex flex-row overflow-hidden min-h-0">
+  <!-- Mobile View Switcher (< 768px only; Desktop >= 768px keeps 50/50 split) -->
+  <nav id="mobileViewNav" class="md:hidden bg-slate-100 border-b px-3 py-1.5 flex items-center gap-1.5 text-xs shrink-0">
+    <button onclick="switchMobilePane('claims')" id="mobTabClaims" class="flex-1 py-1.5 rounded bg-slate-900 text-white font-semibold">Claims</button>
+    <button onclick="switchMobilePane('pdf')" id="mobTabPdf" class="flex-1 py-1.5 rounded bg-white text-slate-700 border font-medium">Document</button>
+    <button onclick="switchMobilePane('tables')" id="mobTabTables" class="flex-1 py-1.5 rounded bg-white text-slate-700 border font-medium">Tables</button>
+  </nav>
+
+  <!-- Main Split View (Desktop/Tablet >= 768px: 50/50 side-by-side; Mobile < 768px: full-width active tab) -->
+  <main class="flex-1 flex flex-col md:flex-row overflow-hidden min-h-0">
     <!-- Left Pane: PDF Viewer / Parsed Tables -->
-    <section class="w-1/2 h-full border-r bg-slate-200 flex flex-col min-h-0 min-w-0">
+    <section id="leftPane" class="hidden md:flex w-full md:w-1/2 h-full md:border-r bg-slate-200 flex-col min-h-0 min-w-0">
       <div class="bg-white border-b px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
         <div class="flex gap-1.5 shrink-0">
           <button onclick="switchLeftTab('pdf')" id="tabPdf" class="px-2.5 py-1 rounded bg-slate-900 text-white font-medium whitespace-nowrap">Document View</button>
           <button onclick="switchLeftTab('tables')" id="tabTables" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap">Parsed Tables</button>
         </div>
         <div id="pdfControls" class="flex items-center gap-1.5 shrink-0">
-          <button onclick="adjustZoom(-0.15)" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom out">&minus;</button>
-          <button onclick="resetZoomFit()" id="zoomIndicator" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono text-[11px]" title="Fit to width">Fit</button>
-          <button onclick="adjustZoom(0.15)" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom in">+</button>
+          <button onclick="adjustZoom(-0.15)" class="px-2 py-1 sm:px-1.5 sm:py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom out">&minus;</button>
+          <button onclick="resetZoomFit()" id="zoomIndicator" class="px-2 py-1 sm:px-1.5 sm:py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono text-[11px]" title="Fit to width">Fit</button>
+          <button onclick="adjustZoom(0.15)" class="px-2 py-1 sm:px-1.5 sm:py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom in">+</button>
           <span class="text-slate-300">|</span>
-          <button onclick="changePage(-1)" class="px-2 py-0.5 bg-slate-100 rounded hover:bg-slate-200">Prev</button>
+          <button onclick="changePage(-1)" class="px-2 py-1 sm:py-0.5 bg-slate-100 rounded hover:bg-slate-200">Prev</button>
           <span id="pageIndicator" class="font-mono text-[11px] whitespace-nowrap">Page - / -</span>
-          <button onclick="changePage(1)" class="px-2 py-0.5 bg-slate-100 rounded hover:bg-slate-200">Next</button>
+          <button onclick="changePage(1)" class="px-2 py-1 sm:py-0.5 bg-slate-100 rounded hover:bg-slate-200">Next</button>
         </div>
       </div>
 
       <div id="pdfContainer" class="flex-1 overflow-auto p-3 min-h-0">
         <canvas id="pdfCanvas" class="block mx-auto shadow-lg bg-white"></canvas>
-        <div id="docTextPreview" class="hidden max-w-3xl mx-auto bg-white rounded-lg shadow border p-5 space-y-4 text-slate-800"></div>
+        <div id="docTextPreview" class="hidden max-w-3xl mx-auto bg-white rounded-lg shadow border p-4 sm:p-5 space-y-4 text-slate-800"></div>
       </div>
       <div id="tablesContainer" class="hidden flex-1 overflow-auto p-3 space-y-4 bg-slate-50 text-xs min-h-0"></div>
     </section>
 
     <!-- Right Pane: Claim -> Evidence -> Verdict Cards -->
-    <section class="w-1/2 h-full overflow-auto p-4 space-y-3 bg-slate-50 min-h-0 min-w-0" id="claimsContainer">
+    <section class="w-full md:w-1/2 h-full overflow-auto p-3 sm:p-4 space-y-3 bg-slate-50 min-h-0 min-w-0" id="claimsContainer">
       <div class="text-center text-slate-400 mt-20 text-sm max-w-md mx-auto">
         <p class="font-semibold text-slate-600 mb-1">Claim &rarr; Evidence &rarr; Verdict</p>
         <p>Upload a scientific paper (PDF, DOCX, or HTML) and click <b>Run Audit</b> to inspect evidence-grounded claim verification.</p>
@@ -151,15 +158,38 @@
       document.getElementById('customClaimsBar').classList.toggle('hidden');
     }
 
+    function switchMobilePane(pane) {
+      const left = document.getElementById('leftPane');
+      const right = document.getElementById('claimsContainer');
+      const activeCls = 'flex-1 py-1.5 rounded bg-slate-900 text-white font-semibold';
+      const idleCls = 'flex-1 py-1.5 rounded bg-white text-slate-700 border font-medium';
+
+      document.getElementById('mobTabClaims').className = pane === 'claims' ? activeCls : idleCls;
+      document.getElementById('mobTabPdf').className = pane === 'pdf' ? activeCls : idleCls;
+      document.getElementById('mobTabTables').className = pane === 'tables' ? activeCls : idleCls;
+
+      if (pane === 'claims') {
+        left.classList.add('hidden');
+        left.classList.remove('flex');
+        right.classList.remove('hidden');
+      } else {
+        left.classList.remove('hidden');
+        left.classList.add('flex');
+        right.classList.add('hidden');
+        switchLeftTab(pane);
+        if (pane === 'pdf' && pdfDoc) renderPage(currentPage);
+      }
+    }
+
     function switchLeftTab(tab) {
       document.getElementById('pdfContainer').classList.toggle('hidden', tab !== 'pdf');
       document.getElementById('tablesContainer').classList.toggle('hidden', tab !== 'tables');
       document.getElementById('tabPdf').className = tab === 'pdf'
-        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium'
-        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium';
+        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium whitespace-nowrap'
+        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap';
       document.getElementById('tabTables').className = tab === 'tables'
-        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium'
-        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium';
+        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium whitespace-nowrap'
+        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap';
     }
 
     async function renderPage(num) {
@@ -232,6 +262,7 @@
     }
 
     function jumpToEvidence(pageNo, tableId) {
+      if (window.innerWidth < 768) switchMobilePane(pdfDoc && pageNo ? 'pdf' : 'tables');
       if (pdfDoc && pageNo) {
         switchLeftTab('pdf');
         renderPage(pageNo);
@@ -241,6 +272,7 @@
     }
 
     function jumpToTable(tableId) {
+      if (window.innerWidth < 768) switchMobilePane('tables');
       switchLeftTab('tables');
       const el = document.getElementById(`table-card-${tableId.replace(/\s+/g, '-')}`);
       if (el) {

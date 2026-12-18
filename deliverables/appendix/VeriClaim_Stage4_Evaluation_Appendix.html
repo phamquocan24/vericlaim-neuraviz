@@ -1,28 +1,94 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><title>VeriClaim Stage 4 Evaluation Appendix</title><style>
-body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.55; max-width: 920px; margin: 0 auto; padding: 32px; }
-h1 { font-size: 26px; border-bottom: 3px solid #10b981; padding-bottom: 8px; margin-bottom: 16px; }
-h2 { font-size: 18px; color: #0f172a; margin-top: 26px; border-left: 4px solid #10b981; padding-left: 10px; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
-th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
-th { background: #f1f5f9; font-weight: 700; }
-.badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
-.warn { background: #fffbeb; border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 12px 0; }
-img.plot { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; margin: 10px 0; }
-.slide { page-break-after: always; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; margin-bottom: 24px; min-height: 460px; }
-@media print { .slide { border: none; min-height: 0; } }
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VeriClaim — Stage 4 Evaluation &amp; Reproducibility Appendix</title><style>
+@page { size: A4 portrait; margin: 16mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.52; font-size: 10.5pt; margin: 0; padding: 0; }
+.cover { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; padding: 26px 28px; border-radius: 10px; margin-bottom: 18px; }
+.cover h1 { margin: 0 0 6px 0; font-size: 22pt; border: none; padding: 0; color: #ffffff; }
+.cover .sub { color: #94a3b8; font-size: 11pt; margin: 0 0 12px 0; }
+.cover .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 8.8pt; color: #cbd5e1; }
+.cover .pill { background: rgba(16, 185, 129, 0.18); border: 1px solid #34d399; color: #6ee7b7; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+h2 { font-size: 13.5pt; color: #0f172a; margin: 20px 0 8px 0; border-left: 4px solid #10b981; padding-left: 10px; page-break-after: avoid; }
+h3 { font-size: 11pt; color: #1e293b; margin: 14px 0 6px 0; page-break-after: avoid; }
+p { margin: 0 0 8px 0; text-align: left; }
+ul, ol { margin: 4px 0 10px 0; padding-left: 20px; }
+li { margin-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 8.8pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+.callout { background: #f0fdf4; border-left: 4px solid #10b981; padding: 9px 12px; border-radius: 4px; font-size: 9.5pt; margin: 10px 0; }
+.warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; padding: 9px 12px; border-radius: 4px; font-size: 9.2pt; margin: 10px 0; color: #78350f; }
+.arch-box { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, Consolas, monospace; font-size: 8.5pt; padding: 12px 14px; border-radius: 6px; white-space: pre; overflow-x: hidden; margin: 10px 0; }
+.fig { margin: 12px 0; page-break-inside: avoid; text-align: center; }
+.fig img { max-width: 100%; max-height: 290px; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+.fig-cap { font-size: 8.5pt; color: #475569; margin-top: 5px; font-style: italic; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff; page-break-inside: avoid; }
+.card h4 { margin: 0 0 5px 0; font-size: 10pt; color: #0f172a; }
+code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: ui-monospace, Consolas, monospace; font-size: 8.8pt; }
+pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 8.2pt; overflow-x: hidden; white-space: pre-wrap; }
+.pb { page-break-before: always; }
 </style></head><body>
-<h1>VeriClaim — Evaluation &amp; Reproducibility Appendix</h1>
-<div class='warn'><b>Status:</b> Template built cleanly — awaiting final locked human-verified holdout run (<code>ablation_results.json</code>). No metrics are fabricated.</div>
-<h2>1. Reproducibility Commands</h2>
-<pre>
-pytest -v
-python -m benchmark.validate_dataset --file benchmark/data/ground_truth_holdout_locked.json --require-verified --check-lock
-python -m benchmark.run_benchmark --ground-truth benchmark/data/ground_truth_holdout_locked.json --fixtures-dir benchmark/papers
-python -m benchmark.analyze_errors
-python -m benchmark.make_plots
-</pre>
-<h2>2. Summary Metrics</h2>
-<table><thead><tr><th>Configuration</th><th>Evidence Attribution Acc ↑</th><th>Grounding Prec ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid ↓</th><th>Abstention Prec ↑</th><th>Macro-F1 ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Raw Text)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>B — LLM + Docling Tables</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>C — VeriClaim Full (Deterministic Verifier)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr></tbody></table>
-<h2>3. E1–E10 Error Taxonomy</h2>
-<p>Populated automatically via <code>benchmark/analyze_errors.py</code> after the locked holdout run.</p>
+
+<div class="cover">
+  <span class="pill">NeuraViz AI Challenge 2026–27 · Supporting Document</span>
+  <h1>VeriClaim — Evaluation &amp; Reproducibility Appendix</h1>
+  <p class="sub">Annotation Protocol, Open-Access Dataset Manifest, Automated Test Matrix &amp; Reproducibility Commands</p>
+</div>
+
+<h2>1. Ground-Truth Annotation Protocol (Anti-Bias Lock)</h2>
+<ul>
+  <li><b>Blind Annotation &amp; SHA-256 Lock:</b> All Holdout labels are reviewed by a human via <code>benchmark/annotate_cli.py</code> (with built-in stopwatch for <code>human_audit_time_sec</code>) and locked with a <code>.sha256</code> hash before running Config A, B, or C.</li>
+  <li><b>Table-Only Ground Truth:</b> Claims backed solely by prose setup or figures/charts are labeled <code>INSUFFICIENT_EVIDENCE</code> with <code>expected_cells: []</code>.</li>
+  <li><b>Two-Slice Composition:</b> Slice 1 (~60% Natural Wild: verbatim Abstract/Results quantitative sentences) + Slice 2 (~40% Peer-Review Stress: minimal 1-parameter perturbations, pp/% traps, out-of-table abstention traps).</li>
+</ul>
+
+<h2>2. Open-Access Dataset Manifest (16 Candidate Papers · 3 Domains &times; 3 Formats)</h2>
+<p>All DOCX items are programmatically converted from open-access arXiv HTML5 sources via <code>benchmark/fetch_papers.py</code> and disclosed below. Synthetic fixtures in <code>sample test/</code> are strictly excluded from the Main Holdout.</p>
+<table><thead><tr><th>Document ID</th><th>Title</th><th>Domain</th><th>Format</th><th>Provenance / Conversion Disclosure</th></tr></thead><tbody><tr><td><code>arxiv_1706_03762</code></td><td>Attention Is All You Need</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2106_09685</code></td><td>LoRA: Low-Rank Adaptation of Large Language Models</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_1810_04805</code></td><td>BERT: Pre-training of Deep Bidirectional Transformers</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2005_11401</code></td><td>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2305_18290</code></td><td>Direct Preference Optimization (DPO)</td><td>AI_ML</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2402_03300</code></td><td>DeepSeekMath: Pushing the Limits of Mathematical Reasoning</td><td>AI_ML</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2003_08271</code></td><td>PubMedBERT: Domain-Specific Language Model Pretraining for Biomedical NLP</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_1901_08746</code></td><td>BioBERT: Pre-trained Biomedical Language Representation Model</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2212_13138</code></td><td>Large Language Models Encode Clinical Knowledge (Med-PaLM)</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2402_10373</code></td><td>BioMistral: Open-Source Pretrained LLMs for Medical Domains</td><td>Biomedical</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2311_16452</code></td><td>MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning</td><td>Biomedical</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_1908_10063</code></td><td>FinBERT: Financial Sentiment Analysis with Pre-trained Language Models</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2303_17564</code></td><td>BloombergGPT: A Large Language Model for Finance</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2306_06031</code></td><td>FinGPT: Open-Source Financial Large Language Models</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2402_12659</code></td><td>FinBen: A Holistic Financial Benchmark for Large Language Models</td><td>Finance_Economics</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2311_10723</code></td><td>DocFinQA: A Long-Context Financial Reasoning Dataset</td><td>Finance_Economics</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr></tbody></table>
+
+<div class="pb"></div>
+<h2>3. Automated Regression Test Matrix (36 / 36 Passing)</h2>
+<table>
+  <thead><tr><th>Test Module</th><th>Count</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td><code>tests/test_verifier.py</code></td><td>7</td><td>Cell provenance, markdown/footnote stripping, page correction, hallucination downgrade, absolute numeric override, <code>pp</code> vs <code>%</code>, scientific notation repair &amp; parsing</td></tr>
+    <tr><td><code>tests/test_verifier_v2.py</code></td><td>6</td><td>Duplicate-cell ambiguity abstention, layered table retrieval, inequalities (<code>gt/lt/ge/le/approx</code>), <code>&plusmn;</code> uncertainty &amp; negative delta, missing-token rejection, author-protection override</td></tr>
+    <tr><td><code>tests/test_app.py</code></td><td>11</td><td>Health secret non-leakage, unsupported format (415), corrupt PDF (400), path traversal, SSRF &amp; arXiv/OpenReview auto-resolve, <code>LOW_TEXT_QUALITY</code>, <code>NO_TABLES_FOUND</code>, <code>NON_RESEARCH_DOCUMENT</code> + force override, NDJSON stream, <code>DELETE /api/cleanup</code></td></tr>
+    <tr><td><code>tests/test_security_regression.py</code></td><td>4</td><td>Prompt-injection downgrade verification, XSS escaping &amp; Responsible AI banners in UI, SSRF scheme/IP blocks, security fixture integrity</td></tr>
+    <tr><td><code>tests/test_formats.py</code></td><td>5</td><td>Docling HTML &amp; DOCX parity + Render Free <code>lite</code> booktabs parser across PDF (<code>28.4</code>/<code>41.8</code> verified), HTML, and DOCX</td></tr>
+    <tr><td><code>tests/test_benchmark_metrics.py</code></td><td>3</td><td>Hand-computed Macro-F1, Evidence Attribution Accuracy, False-Contradiction Rate, SHA-256 lock-hash tamper detection, end-to-end <code>--dry-run</code></td></tr>
+  </tbody>
+</table>
+
+<h2>4. Fair 3-Way Ablation Summary</h2>
+<table><thead><tr><th>Configuration</th><th>Evidence Attribution Acc ↑</th><th>Grounding Prec ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid ↓</th><th>Abstention Prec ↑</th><th>Macro-F1 (95% CI) ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Raw Prose Text)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>B — LLM + Docling Canonical Tables</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr class='highlight-row'><td><b>C — VeriClaim Full (Retrieval + Cell & Python Verifier)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr></tbody></table>
+
+<h2>5. Exact Reproducibility Commands</h2>
+<pre># 1. Run full 36-test automated regression suite
+.\.venv\Scripts\python.exe -m pytest -v
+
+# 2. Fetch open-access papers &amp; generate DRAFT_UNVERIFIED candidates
+.\.venv\Scripts\python.exe -m benchmark.fetch_papers
+.\.venv\Scripts\python.exe -m benchmark.draft_annotations
+
+# 3. Human verification with stopwatch -&gt; HUMAN_VERIFIED
+.\.venv\Scripts\python.exe -m benchmark.annotate_cli --input benchmark/data/draft_annotations.json --annotator ANNOTATOR_ID
+
+# 4. Create deterministic 50/50 Dev-Val &amp; SHA-256 Locked Holdout
+.\.venv\Scripts\python.exe -m benchmark.lock_split --input benchmark/data/draft_annotations.json --out-dir benchmark/data --seed 42
+
+# 5. Validate locked Holdout &amp; run Fair 3-Way Ablation ONCE (locked gemini-3.5-flash-lite, temp=0.0)
+.\.venv\Scripts\python.exe -m benchmark.validate_dataset --file benchmark/data/ground_truth_holdout_locked.json --require-verified --check-lock
+.\.venv\Scripts\python.exe -m benchmark.run_benchmark --ground-truth benchmark/data/ground_truth_holdout_locked.json --fixtures-dir benchmark/papers
+
+# 6. Classify E1-E10 errors, generate 4 plots &amp; rebuild all 3 Stage 4 PDFs (&lt; 20 MB combined)
+.\.venv\Scripts\python.exe -m benchmark.analyze_errors
+.\.venv\Scripts\python.exe -m benchmark.make_plots
+.\.venv\Scripts\python.exe deliverablesuild_deliverables.py --pdf
+.\.venv\Scripts\python.exe deliverables\check_summary_length.py</pre>
+
 </body></html>

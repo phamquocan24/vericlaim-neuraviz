@@ -63,6 +63,9 @@ def test_ui_html_contains_xss_escaping_and_responsible_ai_banner():
     assert "Human Review Required:" in html
     assert "not an automated accusation of misconduct" in html
     assert "Safe Abstention Policy (Strategy A)" in html
+    assert 'id="mobileViewNav"' in html
+    assert "function switchMobilePane(" in html
+    assert "md:w-1/2" in html
 
 
 def test_ssrf_blocks_private_and_non_http_schemes():

@@ -258,3 +258,20 @@ def test_author_protection_overrides_false_contradiction():
     )
     assert audit.verdict == "INSUFFICIENT_EVIDENCE"
     assert audit.validation_status == "OVERRIDDEN_FALSE_CONTRADICTION"
+
+
+def test_deep_audit_prioritizes_quantitative_results_over_background():
+    from pipeline import _score_section_for_deep_audit
+    from schemas import DocumentSection
+
+    intro = DocumentSection(
+        heading="Page 2",
+        text="Recurrent neural networks factor computation along symbol positions of the input and output sequences.",
+        priority=1,
+    )
+    results = DocumentSection(
+        heading="Page 8",
+        text="Table 2 shows Transformer (big) achieves 28.4 BLEU on EN-DE and 41.8 BLEU on EN-FR, improving by 2.04 BLEU.",
+        priority=1,
+    )
+    assert _score_section_for_deep_audit(results) > _score_section_for_deep_audit(intro)
