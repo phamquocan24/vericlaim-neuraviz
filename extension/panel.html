@@ -59,6 +59,36 @@
     }
     .scan-btn:hover { background: #34d399; }
     .scan-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cfg-btn {
+      background: #334155;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .cfg-btn:hover { background: #475569; color: #fff; }
+    .server-bar {
+      display: none;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 6px 10px;
+      gap: 6px;
+      align-items: center;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .server-bar input {
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      color: #f8fafc;
+      padding: 4px 7px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+    }
     .guardrail-bar {
       display: none;
       background: #451a03;
@@ -94,6 +124,12 @@
     <span id="tabUrl" class="url-box">Detecting active tab...</span>
     <span id="resolvedBadge" class="pill">Auto-PDF</span>
     <button id="scanTabBtn" class="scan-btn" disabled>Scan Current Paper</button>
+    <button id="serverCfgBtn" class="cfg-btn" title="Configure VeriClaim Backend URL (Local or Render)">&#9881;</button>
+  </div>
+  <div id="serverBar" class="server-bar">
+    <span>Server:</span>
+    <input id="serverUrlInput" type="url" placeholder="https://vericlaim-auditor.onrender.com" />
+    <button id="saveServerBtn" class="scan-btn">Save</button>
   </div>
   <div id="progressTrack" class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
   <div id="guardrailNotice" class="guardrail-bar"></div>

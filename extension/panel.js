@@ -167,19 +167,48 @@ async function refreshActiveTab() {
   }
 }
 
+const DEFAULT_BACKEND_URL = "http://127.0.0.1:8000";
+let backendOrigin = (localStorage.getItem("vericlaim_backend_url") || DEFAULT_BACKEND_URL).replace(/\/+$/, "");
 let isAuditRunning = false;
+
+function applyBackendUrl(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return;
+    backendOrigin = u.origin;
+    localStorage.setItem("vericlaim_backend_url", backendOrigin);
+    document.getElementById("appFrame").src = backendOrigin;
+    document.getElementById("serverUrlInput").value = backendOrigin;
+  } catch (_) {}
+}
+
+document.getElementById("serverUrlInput").value = backendOrigin;
+if (backendOrigin !== DEFAULT_BACKEND_URL) {
+  document.getElementById("appFrame").src = backendOrigin;
+}
+
+document.getElementById("serverCfgBtn").addEventListener("click", () => {
+  const bar = document.getElementById("serverBar");
+  bar.style.display = bar.style.display === "flex" ? "none" : "flex";
+});
+
+document.getElementById("saveServerBtn").addEventListener("click", () => {
+  const val = document.getElementById("serverUrlInput").value.trim();
+  if (val) applyBackendUrl(val);
+  document.getElementById("serverBar").style.display = "none";
+});
 
 document.getElementById("scanTabBtn").addEventListener("click", () => {
   if (!resolvedTargetUrl || isAuditRunning) return;
   const frame = document.getElementById("appFrame");
   frame.contentWindow.postMessage(
     { type: "VERICLAIM_AUDIT_URL", url: resolvedTargetUrl },
-    "http://127.0.0.1:8000"
+    backendOrigin
   );
 });
 
 window.addEventListener("message", (event) => {
-  if (event.origin !== "http://127.0.0.1:8000") return;
+  if (event.origin !== backendOrigin) return;
   if (!event.data || event.data.type !== "VERICLAIM_PROGRESS") return;
 
   const track = document.getElementById("progressTrack");

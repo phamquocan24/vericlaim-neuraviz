@@ -1,0 +1,28 @@
+# Secrets — NEVER include in Docker image
+gemini_key.txt
+.env
+.env.*
+*.key
+
+# Git & virtual environments
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime & heavy offline benchmark artifacts
+uploads/
+benchmark/papers/
+benchmark/cache/
+artifacts/
+sample test/
+deliverables/
+tests/
+docs/
+extension/
+*.log
+*.pdf.json
+*.pdf.md

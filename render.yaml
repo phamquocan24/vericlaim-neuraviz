@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vericlaim-auditor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard # Recommended (>= 2 GB RAM) because Docling loads PyTorch layout & table models
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Set securely in Render Dashboard — NEVER commit secrets
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: HF_HUB_DISABLE_SYMLINKS_WARNING
+        value: "1"
