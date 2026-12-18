@@ -29,6 +29,7 @@ from guardrails import (
     GuardrailError,
     precheck_uploaded_file,
 )
+from parser import get_active_parser_backend
 from pipeline import run_audit
 
 logging.basicConfig(
@@ -282,6 +283,7 @@ def health_check():
         "llm_configured": gemini_ready or openai_ready,
         "provider": "gemini" if gemini_ready else ("openai" if openai_ready else "none"),
         "model": os.getenv("LLM_MODEL", DEFAULT_GEMINI_MODEL if gemini_ready else "gpt-4o-mini"),
+        "parser_backend": get_active_parser_backend(),
     }
 
 

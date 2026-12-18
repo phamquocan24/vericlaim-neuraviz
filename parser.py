@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import re
 import threading
 import time
@@ -294,16 +295,207 @@ def _file_sha256(file_path: str) -> str:
     return h.hexdigest()
 
 
-def parse_document_canonical(file_path: str) -> CanonicalDocument:
-    """Parse PDF/DOCX/HTML via Docling into a CanonicalDocument with cell-level provenance."""
+def _grid_to_canonical_table(
+    table_id: str,
+    page_no: int,
+    raw_rows: List[List[str]],
+    caption: Optional[str] = None,
+    bbox: Optional[BBox] = None,
+) -> Optional[CanonicalTable]:
+    """Convert a cleaned 2D list of strings into a CanonicalTable with cell-level provenance."""
+    cleaned = [
+        [repair_scientific_notation(re.sub(r"\s+", " ", (c or "")).strip()) for c in row]
+        for row in raw_rows
+        if any((c or "").strip() for c in row)
+    ]
+    if len(cleaned) < 2:
+        return None
+    num_cols = max(len(r) for r in cleaned)
+    if num_cols < 2:
+        return None
+    grid = [r + [""] * (num_cols - len(r)) for r in cleaned]
+    headers = [h if h else f"Col {i + 1}" for i, h in enumerate(grid[0])]
+    row_labels = [r[0] if r[0] else f"Row {i + 1}" for i, r in enumerate(grid)]
+
+    cells: List[TableCell] = []
+    for r_idx, row in enumerate(grid):
+        for c_idx, val in enumerate(row):
+            cells.append(
+                TableCell(
+                    row_idx=r_idx,
+                    col_idx=c_idx,
+                    row_label=row_labels[r_idx],
+                    col_label=headers[c_idx],
+                    text=val,
+                    is_column_header=(r_idx == 0),
+                    is_row_header=(c_idx == 0 and r_idx > 0),
+                )
+            )
+
+    md_lines = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join("---" for _ in headers) + " |",
+    ]
+    for row in grid[1:]:
+        md_lines.append("| " + " | ".join(row) + " |")
+
+    return CanonicalTable(
+        table_id=table_id,
+        page_no=page_no,
+        caption=caption,
+        bbox=bbox,
+        headers=headers,
+        row_labels=row_labels,
+        rows=grid,
+        cells=cells,
+        markdown="\n".join(md_lines),
+    )
+
+
+def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
+    """Low-RAM (<120 MB) canonical parser using pdfplumber (PDF), BeautifulSoup (HTML), python-docx (DOCX)."""
+    path = Path(file_path)
+    ext = path.suffix.lower()
+    tables_data: List[CanonicalTable] = []
+    text_parts: List[str] = []
+    num_pages = 1
+
+    if ext == ".pdf":
+        import pdfplumber
+
+        with pdfplumber.open(str(path)) as pdf:
+            num_pages = max(1, len(pdf.pages))
+            for p_idx, page in enumerate(pdf.pages, 1):
+                page_txt = page.extract_text() or ""
+                if page_txt.strip():
+                    text_parts.append(f"## Page {p_idx}\n{page_txt.strip()}")
+
+                # Try standard line-based table extraction first, then text-aligned fallback for borderless tables
+                extracted_tables = page.extract_tables() or []
+                if not extracted_tables:
+                    extracted_tables = page.extract_tables(
+                        {"vertical_strategy": "text", "horizontal_strategy": "lines"}
+                    ) or []
+
+                for raw_tbl in extracted_tables:
+                    if not raw_tbl:
+                        continue
+                    ct = _grid_to_canonical_table(
+                        table_id=f"Table {len(tables_data) + 1}",
+                        page_no=p_idx,
+                        raw_rows=[[c or "" for c in row] for row in raw_tbl],
+                    )
+                    if ct is not None:
+                        tables_data.append(ct)
+
+    elif ext in (".html", ".htm"):
+        from bs4 import BeautifulSoup
+
+        soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
+        for tag in soup(["script", "style", "noscript"]):
+            tag.decompose()
+        for tbl in soup.find_all("table"):
+            cap_tag = tbl.find("caption")
+            cap_text = cap_tag.get_text(" ", strip=True) if cap_tag else None
+            raw_rows = [
+                [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
+                for tr in tbl.find_all("tr")
+            ]
+            ct = _grid_to_canonical_table(
+                table_id=f"Table {len(tables_data) + 1}",
+                page_no=1,
+                raw_rows=raw_rows,
+                caption=cap_text,
+            )
+            if ct is not None:
+                tables_data.append(ct)
+
+        for elem in soup.find_all(["h1", "h2", "h3", "h4", "p"]):
+            if elem.find_parent("table") is not None:
+                continue
+            txt = elem.get_text(" ", strip=True)
+            if not txt:
+                continue
+            if elem.name.startswith("h"):
+                text_parts.append(f"## {txt}")
+            else:
+                text_parts.append(txt)
+
+    elif ext == ".docx":
+        from docx import Document as DocxDocument
+
+        d = DocxDocument(str(path))
+        for para in d.paragraphs:
+            txt = para.text.strip()
+            if not txt:
+                continue
+            style_name = (para.style.name or "").lower() if para.style else ""
+            if "heading" in style_name or "title" in style_name:
+                text_parts.append(f"## {txt}")
+            else:
+                text_parts.append(txt)
+        for tbl in d.tables:
+            raw_rows = [[cell.text.strip() for cell in row.cells] for row in tbl.rows]
+            ct = _grid_to_canonical_table(
+                table_id=f"Table {len(tables_data) + 1}",
+                page_no=1,
+                raw_rows=raw_rows,
+            )
+            if ct is not None:
+                tables_data.append(ct)
+
+    full_markdown = repair_scientific_notation("\n\n".join(text_parts))
+    sections = _split_into_sections(full_markdown)
+    narrative_text = build_prioritized_narrative(sections)
+
+    return CanonicalDocument(
+        parse_time_sec=round(time.time() - t0, 2),
+        num_pages=num_pages,
+        num_tables=len(tables_data),
+        tables=tables_data,
+        sections=sections,
+        narrative_text=narrative_text,
+    )
+
+
+def get_active_parser_backend() -> str:
+    """Return 'lite' on Render Free / low-RAM or when Docling is unavailable, else 'docling'."""
+    mode = os.getenv("PARSER_BACKEND", "auto").strip().lower()
+    if mode in ("lite", "docling"):
+        return mode
+    if os.getenv("RENDER", "").strip().lower() == "true":
+        return "lite"
+    try:
+        import importlib.util
+
+        if importlib.util.find_spec("docling") is None:
+            return "lite"
+    except Exception:
+        return "lite"
+    return "docling"
+
+
+def parse_document_canonical(file_path: str, backend_override: Optional[str] = None) -> CanonicalDocument:
+    """Parse PDF/DOCX/HTML into a CanonicalDocument with cell-level provenance."""
     t0 = time.time()
-    file_hash = _file_sha256(file_path)
+    backend = backend_override or get_active_parser_backend()
+    file_hash = f"{backend}:{_file_sha256(file_path)}"
     with _parse_cache_lock:
         cached = _parse_cache.get(file_hash)
         if cached is not None:
             _parse_cache.move_to_end(file_hash)
-            logger.info("Using cached CanonicalDocument for sha256=%s", file_hash[:12])
+            logger.info("Using cached CanonicalDocument (%s) for sha256=%s", backend, file_hash[:18])
             return cached.model_copy(update={"parse_time_sec": round(time.time() - t0, 3)})
+
+    if backend == "lite":
+        logger.info("Parsing %s with low-RAM lite backend (pdfplumber/BS4/python-docx)...", Path(file_path).name)
+        canonical_doc = _parse_document_lite(file_path, t0)
+        with _parse_cache_lock:
+            _parse_cache[file_hash] = canonical_doc
+            _parse_cache.move_to_end(file_hash)
+            while len(_parse_cache) > _MAX_PARSE_CACHE:
+                _parse_cache.popitem(last=False)
+        return canonical_doc
 
     converter = get_converter()
     result = converter.convert(file_path)

@@ -198,6 +198,16 @@ document.getElementById("saveServerBtn").addEventListener("click", () => {
   document.getElementById("serverBar").style.display = "none";
 });
 
+document.getElementById("presetLocalBtn").addEventListener("click", () => {
+  applyBackendUrl("http://127.0.0.1:8000");
+  document.getElementById("serverBar").style.display = "none";
+});
+
+document.getElementById("presetRenderBtn").addEventListener("click", () => {
+  applyBackendUrl("https://vericlaim-neuraviz.onrender.com");
+  document.getElementById("serverBar").style.display = "none";
+});
+
 document.getElementById("scanTabBtn").addEventListener("click", () => {
   if (!resolvedTargetUrl || isAuditRunning) return;
   const frame = document.getElementById("appFrame");

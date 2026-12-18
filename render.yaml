@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vericlaim-auditor
+    name: vericlaim-neuraviz
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -11,5 +11,7 @@ services:
         sync: false # Set securely in Render Dashboard — NEVER commit secrets
       - key: LLM_MODEL
         value: gemini-3.5-flash-lite
+      - key: PARSER_BACKEND
+        value: lite # Low-RAM (<120 MB) canonical parser for Render Free 512 MB RAM
       - key: HF_HUB_DISABLE_SYMLINKS_WARNING
         value: "1"

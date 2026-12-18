@@ -33,3 +33,24 @@ def test_multiformat_canonical_parsing_and_gatekeeper(filename: str, min_tables:
     assert all(len(t.cells) > 0 for t in doc.tables)
     # Must pass Document Gatekeeper as research/technical documents
     check_parsed_document_guardrails(doc, force=False)
+
+
+@pytest.mark.parametrize(
+    "rel_path,min_tables",
+    [
+        ("tests/fixtures/attention_1706_03762.pdf", 2),
+        ("sample test/FinLayout_VLM_ArXiv_HTML5_Test.html", 1),
+        ("sample test/SparseTab_LLM_Test_Paper.docx", 1),
+    ],
+)
+def test_lite_parser_backend_for_render_free(rel_path: str, min_tables: int):
+    """Verify low-RAM lite parser (Render Free 512 MB) extracts canonical tables across PDF/HTML/DOCX."""
+    fpath = ROOT / rel_path
+    if not fpath.is_file():
+        pytest.skip(f"Fixture not present: {fpath}")
+
+    doc = parse_document_canonical(str(fpath), backend_override="lite")
+    assert doc.num_tables >= min_tables
+    assert len(doc.narrative_text) >= 300
+    assert all(len(t.cells) > 0 for t in doc.tables)
+    check_parsed_document_guardrails(doc, force=False)
