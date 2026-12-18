@@ -1,0 +1,381 @@
+"""Docling-based canonical document and table provenance parser."""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+import re
+import threading
+import time
+from collections import OrderedDict
+from pathlib import Path
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
+
+from schemas import BBox, CanonicalDocument, CanonicalTable, DocumentSection, TableCell
+
+if TYPE_CHECKING:
+    from docling.document_converter import DocumentConverter
+
+logger = logging.getLogger(__name__)
+
+_converter_lock = threading.Lock()
+_converter_instance: Optional["DocumentConverter"] = None
+_parse_cache_lock = threading.Lock()
+_parse_cache: "OrderedDict[str, CanonicalDocument]" = OrderedDict()
+_MAX_PARSE_CACHE = 8
+
+# Matches flattened PDF scientific notation such as "3.3 · 1018", "2.3 × 1019", "1.5 * 10-4"
+_SCI_NOTATION_RE = re.compile(
+    r"(\d+(?:\.\d+)?)\s*([·•×⋅\*])\s*10([+-]?\d{1,2})(?!\d)"
+)
+
+
+def repair_scientific_notation(text: str) -> str:
+    """Restore missing '^' in PDF-flattened scientific notation (e.g. '3.3 · 1018' -> '3.3 · 10^18')."""
+    if not text:
+        return text
+    return _SCI_NOTATION_RE.sub(r"\1 \2 10^\3", text)
+
+# Priority ordering for scientific paper sections
+HIGH_PRIORITY_SECTIONS = (
+    "abstract",
+    "result",
+    "experiment",
+    "evaluation",
+    "ablation",
+    "discussion",
+    "conclusion",
+    "main",
+    "finding",
+    "performance",
+)
+LOW_PRIORITY_SECTIONS = (
+    "reference",
+    "bibliography",
+    "acknowledg",
+    "appendix",
+    "ethics",
+    "broader impact",
+    "checklist",
+)
+
+
+def get_converter() -> "DocumentConverter":
+    """Return a process-wide cached DocumentConverter singleton (lazy-imported for fast startup)."""
+    global _converter_instance
+    if _converter_instance is None:
+        with _converter_lock:
+            if _converter_instance is None:
+                from docling.document_converter import DocumentConverter
+
+                logger.info("Initializing Docling DocumentConverter (first-run model load)...")
+                _converter_instance = DocumentConverter()
+    return _converter_instance
+
+
+def _extract_bbox(bbox_obj) -> Optional[BBox]:
+    if bbox_obj is None:
+        return None
+    try:
+        return BBox(
+            l=round(float(bbox_obj.l), 2),
+            t=round(float(bbox_obj.t), 2),
+            r=round(float(bbox_obj.r), 2),
+            b=round(float(bbox_obj.b), 2),
+        )
+    except Exception:
+        return None
+
+
+def _parse_markdown_grid(md_table: str) -> Tuple[List[str], List[str], List[List[str]], List[TableCell]]:
+    """Fallback grid parser from a markdown pipe table."""
+    lines = [ln.strip() for ln in md_table.splitlines() if ln.strip().startswith("|")]
+    if not lines:
+        return [], [], [], []
+
+    parsed_rows: List[List[str]] = []
+    for ln in lines:
+        parts = [p.strip() for p in ln.strip("|").split("|")]
+        # Skip separator row like | --- | :---: |
+        if all(re.fullmatch(r":?-{2,}:?", p.replace(" ", "")) for p in parts if p):
+            continue
+        parsed_rows.append(parts)
+
+    if not parsed_rows:
+        return [], [], [], []
+
+    num_cols = max(len(r) for r in parsed_rows)
+    grid = [r + [""] * (num_cols - len(r)) for r in parsed_rows]
+    headers = grid[0]
+    row_labels = [r[0] if r else "" for r in grid]
+
+    cells: List[TableCell] = []
+    for r_idx, row in enumerate(grid):
+        for c_idx, val in enumerate(row):
+            cells.append(
+                TableCell(
+                    row_idx=r_idx,
+                    col_idx=c_idx,
+                    row_label=row[0] if row else "",
+                    col_label=headers[c_idx] if c_idx < len(headers) else f"Col {c_idx}",
+                    text=val,
+                    is_column_header=(r_idx == 0),
+                    is_row_header=(c_idx == 0 and r_idx > 0),
+                )
+            )
+    return headers, row_labels, grid, cells
+
+
+def _extract_table_grid(table, doc, md_table: str) -> Tuple[List[str], List[str], List[List[str]], List[TableCell]]:
+    """Extract structured 2D grid, headers, row labels, and cell provenance from a Docling table."""
+    table_data = getattr(table, "data", None)
+    table_cells = getattr(table_data, "table_cells", None) if table_data is not None else None
+    num_rows = getattr(table_data, "num_rows", 0) if table_data is not None else 0
+    num_cols = getattr(table_data, "num_cols", 0) if table_data is not None else 0
+
+    if not table_cells or num_rows <= 0 or num_cols <= 0:
+        return _parse_markdown_grid(md_table)
+
+    grid: List[List[str]] = [["" for _ in range(num_cols)] for _ in range(num_rows)]
+    col_header_rows: set[int] = set()
+    row_header_cols: set[int] = set()
+    cell_bboxes: Dict[Tuple[int, int], Optional[BBox]] = {}
+    cell_flags: Dict[Tuple[int, int], Tuple[bool, bool]] = {}
+
+    for cell in table_cells:
+        text = repair_scientific_notation((getattr(cell, "text", "") or "").strip())
+        r0 = int(getattr(cell, "start_row_offset_idx", 0))
+        r1 = int(getattr(cell, "end_row_offset_idx", r0 + 1))
+        c0 = int(getattr(cell, "start_col_offset_idx", 0))
+        c1 = int(getattr(cell, "end_col_offset_idx", c0 + 1))
+        is_col_hdr = bool(getattr(cell, "column_header", False))
+        is_row_hdr = bool(getattr(cell, "row_header", False))
+        bbox = _extract_bbox(getattr(cell, "bbox", None))
+
+        if is_col_hdr:
+            for r in range(r0, min(r1, num_rows)):
+                col_header_rows.add(r)
+        if is_row_hdr:
+            for c in range(c0, min(c1, num_cols)):
+                row_header_cols.add(c)
+
+        for r in range(max(0, r0), min(r1, num_rows)):
+            for c in range(max(0, c0), min(c1, num_cols)):
+                if text:
+                    grid[r][c] = text
+                cell_bboxes[(r, c)] = bbox
+                cell_flags[(r, c)] = (is_col_hdr, is_row_hdr)
+
+    # Build composite column headers (handles multi-row headers cleanly)
+    header_row_indices = sorted(col_header_rows) if col_header_rows else [0]
+    headers: List[str] = []
+    for c in range(num_cols):
+        parts: List[str] = []
+        for r in header_row_indices:
+            val = grid[r][c].strip()
+            if val and (not parts or parts[-1] != val):
+                parts.append(val)
+        headers.append(" / ".join(parts) if parts else f"Col {c + 1}")
+
+    # Build row labels from row-header columns (or column 0 fallback)
+    row_hdr_indices = sorted(row_header_cols) if row_header_cols else [0]
+    row_labels: List[str] = []
+    for r in range(num_rows):
+        parts = []
+        for c in row_hdr_indices:
+            val = grid[r][c].strip()
+            if val and (not parts or parts[-1] != val):
+                parts.append(val)
+        row_labels.append(" | ".join(parts) if parts else f"Row {r + 1}")
+
+    cells: List[TableCell] = []
+    for r in range(num_rows):
+        for c in range(num_cols):
+            is_ch, is_rh = cell_flags.get((r, c), (r in header_row_indices, c in row_hdr_indices))
+            cells.append(
+                TableCell(
+                    row_idx=r,
+                    col_idx=c,
+                    row_label=row_labels[r],
+                    col_label=headers[c],
+                    text=grid[r][c],
+                    is_column_header=is_ch,
+                    is_row_header=is_rh,
+                    bbox=cell_bboxes.get((r, c)),
+                )
+            )
+
+    return headers, row_labels, grid, cells
+
+
+def _section_priority(heading: str) -> int:
+    h = heading.lower()
+    if any(k in h for k in LOW_PRIORITY_SECTIONS):
+        return -1
+    if any(k in h for k in HIGH_PRIORITY_SECTIONS):
+        return 2
+    return 1
+
+
+def _split_into_sections(full_markdown: str) -> List[DocumentSection]:
+    """Split Docling markdown into titled sections and drop reference-heavy noise."""
+    heading_re = re.compile(r"^(#{1,4})\s+(.+)$", re.MULTILINE)
+    matches = list(heading_re.finditer(full_markdown))
+    if not matches:
+        return [DocumentSection(heading="Document", text=full_markdown.strip(), priority=1)]
+
+    sections: List[DocumentSection] = []
+    preamble = full_markdown[: matches[0].start()].strip()
+    if preamble:
+        sections.append(DocumentSection(heading="Preamble / Abstract", text=preamble, priority=2))
+
+    for idx, m in enumerate(matches):
+        heading = m.group(2).strip()
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(full_markdown)
+        body = full_markdown[start:end].strip()
+        if not body:
+            continue
+        sections.append(
+            DocumentSection(
+                heading=heading,
+                text=body,
+                priority=_section_priority(heading),
+            )
+        )
+    return sections
+
+
+def build_prioritized_narrative(sections: List[DocumentSection], max_chars: int = 32000) -> str:
+    """Assemble narrative text prioritizing Abstract/Results/Experiments/Discussion over References."""
+    included = [s for s in sections if s.priority >= 0]
+    if not included:
+        included = sections
+
+    # Keep high-priority sections first if total length exceeds budget, preserving relative order
+    total_len = sum(len(s.heading) + len(s.text) + 10 for s in included)
+    if total_len <= max_chars:
+        return "\n\n".join(f"## {s.heading}\n{s.text}" for s in included)
+
+    # First allocate budget to high-priority sections (priority == 2), then normal (priority == 1)
+    selected_indices: set[int] = set()
+    used = 0
+    for target_prio in (2, 1):
+        for idx, sec in enumerate(included):
+            if sec.priority != target_prio:
+                continue
+            chunk_len = len(sec.heading) + len(sec.text) + 10
+            if used + chunk_len <= max_chars:
+                selected_indices.add(idx)
+                used += chunk_len
+            elif max_chars - used > 800:
+                selected_indices.add(idx)
+                used = max_chars
+
+    parts: List[str] = []
+    remaining = max_chars
+    for idx, sec in enumerate(included):
+        if idx not in selected_indices or remaining <= 0:
+            continue
+        block = f"## {sec.heading}\n{sec.text}"
+        if len(block) > remaining:
+            block = block[:remaining] + "\n...[truncated]"
+        parts.append(block)
+        remaining -= len(block) + 2
+
+    return "\n\n".join(parts)
+
+
+def _file_sha256(file_path: str) -> str:
+    h = hashlib.sha256()
+    with Path(file_path).open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_document_canonical(file_path: str) -> CanonicalDocument:
+    """Parse PDF/DOCX/HTML via Docling into a CanonicalDocument with cell-level provenance."""
+    t0 = time.time()
+    file_hash = _file_sha256(file_path)
+    with _parse_cache_lock:
+        cached = _parse_cache.get(file_hash)
+        if cached is not None:
+            _parse_cache.move_to_end(file_hash)
+            logger.info("Using cached CanonicalDocument for sha256=%s", file_hash[:12])
+            return cached.model_copy(update={"parse_time_sec": round(time.time() - t0, 3)})
+
+    converter = get_converter()
+    result = converter.convert(file_path)
+    doc = result.document
+
+    num_pages = 1
+    try:
+        if getattr(doc, "pages", None):
+            num_pages = max(1, len(doc.pages))
+    except Exception:
+        num_pages = 1
+
+    tables_data: List[CanonicalTable] = []
+    for idx, table in enumerate(getattr(doc, "tables", [])):
+        table_id = f"Table {idx + 1}"
+        page_no = 1
+        bbox = None
+        prov = getattr(table, "prov", None)
+        if prov:
+            page_no = int(getattr(prov[0], "page_no", 1) or 1)
+            bbox = _extract_bbox(getattr(prov[0], "bbox", None))
+
+        caption = None
+        try:
+            cap_fn = getattr(table, "caption_text", None)
+            if callable(cap_fn):
+                cap = cap_fn(doc)
+                if cap and cap.strip():
+                    caption = cap.strip()
+        except Exception:
+            caption = None
+
+        try:
+            md_table = table.export_to_markdown(doc=doc)
+        except Exception:
+            try:
+                md_table = table.export_to_markdown()
+            except Exception:
+                md_table = ""
+        md_table = repair_scientific_notation(md_table)
+
+        headers, row_labels, rows, cells = _extract_table_grid(table, doc, md_table)
+
+        tables_data.append(
+            CanonicalTable(
+                table_id=table_id,
+                page_no=page_no,
+                caption=caption,
+                bbox=bbox,
+                headers=headers,
+                row_labels=row_labels,
+                rows=rows,
+                cells=cells,
+                markdown=md_table,
+            )
+        )
+
+    full_markdown = repair_scientific_notation(doc.export_to_markdown())
+    sections = _split_into_sections(full_markdown)
+    narrative_text = build_prioritized_narrative(sections)
+
+    canonical_doc = CanonicalDocument(
+        parse_time_sec=round(time.time() - t0, 2),
+        num_pages=num_pages,
+        num_tables=len(tables_data),
+        tables=tables_data,
+        sections=sections,
+        narrative_text=narrative_text,
+    )
+    with _parse_cache_lock:
+        _parse_cache[file_hash] = canonical_doc
+        _parse_cache.move_to_end(file_hash)
+        while len(_parse_cache) > _MAX_PARSE_CACHE:
+            _parse_cache.popitem(last=False)
+    return canonical_doc

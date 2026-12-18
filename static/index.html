@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriClaim — Evidence-Grounded Scientific Claim Auditor</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col overflow-hidden">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow">
+    <div class="flex items-center gap-3">
+      <img src="/static/logo.svg" alt="VeriClaim Logo" class="w-7 h-7 rounded-md shadow-sm" />
+      <span class="bg-emerald-500 text-slate-950 font-bold px-2.5 py-0.5 rounded text-sm tracking-tight">VeriClaim</span>
+      <span class="text-sm text-slate-300 hidden md:inline">Evidence-Grounded Scientific Claim Auditor (PoC)</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <input id="fileInput" type="file" accept=".pdf,.docx,.html,.htm" onchange="resetAuditUI(false)"
+        class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer" />
+      <button id="toggleCustomBtn" onclick="toggleCustomClaims()"
+        class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs px-3 py-1.5 rounded" title="Optionally specify custom claims to test">
+        Custom Claims
+      </button>
+      <button id="auditBtn" onclick="uploadAndAudit()"
+        class="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold px-4 py-1.5 rounded">
+        Run Audit
+      </button>
+      <button id="clearBtn" onclick="resetAuditUI(true)"
+        class="bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white text-xs px-3 py-1.5 rounded transition" title="Clear current session and remove temporary file">
+        Clear
+      </button>
+      <button id="exportMdBtn" onclick="exportMarkdown()"
+        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded">Export MD</button>
+      <button id="exportJsonBtn" onclick="exportJSON()"
+        class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded">Export JSON</button>
+    </div>
+  </header>
+
+  <!-- Optional Custom Claims Drawer -->
+  <div id="customClaimsBar" class="hidden bg-slate-800 text-slate-200 px-5 py-2.5 border-b border-slate-700">
+    <div class="flex items-start gap-3">
+      <div class="flex-1">
+        <label for="customClaimsInput" class="block text-[11px] font-semibold text-slate-300 mb-1">
+          Optional: Enter specific claims to audit against the paper's tables (one per line). Leave empty for automatic claim extraction.
+        </label>
+        <textarea id="customClaimsInput" rows="2"
+          placeholder="Example: Our model achieves 28.4 BLEU on WMT 2014 English-to-German."
+          class="w-full rounded bg-slate-900 border border-slate-600 text-xs text-slate-100 p-2 focus:outline-none focus:border-emerald-400"></textarea>
+      </div>
+      <button onclick="document.getElementById('customClaimsInput').value=''"
+        class="mt-5 text-[11px] px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-300">Clear</button>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div id="statsBar" class="hidden bg-white border-b px-5 py-2 flex flex-wrap items-center gap-3 text-xs">
+    <span id="statMeta" class="text-slate-500 font-medium"></span>
+    <span id="statSup" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold"></span>
+    <span id="statCon" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold"></span>
+    <span id="statWeak" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold"></span>
+    <span id="statIns" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold"></span>
+    <span id="statVal" class="ml-auto text-[11px] text-slate-500 font-mono"></span>
+  </div>
+
+  <!-- Main Split View (always 50/50 left Document/Tables, right Claims) -->
+  <main class="flex-1 flex flex-row overflow-hidden min-h-0">
+    <!-- Left Pane: PDF Viewer / Parsed Tables -->
+    <section class="w-1/2 h-full border-r bg-slate-200 flex flex-col min-h-0 min-w-0">
+      <div class="bg-white border-b px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex gap-1.5 shrink-0">
+          <button onclick="switchLeftTab('pdf')" id="tabPdf" class="px-2.5 py-1 rounded bg-slate-900 text-white font-medium whitespace-nowrap">Document View</button>
+          <button onclick="switchLeftTab('tables')" id="tabTables" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium whitespace-nowrap">Parsed Tables</button>
+        </div>
+        <div id="pdfControls" class="flex items-center gap-1.5 shrink-0">
+          <button onclick="adjustZoom(-0.15)" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom out">&minus;</button>
+          <button onclick="resetZoomFit()" id="zoomIndicator" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono text-[11px]" title="Fit to width">Fit</button>
+          <button onclick="adjustZoom(0.15)" class="px-1.5 py-0.5 bg-slate-100 rounded hover:bg-slate-200 font-mono" title="Zoom in">+</button>
+          <span class="text-slate-300">|</span>
+          <button onclick="changePage(-1)" class="px-2 py-0.5 bg-slate-100 rounded hover:bg-slate-200">Prev</button>
+          <span id="pageIndicator" class="font-mono text-[11px] whitespace-nowrap">Page - / -</span>
+          <button onclick="changePage(1)" class="px-2 py-0.5 bg-slate-100 rounded hover:bg-slate-200">Next</button>
+        </div>
+      </div>
+
+      <div id="pdfContainer" class="flex-1 overflow-auto p-3 min-h-0">
+        <canvas id="pdfCanvas" class="block mx-auto shadow-lg bg-white"></canvas>
+        <div id="docTextPreview" class="hidden max-w-3xl mx-auto bg-white rounded-lg shadow border p-5 space-y-4 text-slate-800"></div>
+      </div>
+      <div id="tablesContainer" class="hidden flex-1 overflow-auto p-3 space-y-4 bg-slate-50 text-xs min-h-0"></div>
+    </section>
+
+    <!-- Right Pane: Claim -> Evidence -> Verdict Cards -->
+    <section class="w-1/2 h-full overflow-auto p-4 space-y-3 bg-slate-50 min-h-0 min-w-0" id="claimsContainer">
+      <div class="text-center text-slate-400 mt-20 text-sm max-w-md mx-auto">
+        <p class="font-semibold text-slate-600 mb-1">Claim &rarr; Evidence &rarr; Verdict</p>
+        <p>Upload a scientific paper (PDF, DOCX, or HTML) and click <b>Run Audit</b> to inspect evidence-grounded claim verification.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    let pdfDoc = null;
+    let currentPage = 1;
+    let currentRenderTask = null;
+    let latestReport = null;
+    let zoomMode = 'fit'; // 'fit' or 'manual'
+    let manualScale = 1.0;
+    let resizeDebounce = null;
+
+    const badgeStyles = {
+      SUPPORTED: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      CONTRADICTED: "bg-rose-100 text-rose-800 border-rose-300",
+      WEAKLY_SUPPORTED: "bg-amber-100 text-amber-800 border-amber-300",
+      INSUFFICIENT_EVIDENCE: "bg-slate-200 text-slate-700 border-slate-300"
+    };
+
+    const validationBadges = {
+      VERIFIED: { label: "Cell Verified", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+      DOWNGRADED_UNVERIFIED_EVIDENCE: { label: "Downgraded (Unverified)", cls: "bg-orange-50 text-orange-800 border-orange-300" },
+      OVERRIDDEN_NUMERIC_MISMATCH: { label: "Python Numeric Override", cls: "bg-rose-50 text-rose-800 border-rose-300" },
+      NO_EVIDENCE_CLAIMED: { label: "No Table Evidence", cls: "bg-slate-100 text-slate-600 border-slate-200" }
+    };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatSciHtml(str) {
+      return escapeHtml(str).replace(/10\^([+-]?\d{1,3})/g, '10<sup>$1</sup>');
+    }
+
+    function toggleCustomClaims() {
+      document.getElementById('customClaimsBar').classList.toggle('hidden');
+    }
+
+    function switchLeftTab(tab) {
+      document.getElementById('pdfContainer').classList.toggle('hidden', tab !== 'pdf');
+      document.getElementById('tablesContainer').classList.toggle('hidden', tab !== 'tables');
+      document.getElementById('tabPdf').className = tab === 'pdf'
+        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium'
+        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium';
+      document.getElementById('tabTables').className = tab === 'tables'
+        ? 'px-2.5 py-1 rounded bg-slate-900 text-white font-medium'
+        : 'px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium';
+    }
+
+    async function renderPage(num) {
+      if (!pdfDoc) return;
+      currentPage = Math.max(1, Math.min(num, pdfDoc.numPages));
+      if (currentRenderTask) {
+        try { currentRenderTask.cancel(); } catch (_) {}
+      }
+      const page = await pdfDoc.getPage(currentPage);
+      const container = document.getElementById('pdfContainer');
+      const unscaled = page.getViewport({ scale: 1.0 });
+      const availableWidth = Math.max(220, container.clientWidth - 28);
+      const fitScale = availableWidth / unscaled.width;
+      const cssScale = zoomMode === 'fit' ? fitScale : manualScale;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const viewport = page.getViewport({ scale: cssScale * dpr });
+      const canvas = document.getElementById('pdfCanvas');
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = `${Math.floor(unscaled.width * cssScale)}px`;
+      canvas.style.height = `${Math.floor(unscaled.height * cssScale)}px`;
+
+      currentRenderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport });
+      try {
+        await currentRenderTask.promise;
+      } catch (err) {
+        if (err && err.name !== 'RenderingCancelledException') console.error(err);
+      } finally {
+        currentRenderTask = null;
+      }
+      document.getElementById('pageIndicator').textContent = `Page ${currentPage} / ${pdfDoc.numPages}`;
+      document.getElementById('zoomIndicator').textContent = zoomMode === 'fit'
+        ? 'Fit'
+        : `${Math.round(manualScale * 100)}%`;
+    }
+
+    function changePage(delta) { if (pdfDoc) renderPage(currentPage + delta); }
+
+    function adjustZoom(delta) {
+      if (!pdfDoc) return;
+      if (zoomMode === 'fit') {
+        const canvas = document.getElementById('pdfCanvas');
+        const currentCssWidth = parseFloat(canvas.style.width) || 600;
+        pdfDoc.getPage(currentPage).then(page => {
+          const baseW = page.getViewport({ scale: 1.0 }).width;
+          manualScale = Math.max(0.4, Math.min(3.0, (currentCssWidth / baseW) + delta));
+          zoomMode = 'manual';
+          renderPage(currentPage);
+        });
+      } else {
+        manualScale = Math.max(0.4, Math.min(3.0, manualScale + delta));
+        renderPage(currentPage);
+      }
+    }
+
+    function resetZoomFit() {
+      zoomMode = 'fit';
+      if (pdfDoc) renderPage(currentPage);
+    }
+
+    // Re-fit PDF smoothly when window or Chrome Side Panel is resized
+    const pdfContainerEl = document.getElementById('pdfContainer');
+    if (typeof ResizeObserver !== 'undefined' && pdfContainerEl) {
+      new ResizeObserver(() => {
+        if (!pdfDoc || zoomMode !== 'fit' || pdfContainerEl.classList.contains('hidden')) return;
+        clearTimeout(resizeDebounce);
+        resizeDebounce = setTimeout(() => renderPage(currentPage), 120);
+      }).observe(pdfContainerEl);
+    }
+
+    function jumpToEvidence(pageNo, tableId) {
+      if (pdfDoc && pageNo) {
+        switchLeftTab('pdf');
+        renderPage(pageNo);
+      } else if (tableId) {
+        jumpToTable(tableId);
+      }
+    }
+
+    function jumpToTable(tableId) {
+      switchLeftTab('tables');
+      const el = document.getElementById(`table-card-${tableId.replace(/\s+/g, '-')}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.add('ring-2', 'ring-blue-500');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-blue-500'), 1800);
+      }
+    }
+
+    let lastAuditMode = null; // 'file' or 'url'
+    let lastAuditUrl = null;
+    let progressTimer = null;
+    let progressStartTs = 0;
+    let currentAbortController = null;
+
+    function cleanupServerFile(fileUrl) {
+      if (!fileUrl) return;
+      try {
+        fetch(`/api/cleanup?file=${encodeURIComponent(fileUrl)}`, {
+          method: "DELETE",
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function resetAuditUI(clearFileInput = false, runCleanup = true) {
+      // 1. Cancel any in-flight audit request & PDF render
+      if (currentAbortController) {
+        currentAbortController.abort();
+        currentAbortController = null;
+      }
+      if (currentRenderTask) {
+        try { currentRenderTask.cancel(); } catch (_) {}
+        currentRenderTask = null;
+      }
+      stopProgressTimer();
+
+      // 2. Privacy cleanup of previous temporary file on server
+      if (runCleanup && latestReport && latestReport.file_url) {
+        cleanupServerFile(latestReport.file_url);
+      }
+
+      // 3. Reset JS state
+      latestReport = null;
+      pdfDoc = null;
+      currentPage = 1;
+      zoomMode = 'fit';
+      manualScale = 1.0;
+
+      if (clearFileInput) {
+        document.getElementById('fileInput').value = '';
+        lastAuditMode = null;
+        lastAuditUrl = null;
+      }
+
+      // 4. Hide stats & export controls; re-enable Run Audit button
+      document.getElementById('statsBar').classList.add('hidden');
+      document.getElementById('exportMdBtn').classList.add('hidden');
+      document.getElementById('exportJsonBtn').classList.add('hidden');
+      const btn = document.getElementById('auditBtn');
+      btn.disabled = false;
+      btn.textContent = "Run Audit";
+
+      // 5. Clear PDF canvas, DOCX/HTML preview, and Parsed Tables
+      const canvas = document.getElementById('pdfCanvas');
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.width = '';
+      canvas.style.height = '';
+      canvas.classList.remove('hidden');
+
+      const docPreview = document.getElementById('docTextPreview');
+      docPreview.innerHTML = '';
+      docPreview.classList.add('hidden');
+
+      document.getElementById('pdfControls').classList.remove('hidden');
+      document.getElementById('pageIndicator').textContent = 'Page - / -';
+      document.getElementById('zoomIndicator').textContent = 'Fit';
+      document.getElementById('tablesContainer').innerHTML = '';
+      switchLeftTab('pdf');
+
+      // 6. Reset right pane to clean empty state
+      document.getElementById('claimsContainer').innerHTML = `
+        <div class="text-center text-slate-400 mt-20 text-sm max-w-md mx-auto">
+          <p class="font-semibold text-slate-600 mb-1">Claim &rarr; Evidence &rarr; Verdict</p>
+          <p>Upload a scientific paper (PDF, DOCX, or HTML) and click <b>Run Audit</b> to inspect evidence-grounded claim verification.</p>
+        </div>`;
+    }
+
+    const PIPELINE_STEPS = [
+      { id: "precheck", label: "Pre-check & Guardrails" },
+      { id: "parse", label: "Docling Layout & Table Parsing" },
+      { id: "gatekeeper", label: "Document Gatekeeper" },
+      { id: "extract", label: "Scientific Claim Extraction" },
+      { id: "verify", label: "Evidence Grounding & Python Numeric Check" }
+    ];
+
+    function notifyParentProgress(active, stage, percent, message) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(
+            { type: "VERICLAIM_PROGRESS", active, stage, percent, message },
+            "*"
+          );
+        }
+      } catch (_) {}
+    }
+
+    function renderLoadingCard(stage, percent, message) {
+      const stageOrder = PIPELINE_STEPS.map(s => s.id);
+      const currentIdx = Math.max(0, stageOrder.indexOf(stage === "finalize" || stage === "done" ? "verify" : stage));
+      const elapsedSec = progressStartTs ? ((Date.now() - progressStartTs) / 1000).toFixed(1) : "0.0";
+
+      const stepsHtml = PIPELINE_STEPS.map((step, idx) => {
+        const isDone = stage === "done" || idx < currentIdx;
+        const isCurrent = stage !== "done" && idx === currentIdx;
+        let icon = `<span class="w-4 h-4 rounded-full border-2 border-slate-300 inline-block shrink-0"></span>`;
+        let textCls = "text-slate-400";
+        if (isDone) {
+          icon = `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-bold inline-flex items-center justify-center shrink-0">&#10003;</span>`;
+          textCls = "text-emerald-700 font-medium";
+        } else if (isCurrent) {
+          icon = `<span class="w-4 h-4 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin inline-block shrink-0"></span>`;
+          textCls = "text-slate-900 font-semibold";
+        }
+        return `
+          <div class="flex items-center gap-2.5 text-xs ${textCls}">
+            ${icon}
+            <span>${escapeHtml(step.label)}</span>
+          </div>`;
+      }).join('');
+
+      document.getElementById('claimsContainer').innerHTML = `
+        <div class="max-w-lg mx-auto mt-10 bg-white border border-slate-200 rounded-xl shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="text-sm font-bold text-slate-900">Auditing Document</span>
+            </div>
+            <span class="text-xs font-mono font-semibold text-emerald-700">${Math.min(100, Math.max(0, Math.round(percent)))}% &middot; <span id="elapsedTimer">${elapsedSec}s</span></span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300 ease-out" style="width:${Math.min(100, Math.max(4, percent))}%"></div>
+          </div>
+          <p class="text-xs text-slate-600 bg-slate-50 border rounded-lg px-3 py-2">${escapeHtml(message)}</p>
+          <div class="space-y-2 pt-1">${stepsHtml}</div>
+        </div>`;
+
+      notifyParentProgress(true, stage, percent, message);
+    }
+
+    function startProgressTimer() {
+      stopProgressTimer();
+      progressStartTs = Date.now();
+      progressTimer = setInterval(() => {
+        const el = document.getElementById('elapsedTimer');
+        if (el) el.textContent = `${((Date.now() - progressStartTs) / 1000).toFixed(1)}s`;
+      }, 250);
+    }
+
+    function stopProgressTimer() {
+      if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+      }
+      notifyParentProgress(false, "done", 100, "");
+    }
+
+    async function consumeAuditStream(response) {
+      if (!response.body) {
+        const fallback = await response.json();
+        if (!response.ok) {
+          renderGuardrailNotice(fallback.error_code ? fallback : { error_code: `HTTP_${response.status}`, message: fallback.detail || `HTTP ${response.status}` });
+          return;
+        }
+        latestReport = fallback;
+        await renderReport(latestReport);
+        return;
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          let evt;
+          try { evt = JSON.parse(line); } catch (_) { continue; }
+
+          if (evt.type === "progress") {
+            renderLoadingCard(evt.stage || "parse", evt.percent || 10, evt.message || "Processing...");
+          } else if (evt.type === "error") {
+            stopProgressTimer();
+            renderGuardrailNotice(evt.error || { error_code: "AUDIT_ERROR", message: "Audit failed." });
+            return;
+          } else if (evt.type === "result" && evt.data) {
+            stopProgressTimer();
+            latestReport = evt.data;
+            await renderReport(latestReport);
+            return;
+          }
+        }
+      }
+    }
+
+    function renderGuardrailNotice(errObj) {
+      stopProgressTimer();
+      const code = errObj.error_code || 'AUDIT_ERROR';
+      const msg = errObj.message || errObj.detail || 'Unexpected error during audit.';
+      const canOverride = Boolean(errObj.can_override);
+      const boxCls = canOverride
+        ? 'bg-amber-50 border-amber-300 text-amber-900'
+        : 'bg-rose-50 border-rose-200 text-rose-800';
+      const badgeCls = canOverride
+        ? 'bg-amber-200 text-amber-900'
+        : 'bg-rose-200 text-rose-900';
+
+      const overrideBtn = canOverride
+        ? `<div class="mt-3">
+             <button onclick="retryWithForce()" class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs">
+               Proceed with Audit Anyway
+             </button>
+           </div>`
+        : '';
+
+      document.getElementById('claimsContainer').innerHTML = `
+        <div class="p-4 rounded-lg border ${boxCls} text-xs space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded font-mono font-bold text-[10px] ${badgeCls}">${escapeHtml(code)}</span>
+            <span class="font-semibold">${canOverride ? 'Document Warning' : 'Unable to Audit'}</span>
+          </div>
+          <p class="leading-relaxed">${escapeHtml(msg)}</p>
+          ${overrideBtn}
+        </div>`;
+    }
+
+    function retryWithForce() {
+      if (lastAuditMode === 'url' && lastAuditUrl) {
+        auditFromUrl(lastAuditUrl, true);
+      } else {
+        uploadAndAudit(true);
+      }
+    }
+
+    async function uploadAndAudit(force = false) {
+      const file = document.getElementById('fileInput').files[0];
+      if (!file) return alert("Please select a PDF, DOCX, or HTML file first.");
+
+      resetAuditUI(false, true);
+      lastAuditMode = 'file';
+      lastAuditUrl = null;
+      const controller = new AbortController();
+      currentAbortController = controller;
+
+      const btn = document.getElementById('auditBtn');
+      btn.disabled = true;
+      btn.textContent = "Auditing...";
+      startProgressTimer();
+      renderLoadingCard("precheck", 5, `Uploading '${file.name}' and checking format...`);
+
+      const formData = new FormData();
+      formData.append("file", file);
+      if (force) formData.append("force", "true");
+      const customClaims = document.getElementById('customClaimsInput').value.trim();
+      if (customClaims) formData.append("custom_claims", customClaims);
+
+      try {
+        const res = await fetch("/api/audit-stream", {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+        await consumeAuditStream(res);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        renderGuardrailNotice({ error_code: "NETWORK_ERROR", message: err.message });
+      } finally {
+        if (currentAbortController === controller) {
+          currentAbortController = null;
+          stopProgressTimer();
+          btn.disabled = false;
+          btn.textContent = "Run Audit";
+        }
+      }
+    }
+
+    async function auditFromUrl(url, force = false) {
+      if (!url) return;
+      resetAuditUI(false, true);
+      lastAuditMode = 'url';
+      lastAuditUrl = url;
+      const controller = new AbortController();
+      currentAbortController = controller;
+
+      const btn = document.getElementById('auditBtn');
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      startProgressTimer();
+      renderLoadingCard("precheck", 5, `Connecting and validating URL ${url}...`);
+
+      const customClaims = document.getElementById('customClaimsInput').value.trim();
+      try {
+        const res = await fetch("/api/audit-url-stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, custom_claims: customClaims || null, force }),
+          signal: controller.signal
+        });
+        await consumeAuditStream(res);
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        renderGuardrailNotice({ error_code: "NETWORK_ERROR", message: err.message });
+      } finally {
+        if (currentAbortController === controller) {
+          currentAbortController = null;
+          stopProgressTimer();
+          btn.disabled = false;
+          btn.textContent = "Run Audit";
+        }
+      }
+    }
+
+    window.addEventListener("message", (event) => {
+      if (event.data && event.data.type === "VERICLAIM_AUDIT_URL" && typeof event.data.url === "string") {
+        auditFromUrl(event.data.url);
+      }
+    });
+
+    function renderCanonicalTableHtml(t) {
+      if (t.rows && t.rows.length > 0) {
+        const headerRow = (t.headers && t.headers.length > 0) ? t.headers : t.rows[0];
+        const bodyRows = t.rows;
+        return `
+          <div class="overflow-x-auto border rounded">
+            <table class="min-w-full text-[11px] border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>${headerRow.map(h => `<th class="border px-2 py-1 text-left font-semibold">${escapeHtml(h)}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${bodyRows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+                    ${row.map(cell => `<td class="border px-2 py-1 font-mono text-slate-700">${formatSciHtml(cell)}</td>`).join('')}
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+      return `<pre class="whitespace-pre-wrap text-[11px] bg-slate-100 p-2 rounded overflow-x-auto font-mono">${escapeHtml(t.markdown)}</pre>`;
+    }
+
+    function renderRichDocumentPreview(data) {
+      const container = document.getElementById('docTextPreview');
+      const fmt = (data.file_format || 'document').toUpperCase();
+      const sections = data.sections || [];
+
+      const headerBanner = `
+        <div class="flex items-center justify-between border-b pb-2.5">
+          <div>
+            <div class="text-sm font-bold text-slate-900">${escapeHtml(data.filename || 'Document')}</div>
+            <div class="text-[11px] text-slate-500">Parsed ${escapeHtml(fmt)} Document View (XSS-safe canonical reader)</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-slate-100 border text-[10px] font-mono font-semibold text-slate-600">${escapeHtml(fmt)}</span>
+        </div>`;
+
+      const sectionsHtml = sections.map(sec => {
+        // Render markdown pipe tables inside section text cleanly as monospace blocks, paragraphs as readable text
+        const blocks = String(sec.text || '').split(/\n{2,}/).map(block => {
+          const trimmed = block.trim();
+          if (!trimmed) return '';
+          if (trimmed.startsWith('|') && trimmed.includes('\n|')) {
+            return `<pre class="text-[11px] font-mono bg-slate-50 border rounded p-2 overflow-x-auto whitespace-pre">${formatSciHtml(trimmed)}</pre>`;
+          }
+          return `<p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${formatSciHtml(trimmed)}</p>`;
+        }).join('');
+
+        return `
+          <article class="space-y-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-slate-900 border-l-2 border-emerald-500 pl-2">${escapeHtml(sec.heading)}</h3>
+            ${blocks}
+          </article>`;
+      }).join('') || '<p class="text-xs text-slate-500">No narrative sections extracted.</p>';
+
+      container.innerHTML = headerBanner + sectionsHtml;
+    }
+
+    async function renderReport(data) {
+      document.getElementById('statsBar').classList.remove('hidden');
+      document.getElementById('exportMdBtn').classList.remove('hidden');
+      document.getElementById('exportJsonBtn').classList.remove('hidden');
+      document.getElementById('statMeta').textContent =
+        `Pages: ${data.num_pages} | Tables: ${data.num_tables} | Parse: ${data.parse_time_sec}s | Audit: ${data.audit_time_sec}s | Model: ${data.model_used}`;
+      document.getElementById('statSup').textContent = `Supported: ${data.summary.SUPPORTED || 0}`;
+      document.getElementById('statCon').textContent = `Contradicted: ${data.summary.CONTRADICTED || 0}`;
+      document.getElementById('statWeak').textContent = `Weakly Supported: ${data.summary.WEAKLY_SUPPORTED || 0}`;
+      document.getElementById('statIns').textContent = `Insufficient: ${data.summary.INSUFFICIENT_EVIDENCE || 0}`;
+
+      const vs = data.validation_summary || {};
+      document.getElementById('statVal').textContent =
+        `Verified: ${vs.VERIFIED || 0} | Downgraded: ${vs.DOWNGRADED_UNVERIFIED_EVIDENCE || 0} | Numeric Override: ${vs.OVERRIDDEN_NUMERIC_MISMATCH || 0}`;
+
+      const canvasEl = document.getElementById('pdfCanvas');
+      const docPreviewEl = document.getElementById('docTextPreview');
+      const pdfControlsEl = document.getElementById('pdfControls');
+
+      if (data.is_pdf && data.file_url) {
+        canvasEl.classList.remove('hidden');
+        docPreviewEl.classList.add('hidden');
+        pdfControlsEl.classList.remove('hidden');
+        pdfDoc = await pdfjsLib.getDocument(data.file_url).promise;
+        await renderPage(1);
+        switchLeftTab('pdf');
+      } else {
+        pdfDoc = null;
+        canvasEl.classList.add('hidden');
+        pdfControlsEl.classList.add('hidden');
+        docPreviewEl.classList.remove('hidden');
+        renderRichDocumentPreview(data);
+        switchLeftTab('pdf');
+      }
+
+      document.getElementById('tablesContainer').innerHTML = (data.tables || []).map(t => `
+        <div id="table-card-${escapeHtml(t.table_id).replace(/\s+/g, '-')}" class="bg-white p-3 rounded border shadow-sm transition">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-slate-800">${escapeHtml(t.table_id)} &mdash; Page ${Number(t.page_no) || 1}</span>
+            <span class="text-[10px] text-slate-400 font-mono">${(t.rows || []).length} rows &times; ${(t.headers || []).length} cols${t.bbox ? ' · bbox' : ''}</span>
+          </div>
+          ${t.caption ? `<p class="text-[11px] text-slate-500 italic mb-2">${escapeHtml(t.caption)}</p>` : ''}
+          ${renderCanonicalTableHtml(t)}
+        </div>
+      `).join('') || '<p class="text-slate-500">No tables detected in this document.</p>';
+
+      document.getElementById('claimsContainer').innerHTML = (data.claims || []).map(c => {
+        const refs = (c.evidence_refs && c.evidence_refs.length > 0)
+          ? c.evidence_refs
+          : (c.evidence ? [c.evidence] : []);
+        const vBadge = validationBadges[c.validation_status] || validationBadges.NO_EVIDENCE_CLAIMED;
+        const confStr = (typeof c.confidence === 'number') ? `${Math.round(c.confidence * 100)}%` : '';
+
+        const refsHtml = refs.map(ev => {
+          const verifiedTag = ev.verified_in_document
+            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-semibold">VERIFIED [${ev.matched_row_idx},${ev.matched_col_idx}]</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-semibold">UNVERIFIED</span>`;
+          const pageNo = Number(ev.page_no) || 0;
+          const safeTid = escapeHtml(ev.table_id || '');
+          return `
+            <div class="mt-2 p-2 bg-slate-50 border rounded text-xs font-mono text-slate-700">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2">
+                  <b>${safeTid || 'Table ?'}</b> (Page ${pageNo || '?'}) ${verifiedTag}
+                </div>
+                <div class="flex gap-1.5">
+                  ${pageNo && data.is_pdf ? `<button onclick="jumpToEvidence(${pageNo}, '${safeTid}')" class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-700 hover:bg-blue-200 font-sans font-medium">View PDF p.${pageNo}</button>` : ''}
+                  ${safeTid ? `<button onclick="jumpToTable('${safeTid}')" class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 font-sans font-medium">Inspect Table</button>` : ''}
+                </div>
+              </div>
+              <div class="text-[11px]">
+                Row: <i class="text-slate-600">${escapeHtml(ev.row_label || '-')}</i> |
+                Col: <i class="text-slate-600">${escapeHtml(ev.col_label || '-')}</i> |
+                Cell: <span class="bg-yellow-200 px-1 font-bold text-slate-900">${formatSciHtml(ev.cell_value || '-')}</span>
+              </div>
+              ${ev.validation_note ? `<div class="text-[10px] text-slate-500 mt-1 font-sans">${formatSciHtml(ev.validation_note)}</div>` : ''}
+            </div>`;
+        }).join('');
+
+        const numBox = (c.numeric_check && c.numeric_check.performed) ? `
+          <div class="mt-2 p-2 rounded border text-[11px] font-mono ${c.numeric_check.within_tolerance ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+            <b>Python Numeric Check (${escapeHtml(c.numeric_check.comparison_type)}):</b> ${formatSciHtml(c.numeric_check.note)}
+          </div>` : '';
+
+        return `
+          <div class="bg-white p-4 rounded-lg border shadow-sm hover:border-blue-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">${escapeHtml(c.claim_id)} &middot; ${escapeHtml(c.section)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded border ${vBadge.cls}">${vBadge.label}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${confStr ? `<span class="text-[10px] text-slate-400 font-mono">conf ${confStr}</span>` : ''}
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded border ${badgeStyles[c.verdict] || ''}">${escapeHtml(c.verdict).replace(/_/g, ' ')}</span>
+              </div>
+            </div>
+            <p class="text-sm font-medium text-slate-900">&ldquo;${formatSciHtml(c.claim_text)}&rdquo;</p>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${formatSciHtml(c.explanation)}</p>
+            ${refsHtml}
+            ${numBox}
+          </div>`;
+      }).join('') || '<p class="text-slate-500 text-sm">No claims extracted.</p>';
+    }
+
+    function exportJSON() {
+      if (!latestReport) return;
+      const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `vericlaim_audit_${latestReport.filename || 'report'}.json`;
+      a.click();
+    }
+
+    function exportMarkdown() {
+      if (!latestReport) return;
+      let md = `# VeriClaim Audit Report: ${latestReport.filename || 'Document'}\n\n`;
+      md += `- **Model:** ${latestReport.model_used}\n`;
+      md += `- **Pages:** ${latestReport.num_pages} | **Tables Parsed:** ${latestReport.num_tables}\n`;
+      md += `- **Timings:** Parse ${latestReport.parse_time_sec}s | Audit ${latestReport.audit_time_sec}s\n`;
+      md += `- **Verdict Summary:** ${JSON.stringify(latestReport.summary)}\n`;
+      md += `- **Validation Summary:** ${JSON.stringify(latestReport.validation_summary)}\n\n`;
+      (latestReport.claims || []).forEach(c => {
+        md += `### [${c.verdict}] ${c.claim_id} (${c.section})\n`;
+        md += `- **Claim:** ${c.claim_text}\n`;
+        md += `- **Validation Status:** \`${c.validation_status}\` (confidence: ${c.confidence ?? 'N/A'})\n`;
+        md += `- **Explanation:** ${c.explanation}\n`;
+        (c.evidence_refs || []).forEach(ev => {
+          md += `- **Evidence (${ev.verified_in_document ? 'VERIFIED' : 'UNVERIFIED'}):** ${ev.table_id}, Page ${ev.page_no}, Row \`${ev.row_label}\`, Col \`${ev.col_label}\`, Cell \`${ev.cell_value}\`\n`;
+        });
+        if (c.numeric_check && c.numeric_check.performed) {
+          md += `- **Deterministic Numeric Check:** ${c.numeric_check.note}\n`;
+        }
+        md += `\n`;
+      });
+      const blob = new Blob([md], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `vericlaim_audit_${latestReport.filename || 'report'}.md`;
+      a.click();
+    }
+  </script>
+</body>
+</html>

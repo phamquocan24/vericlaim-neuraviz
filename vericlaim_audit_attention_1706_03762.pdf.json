@@ -1,0 +1,6113 @@
+{
+  "model_used": "gemini-3.5-flash-lite",
+  "parse_time_sec": 80.1,
+  "audit_time_sec": 13.94,
+  "num_pages": 15,
+  "num_tables": 4,
+  "summary": {
+    "SUPPORTED": 5,
+    "CONTRADICTED": 1,
+    "WEAKLY_SUPPORTED": 0,
+    "INSUFFICIENT_EVIDENCE": 2
+  },
+  "validation_summary": {
+    "VERIFIED": 6,
+    "DOWNGRADED_UNVERIFIED_EVIDENCE": 0,
+    "OVERRIDDEN_NUMERIC_MISMATCH": 0,
+    "NO_EVIDENCE_CLAIMED": 2
+  },
+  "tables": [
+    {
+      "table_id": "Table 1",
+      "page_no": 6,
+      "caption": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.",
+      "bbox": {
+        "l": 117.46,
+        "t": 680.18,
+        "r": 494.36,
+        "b": 604.68
+      },
+      "headers": [
+        "Layer Type",
+        "Complexity per Layer",
+        "Sequential Operations",
+        "Maximum Path Length"
+      ],
+      "row_labels": [
+        "Layer Type",
+        "Self-Attention",
+        "Recurrent",
+        "Convolutional",
+        "Self-Attention (restricted)"
+      ],
+      "rows": [
+        [
+          "Layer Type",
+          "Complexity per Layer",
+          "Sequential Operations",
+          "Maximum Path Length"
+        ],
+        [
+          "Self-Attention",
+          "O(n2 · d)",
+          "O(1)",
+          "O(1)"
+        ],
+        [
+          "Recurrent",
+          "O(n · d2 )",
+          "O(n)",
+          "O(n)"
+        ],
+        [
+          "Convolutional",
+          "O(k · n · d2 )",
+          "O(1)",
+          "O(logk(n))"
+        ],
+        [
+          "Self-Attention (restricted)",
+          "O(r · n · d)",
+          "O(1)",
+          "O(n/r)"
+        ]
+      ],
+      "cells": [
+        {
+          "row_idx": 0,
+          "col_idx": 0,
+          "row_label": "Layer Type",
+          "col_label": "Layer Type",
+          "text": "Layer Type",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 124.55,
+            "t": 117.71,
+            "r": 169.95,
+            "b": 126.26
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 1,
+          "row_label": "Layer Type",
+          "col_label": "Complexity per Layer",
+          "text": "Complexity per Layer",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 239.7,
+            "t": 117.71,
+            "r": 327.54,
+            "b": 126.26
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 2,
+          "row_label": "Layer Type",
+          "col_label": "Sequential Operations",
+          "text": "Sequential Operations",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 339.5,
+            "t": 117.71,
+            "r": 383.21,
+            "b": 137.17
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 3,
+          "row_label": "Layer Type",
+          "col_label": "Maximum Path Length",
+          "text": "Maximum Path Length",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 395.17,
+            "t": 117.71,
+            "r": 487.45,
+            "b": 126.26
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 0,
+          "row_label": "Self-Attention",
+          "col_label": "Layer Type",
+          "text": "Self-Attention",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 124.55,
+            "t": 141.25,
+            "r": 181.55,
+            "b": 149.81
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 1,
+          "row_label": "Self-Attention",
+          "col_label": "Complexity per Layer",
+          "text": "O(n2 · d)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 264.4,
+            "t": 139.36,
+            "r": 302.85,
+            "b": 149.64
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 2,
+          "row_label": "Self-Attention",
+          "col_label": "Sequential Operations",
+          "text": "O(1)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 351.05,
+            "t": 140.94,
+            "r": 371.66,
+            "b": 149.64
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 3,
+          "row_label": "Self-Attention",
+          "col_label": "Maximum Path Length",
+          "text": "O(1)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 431.01,
+            "t": 140.94,
+            "r": 451.61,
+            "b": 149.64
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 0,
+          "row_label": "Recurrent",
+          "col_label": "Layer Type",
+          "text": "Recurrent",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 124.55,
+            "t": 152.64,
+            "r": 163.83,
+            "b": 161.19
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 1,
+          "row_label": "Recurrent",
+          "col_label": "Complexity per Layer",
+          "text": "O(n · d2 )",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 264.4,
+            "t": 150.74,
+            "r": 302.85,
+            "b": 161.03
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 2,
+          "row_label": "Recurrent",
+          "col_label": "Sequential Operations",
+          "text": "O(n)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 350.55,
+            "t": 152.32,
+            "r": 372.16,
+            "b": 161.03
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 3,
+          "row_label": "Recurrent",
+          "col_label": "Maximum Path Length",
+          "text": "O(n)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 430.51,
+            "t": 152.32,
+            "r": 452.11,
+            "b": 161.03
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 0,
+          "row_label": "Convolutional",
+          "col_label": "Layer Type",
+          "text": "Convolutional",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 124.55,
+            "t": 164.02,
+            "r": 180.97,
+            "b": 172.57
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 1,
+          "row_label": "Convolutional",
+          "col_label": "Complexity per Layer",
+          "text": "O(k · n · d2 )",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.05,
+            "t": 162.13,
+            "r": 309.2,
+            "b": 172.41
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 2,
+          "row_label": "Convolutional",
+          "col_label": "Sequential Operations",
+          "text": "O(1)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 351.05,
+            "t": 163.7,
+            "r": 371.66,
+            "b": 172.41
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 3,
+          "row_label": "Convolutional",
+          "col_label": "Maximum Path Length",
+          "text": "O(logk(n))",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 417.81,
+            "t": 163.7,
+            "r": 464.81,
+            "b": 173.33
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 0,
+          "row_label": "Self-Attention (restricted)",
+          "col_label": "Layer Type",
+          "text": "Self-Attention (restricted)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 124.55,
+            "t": 174.93,
+            "r": 227.75,
+            "b": 183.48
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 1,
+          "row_label": "Self-Attention (restricted)",
+          "col_label": "Complexity per Layer",
+          "text": "O(r · n · d)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 260.65,
+            "t": 174.61,
+            "r": 306.6,
+            "b": 183.32
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 2,
+          "row_label": "Self-Attention (restricted)",
+          "col_label": "Sequential Operations",
+          "text": "O(1)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 351.05,
+            "t": 174.61,
+            "r": 371.66,
+            "b": 183.32
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 3,
+          "row_label": "Self-Attention (restricted)",
+          "col_label": "Maximum Path Length",
+          "text": "O(n/r)",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 425.63,
+            "t": 174.61,
+            "r": 456.99,
+            "b": 183.32
+          }
+        }
+      ],
+      "markdown": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.\n\n| Layer Type                  | Complexity per Layer   | Sequential Operations   | Maximum Path Length   |\n|-----------------------------|------------------------|-------------------------|-----------------------|\n| Self-Attention              | O(n2 · d)              | O(1)                    | O(1)                  |\n| Recurrent                   | O(n · d2 )             | O(n)                    | O(n)                  |\n| Convolutional               | O(k · n · d2 )         | O(1)                    | O(logk(n))            |\n| Self-Attention (restricted) | O(r · n · d)           | O(1)                    | O(n/r)                |"
+    },
+    {
+      "table_id": "Table 2",
+      "page_no": 8,
+      "caption": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+      "bbox": {
+        "l": 129.59,
+        "t": 696.85,
+        "r": 482.08,
+        "b": 547.6
+      },
+      "headers": [
+        "Model",
+        "BLEU / EN-DE",
+        "BLEU / EN-FR",
+        "Training Cost (FLOPs) / EN-DE",
+        "Training Cost (FLOPs) / EN-FR"
+      ],
+      "row_labels": [
+        "Model",
+        "Row 2",
+        "ByteNet [18]",
+        "Deep-Att + PosUnk [39]",
+        "GNMT + RL [38]",
+        "ConvS2S [9]",
+        "MoE [32]",
+        "Deep-Att + PosUnk Ensemble [39]",
+        "GNMT + RL Ensemble [38]",
+        "ConvS2S Ensemble [9]",
+        "Transformer (base model)",
+        "Transformer (big)"
+      ],
+      "rows": [
+        [
+          "Model",
+          "BLEU",
+          "BLEU",
+          "Training Cost (FLOPs)",
+          "Training Cost (FLOPs)"
+        ],
+        [
+          "",
+          "EN-DE",
+          "EN-FR",
+          "EN-DE",
+          "EN-FR"
+        ],
+        [
+          "ByteNet [18]",
+          "23.75",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Deep-Att + PosUnk [39]",
+          "",
+          "39.2",
+          "",
+          "1.0 · 1020"
+        ],
+        [
+          "GNMT + RL [38]",
+          "24.6",
+          "39.92",
+          "2.3 · 1019",
+          "1.4 · 1020"
+        ],
+        [
+          "ConvS2S [9]",
+          "25.16",
+          "40.46",
+          "9.6 · 1018",
+          "1.5 · 1020"
+        ],
+        [
+          "MoE [32]",
+          "26.03",
+          "40.56",
+          "2.0 · 1019",
+          "1.2 · 1020"
+        ],
+        [
+          "Deep-Att + PosUnk Ensemble [39]",
+          "",
+          "40.4",
+          "",
+          "8.0 · 1020"
+        ],
+        [
+          "GNMT + RL Ensemble [38]",
+          "26.30",
+          "41.16",
+          "1.8 · 1020",
+          "1.1 · 1021"
+        ],
+        [
+          "ConvS2S Ensemble [9]",
+          "26.36",
+          "41.29",
+          "7.7 · 1019",
+          "1.2 · 1021"
+        ],
+        [
+          "Transformer (base model)",
+          "27.3",
+          "38.1",
+          "3.3 · 1018",
+          "3.3 · 1018"
+        ],
+        [
+          "Transformer (big)",
+          "28.4",
+          "41.8",
+          "2.3 · 1019",
+          "2.3 · 1019"
+        ]
+      ],
+      "cells": [
+        {
+          "row_idx": 0,
+          "col_idx": 0,
+          "row_label": "Model",
+          "col_label": "Model",
+          "text": "Model",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 136.67,
+            "t": 107.27,
+            "r": 162.68,
+            "b": 115.82
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 1,
+          "row_label": "Model",
+          "col_label": "BLEU / EN-DE",
+          "text": "BLEU",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 311.02,
+            "t": 98.98,
+            "r": 337.03,
+            "b": 107.54
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 2,
+          "row_label": "Model",
+          "col_label": "BLEU / EN-FR",
+          "text": "BLEU",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 311.02,
+            "t": 98.98,
+            "r": 337.03,
+            "b": 107.54
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 3,
+          "row_label": "Model",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "Training Cost (FLOPs)",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 98.98,
+            "r": 475.32,
+            "b": 107.54
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 4,
+          "row_label": "Model",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "Training Cost (FLOPs)",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 98.98,
+            "r": 475.32,
+            "b": 107.54
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 0,
+          "row_label": "Row 2",
+          "col_label": "Model",
+          "text": "",
+          "is_column_header": true,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 1,
+          "row_label": "Row 2",
+          "col_label": "BLEU / EN-DE",
+          "text": "EN-DE",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 288.72,
+            "t": 114.9,
+            "r": 318.6,
+            "b": 123.45
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 2,
+          "row_label": "Row 2",
+          "col_label": "BLEU / EN-FR",
+          "text": "EN-FR",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 330.55,
+            "t": 114.9,
+            "r": 359.33,
+            "b": 123.45
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 3,
+          "row_label": "Row 2",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "EN-DE",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 387.47,
+            "t": 114.9,
+            "r": 417.35,
+            "b": 123.45
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 4,
+          "row_label": "Row 2",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "EN-FR",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.04,
+            "t": 114.9,
+            "r": 468.82,
+            "b": 123.45
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 0,
+          "row_label": "ByteNet [18]",
+          "col_label": "Model",
+          "text": "ByteNet [18]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 126.21,
+            "r": 188.96,
+            "b": 134.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 1,
+          "row_label": "ByteNet [18]",
+          "col_label": "BLEU / EN-DE",
+          "text": "23.75",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 292.45,
+            "t": 126.21,
+            "r": 314.86,
+            "b": 134.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 2,
+          "row_label": "ByteNet [18]",
+          "col_label": "BLEU / EN-FR",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 3,
+          "row_label": "ByteNet [18]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 4,
+          "row_label": "ByteNet [18]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 0,
+          "row_label": "Deep-Att + PosUnk [39]",
+          "col_label": "Model",
+          "text": "Deep-Att + PosUnk [39]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 137.59,
+            "r": 234.98,
+            "b": 146.14
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 1,
+          "row_label": "Deep-Att + PosUnk [39]",
+          "col_label": "BLEU / EN-DE",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 2,
+          "row_label": "Deep-Att + PosUnk [39]",
+          "col_label": "BLEU / EN-FR",
+          "text": "39.2",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 336.22,
+            "t": 137.59,
+            "r": 353.66,
+            "b": 146.14
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 3,
+          "row_label": "Deep-Att + PosUnk [39]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 4,
+          "row_label": "Deep-Att + PosUnk [39]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.0 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 135.69,
+            "r": 473.1,
+            "b": 145.98
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 0,
+          "row_label": "GNMT + RL [38]",
+          "col_label": "Model",
+          "text": "GNMT + RL [38]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 148.97,
+            "r": 208.42,
+            "b": 157.52
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 1,
+          "row_label": "GNMT + RL [38]",
+          "col_label": "BLEU / EN-DE",
+          "text": "24.6",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 294.94,
+            "t": 148.97,
+            "r": 312.37,
+            "b": 157.52
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 2,
+          "row_label": "GNMT + RL [38]",
+          "col_label": "BLEU / EN-FR",
+          "text": "39.92",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 333.73,
+            "t": 148.97,
+            "r": 356.15,
+            "b": 157.52
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 3,
+          "row_label": "GNMT + RL [38]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "2.3 · 1019",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 147.08,
+            "r": 421.08,
+            "b": 157.36
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 4,
+          "row_label": "GNMT + RL [38]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.4 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 147.08,
+            "r": 473.1,
+            "b": 157.36
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 0,
+          "row_label": "ConvS2S [9]",
+          "col_label": "Model",
+          "text": "ConvS2S [9]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 160.35,
+            "r": 188.03,
+            "b": 168.91
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 1,
+          "row_label": "ConvS2S [9]",
+          "col_label": "BLEU / EN-DE",
+          "text": "25.16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 292.45,
+            "t": 160.35,
+            "r": 314.86,
+            "b": 168.91
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 2,
+          "row_label": "ConvS2S [9]",
+          "col_label": "BLEU / EN-FR",
+          "text": "40.46",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 333.73,
+            "t": 160.35,
+            "r": 356.15,
+            "b": 168.91
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 3,
+          "row_label": "ConvS2S [9]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "9.6 · 1018",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 158.46,
+            "r": 421.08,
+            "b": 168.74
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 4,
+          "row_label": "ConvS2S [9]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.5 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 158.46,
+            "r": 473.1,
+            "b": 168.74
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 0,
+          "row_label": "MoE [32]",
+          "col_label": "Model",
+          "text": "MoE [32]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 171.74,
+            "r": 175.68,
+            "b": 180.29
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 1,
+          "row_label": "MoE [32]",
+          "col_label": "BLEU / EN-DE",
+          "text": "26.03",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 292.45,
+            "t": 171.74,
+            "r": 314.86,
+            "b": 180.29
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 2,
+          "row_label": "MoE [32]",
+          "col_label": "BLEU / EN-FR",
+          "text": "40.56",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 333.73,
+            "t": 171.74,
+            "r": 356.15,
+            "b": 180.29
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 3,
+          "row_label": "MoE [32]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "2.0 · 1019",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 169.84,
+            "r": 421.08,
+            "b": 180.12
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 4,
+          "row_label": "MoE [32]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.2 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.27,
+            "t": 169.84,
+            "r": 473.1,
+            "b": 180.12
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 0,
+          "row_label": "Deep-Att + PosUnk Ensemble [39]",
+          "col_label": "Model",
+          "text": "Deep-Att + PosUnk Ensemble [39]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 184.37,
+            "r": 276.77,
+            "b": 192.93
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 1,
+          "row_label": "Deep-Att + PosUnk Ensemble [39]",
+          "col_label": "BLEU / EN-DE",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 2,
+          "row_label": "Deep-Att + PosUnk Ensemble [39]",
+          "col_label": "BLEU / EN-FR",
+          "text": "40.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 336.22,
+            "t": 184.37,
+            "r": 353.66,
+            "b": 192.93
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 3,
+          "row_label": "Deep-Att + PosUnk Ensemble [39]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 4,
+          "row_label": "Deep-Att + PosUnk Ensemble [39]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "8.0 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 182.48,
+            "r": 473.1,
+            "b": 192.76
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 0,
+          "row_label": "GNMT + RL Ensemble [38]",
+          "col_label": "Model",
+          "text": "GNMT + RL Ensemble [38]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 195.76,
+            "r": 250.2,
+            "b": 204.31
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 1,
+          "row_label": "GNMT + RL Ensemble [38]",
+          "col_label": "BLEU / EN-DE",
+          "text": "26.30",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 292.45,
+            "t": 195.76,
+            "r": 314.86,
+            "b": 204.31
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 2,
+          "row_label": "GNMT + RL Ensemble [38]",
+          "col_label": "BLEU / EN-FR",
+          "text": "41.16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 333.73,
+            "t": 195.76,
+            "r": 356.15,
+            "b": 204.31
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 3,
+          "row_label": "GNMT + RL Ensemble [38]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "1.8 · 1020",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 193.86,
+            "r": 421.08,
+            "b": 204.14
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 4,
+          "row_label": "GNMT + RL Ensemble [38]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.1 · 1021",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 193.86,
+            "r": 473.1,
+            "b": 204.14
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 0,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "Model",
+          "text": "ConvS2S Ensemble [9]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 207.14,
+            "r": 229.81,
+            "b": 215.69
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 1,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "BLEU / EN-DE",
+          "text": "26.36",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 292.45,
+            "t": 207.14,
+            "r": 314.86,
+            "b": 215.69
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 2,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "BLEU / EN-FR",
+          "text": "41.29",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 333.74,
+            "t": 206.75,
+            "r": 356.15,
+            "b": 215.71
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 3,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "7.7 · 1019",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 383.25,
+            "t": 205.24,
+            "r": 421.08,
+            "b": 215.53
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 4,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "1.2 · 1021",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 435.26,
+            "t": 205.24,
+            "r": 473.1,
+            "b": 215.53
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 0,
+          "row_label": "Transformer (base model)",
+          "col_label": "Model",
+          "text": "Transformer (base model)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 220.27,
+            "r": 240.34,
+            "b": 228.83
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 1,
+          "row_label": "Transformer (base model)",
+          "col_label": "BLEU / EN-DE",
+          "text": "27.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 294.94,
+            "t": 220.27,
+            "r": 312.37,
+            "b": 228.83
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 2,
+          "row_label": "Transformer (base model)",
+          "col_label": "BLEU / EN-FR",
+          "text": "38.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 336.22,
+            "t": 220.27,
+            "r": 353.66,
+            "b": 228.83
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 3,
+          "row_label": "Transformer (base model)",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "3.3 · 1018",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 407.34,
+            "t": 218.36,
+            "r": 450.74,
+            "b": 228.67
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 4,
+          "row_label": "Transformer (base model)",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "3.3 · 1018",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 407.34,
+            "t": 218.36,
+            "r": 450.74,
+            "b": 228.67
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 0,
+          "row_label": "Transformer (big)",
+          "col_label": "Model",
+          "text": "Transformer (big)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 136.67,
+            "t": 231.66,
+            "r": 207.97,
+            "b": 240.21
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 1,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-DE",
+          "text": "28.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 294.94,
+            "t": 231.27,
+            "r": 312.38,
+            "b": 240.22
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 2,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "text": "41.8",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 336.23,
+            "t": 231.27,
+            "r": 353.66,
+            "b": 240.22
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 3,
+          "row_label": "Transformer (big)",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "text": "2.3 · 1019",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 410.12,
+            "t": 229.76,
+            "r": 447.95,
+            "b": 240.04
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 4,
+          "row_label": "Transformer (big)",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "text": "2.3 · 1019",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 410.12,
+            "t": 229.76,
+            "r": 447.95,
+            "b": 240.04
+          }
+        }
+      ],
+      "markdown": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n\n| Model                           |   BLEU - EN-DE |   BLEU - EN-FR | Training Cost (FLOPs) - EN-DE   | Training Cost (FLOPs) - EN-FR   |\n|---------------------------------|----------------|----------------|---------------------------------|---------------------------------|\n| ByteNet [18]                    |          23.75 |                |                                 |                                 |\n| Deep-Att + PosUnk [39]          |                |           39.2 |                                 | 1.0 · 1020                      |\n| GNMT + RL [38]                  |           24.6 |          39.92 | 2.3 · 1019                      | 1.4 · 1020                      |\n| ConvS2S [9]                     |          25.16 |          40.46 | 9.6 · 1018                      | 1.5 · 1020                      |\n| MoE [32]                        |          26.03 |          40.56 | 2.0 · 1019                      | 1.2 · 1020                      |\n| Deep-Att + PosUnk Ensemble [39] |                |           40.4 |                                 | 8.0 · 1020                      |\n| GNMT + RL Ensemble [38]         |          26.30 |          41.16 | 1.8 · 1020                      | 1.1 · 1021                      |\n| ConvS2S Ensemble [9]            |          26.36 |          41.29 | 7.7 · 1019                      | 1.2 · 1021                      |\n| Transformer (base model)        |           27.3 |           38.1 | 3.3 · 1018                      | 3.3 · 1018                      |\n| Transformer (big)               |           28.4 |           41.8 | 2.3 · 1019                      | 2.3 · 1019                      |"
+    },
+    {
+      "table_id": "Table 3",
+      "page_no": 9,
+      "caption": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.",
+      "bbox": {
+        "l": 107.09,
+        "t": 663.48,
+        "r": 509.68,
+        "b": 406.71
+      },
+      "headers": [
+        "Col 1",
+        "N",
+        "dmodel",
+        "dff",
+        "h",
+        "dk",
+        "dv",
+        "Pdrop",
+        "ϵls",
+        "train steps",
+        "PPL (dev)",
+        "BLEU (dev)",
+        "params ×106"
+      ],
+      "row_labels": [
+        "Row 1",
+        "base",
+        "Row 3",
+        "Row 4",
+        "(A)",
+        "Row 6",
+        "Row 7",
+        "(B)",
+        "Row 9",
+        "Row 10",
+        "Row 11",
+        "(C)",
+        "Row 13",
+        "Row 14",
+        "Row 15",
+        "Row 16",
+        "Row 17",
+        "(D)",
+        "Row 19",
+        "(E)",
+        "big"
+      ],
+      "rows": [
+        [
+          "",
+          "N",
+          "dmodel",
+          "dff",
+          "h",
+          "dk",
+          "dv",
+          "Pdrop",
+          "ϵls",
+          "train steps",
+          "PPL (dev)",
+          "BLEU (dev)",
+          "params ×106"
+        ],
+        [
+          "base",
+          "6",
+          "512",
+          "2048",
+          "8",
+          "64",
+          "64",
+          "0.1",
+          "0.1",
+          "100K",
+          "4.92",
+          "25.8",
+          "65"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "512",
+          "512",
+          "",
+          "",
+          "",
+          "5.29",
+          "24.9",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "4",
+          "128",
+          "128",
+          "",
+          "",
+          "",
+          "5.00",
+          "25.5",
+          ""
+        ],
+        [
+          "(A)",
+          "",
+          "",
+          "",
+          "16",
+          "32",
+          "32",
+          "",
+          "",
+          "",
+          "4.91",
+          "25.8",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "32",
+          "16",
+          "16",
+          "",
+          "",
+          "",
+          "5.01",
+          "25.4",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "16",
+          "",
+          "",
+          "",
+          "",
+          "5.16",
+          "25.1",
+          "58"
+        ],
+        [
+          "(B)",
+          "",
+          "",
+          "",
+          "",
+          "32",
+          "",
+          "",
+          "",
+          "",
+          "5.01",
+          "25.4",
+          "60"
+        ],
+        [
+          "",
+          "2",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "6.11",
+          "23.7",
+          "36"
+        ],
+        [
+          "",
+          "4",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "5.19",
+          "25.3",
+          "50"
+        ],
+        [
+          "",
+          "8",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "4.88",
+          "25.5",
+          "80"
+        ],
+        [
+          "(C)",
+          "",
+          "256",
+          "",
+          "",
+          "32",
+          "32",
+          "",
+          "",
+          "",
+          "5.75",
+          "24.5",
+          "28"
+        ],
+        [
+          "",
+          "",
+          "1024",
+          "",
+          "",
+          "128",
+          "128",
+          "",
+          "",
+          "",
+          "4.66",
+          "26.0",
+          "168"
+        ],
+        [
+          "",
+          "",
+          "",
+          "1024",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "5.12",
+          "25.4",
+          "53"
+        ],
+        [
+          "",
+          "",
+          "",
+          "4096",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "4.75",
+          "26.2",
+          "90"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0.0",
+          "",
+          "",
+          "5.77",
+          "24.6",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0.2",
+          "",
+          "",
+          "4.95",
+          "25.5",
+          ""
+        ],
+        [
+          "(D)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0.0",
+          "",
+          "4.67",
+          "25.3",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0.2",
+          "",
+          "5.47",
+          "25.7",
+          ""
+        ],
+        [
+          "(E)",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "positional embedding instead of sinusoids",
+          "",
+          "4.92",
+          "25.7",
+          ""
+        ],
+        [
+          "big",
+          "6",
+          "1024",
+          "4096",
+          "16",
+          "",
+          "",
+          "0.3",
+          "",
+          "300K",
+          "4.33",
+          "26.4",
+          "213"
+        ]
+      ],
+      "cells": [
+        {
+          "row_idx": 0,
+          "col_idx": 0,
+          "row_label": "Row 1",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": true,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 1,
+          "row_label": "Row 1",
+          "col_label": "N",
+          "text": "N",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 146.13,
+            "t": 137.69,
+            "r": 154.13,
+            "b": 146.39
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 2,
+          "row_label": "Row 1",
+          "col_label": "dmodel",
+          "text": "dmodel",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 167.17,
+            "t": 137.69,
+            "r": 189.79,
+            "b": 147.43
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 3,
+          "row_label": "Row 1",
+          "col_label": "dff",
+          "text": "dff",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 207.13,
+            "t": 137.69,
+            "r": 216.79,
+            "b": 147.43
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 4,
+          "row_label": "Row 1",
+          "col_label": "h",
+          "text": "h",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 236.24,
+            "t": 137.69,
+            "r": 241.98,
+            "b": 146.39
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 5,
+          "row_label": "Row 1",
+          "col_label": "dk",
+          "text": "dk",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.48,
+            "t": 137.69,
+            "r": 267.89,
+            "b": 147.32
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 6,
+          "row_label": "Row 1",
+          "col_label": "dv",
+          "text": "dv",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 285.46,
+            "t": 137.69,
+            "r": 294.63,
+            "b": 147.32
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 7,
+          "row_label": "Row 1",
+          "col_label": "Pdrop",
+          "text": "Pdrop",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 309.84,
+            "t": 137.69,
+            "r": 332.34,
+            "b": 147.32
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 8,
+          "row_label": "Row 1",
+          "col_label": "ϵls",
+          "text": "ϵls",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 345.59,
+            "t": 137.69,
+            "r": 355.95,
+            "b": 147.32
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 9,
+          "row_label": "Row 1",
+          "col_label": "train steps",
+          "text": "train steps",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 370.31,
+            "t": 132.55,
+            "r": 390.23,
+            "b": 152.49
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 10,
+          "row_label": "Row 1",
+          "col_label": "PPL (dev)",
+          "text": "PPL (dev)",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 403.29,
+            "t": 132.55,
+            "r": 424.07,
+            "b": 152.49
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 11,
+          "row_label": "Row 1",
+          "col_label": "BLEU (dev)",
+          "text": "BLEU (dev)",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 436.02,
+            "t": 132.55,
+            "r": 462.03,
+            "b": 152.49
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 12,
+          "row_label": "Row 1",
+          "col_label": "params ×106",
+          "text": "params ×106",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 473.99,
+            "t": 132.55,
+            "r": 502.76,
+            "b": 152.32
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 0,
+          "row_label": "base",
+          "col_label": "Col 1",
+          "text": "base",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 116.47,
+            "t": 156.57,
+            "r": 134.17,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 1,
+          "row_label": "base",
+          "col_label": "N",
+          "text": "6",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 148.18,
+            "t": 156.57,
+            "r": 153.16,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 2,
+          "row_label": "base",
+          "col_label": "dmodel",
+          "text": "512",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 171.26,
+            "t": 156.57,
+            "r": 186.2,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 3,
+          "row_label": "base",
+          "col_label": "dff",
+          "text": "2048",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 202.25,
+            "t": 156.57,
+            "r": 222.17,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 4,
+          "row_label": "base",
+          "col_label": "h",
+          "text": "8",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 236.62,
+            "t": 156.57,
+            "r": 241.6,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 5,
+          "row_label": "base",
+          "col_label": "dk",
+          "text": "64",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.54,
+            "t": 156.57,
+            "r": 268.5,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 6,
+          "row_label": "base",
+          "col_label": "dv",
+          "text": "64",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 285.44,
+            "t": 156.57,
+            "r": 295.4,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 7,
+          "row_label": "base",
+          "col_label": "Pdrop",
+          "text": "0.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 315.12,
+            "t": 156.57,
+            "r": 327.57,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 8,
+          "row_label": "base",
+          "col_label": "ϵls",
+          "text": "0.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 344.79,
+            "t": 156.57,
+            "r": 357.25,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 9,
+          "row_label": "base",
+          "col_label": "train steps",
+          "text": "100K",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 369.2,
+            "t": 156.57,
+            "r": 391.34,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 10,
+          "row_label": "base",
+          "col_label": "PPL (dev)",
+          "text": "4.92",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 156.57,
+            "r": 422.4,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 11,
+          "row_label": "base",
+          "col_label": "BLEU (dev)",
+          "text": "25.8",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 156.57,
+            "r": 457.74,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 12,
+          "row_label": "base",
+          "col_label": "params ×106",
+          "text": "65",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 156.57,
+            "r": 493.35,
+            "b": 165.12
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 0,
+          "row_label": "Row 3",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 1,
+          "row_label": "Row 3",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 2,
+          "row_label": "Row 3",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 3,
+          "row_label": "Row 3",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 4,
+          "row_label": "Row 3",
+          "col_label": "h",
+          "text": "1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 236.62,
+            "t": 169.21,
+            "r": 241.6,
+            "b": 177.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 5,
+          "row_label": "Row 3",
+          "col_label": "dk",
+          "text": "512",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 256.04,
+            "t": 169.21,
+            "r": 270.99,
+            "b": 177.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 6,
+          "row_label": "Row 3",
+          "col_label": "dv",
+          "text": "512",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 282.94,
+            "t": 169.21,
+            "r": 297.89,
+            "b": 177.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 7,
+          "row_label": "Row 3",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 8,
+          "row_label": "Row 3",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 9,
+          "row_label": "Row 3",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 10,
+          "row_label": "Row 3",
+          "col_label": "PPL (dev)",
+          "text": "5.29",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 169.21,
+            "r": 422.4,
+            "b": 177.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 11,
+          "row_label": "Row 3",
+          "col_label": "BLEU (dev)",
+          "text": "24.9",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 169.21,
+            "r": 457.74,
+            "b": 177.76
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 12,
+          "row_label": "Row 3",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 0,
+          "row_label": "Row 4",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 1,
+          "row_label": "Row 4",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 2,
+          "row_label": "Row 4",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 3,
+          "row_label": "Row 4",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 4,
+          "row_label": "Row 4",
+          "col_label": "h",
+          "text": "4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 236.62,
+            "t": 180.12,
+            "r": 241.6,
+            "b": 188.67
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 5,
+          "row_label": "Row 4",
+          "col_label": "dk",
+          "text": "128",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 256.04,
+            "t": 180.12,
+            "r": 270.99,
+            "b": 188.67
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 6,
+          "row_label": "Row 4",
+          "col_label": "dv",
+          "text": "128",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 282.94,
+            "t": 180.12,
+            "r": 297.89,
+            "b": 188.67
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 7,
+          "row_label": "Row 4",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 8,
+          "row_label": "Row 4",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 9,
+          "row_label": "Row 4",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 10,
+          "row_label": "Row 4",
+          "col_label": "PPL (dev)",
+          "text": "5.00",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 180.12,
+            "r": 422.4,
+            "b": 188.67
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 11,
+          "row_label": "Row 4",
+          "col_label": "BLEU (dev)",
+          "text": "25.5",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 180.12,
+            "r": 457.74,
+            "b": 188.67
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 12,
+          "row_label": "Row 4",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 0,
+          "row_label": "(A)",
+          "col_label": "Col 1",
+          "text": "(A)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.41,
+            "t": 185.57,
+            "r": 132.23,
+            "b": 194.13
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 1,
+          "row_label": "(A)",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 2,
+          "row_label": "(A)",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 3,
+          "row_label": "(A)",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 4,
+          "row_label": "(A)",
+          "col_label": "h",
+          "text": "16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 234.13,
+            "t": 191.03,
+            "r": 244.09,
+            "b": 199.58
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 5,
+          "row_label": "(A)",
+          "col_label": "dk",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.54,
+            "t": 191.03,
+            "r": 268.5,
+            "b": 199.58
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 6,
+          "row_label": "(A)",
+          "col_label": "dv",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 285.43,
+            "t": 191.03,
+            "r": 295.4,
+            "b": 199.58
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 7,
+          "row_label": "(A)",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 8,
+          "row_label": "(A)",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 9,
+          "row_label": "(A)",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 10,
+          "row_label": "(A)",
+          "col_label": "PPL (dev)",
+          "text": "4.91",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 191.03,
+            "r": 422.4,
+            "b": 199.58
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 11,
+          "row_label": "(A)",
+          "col_label": "BLEU (dev)",
+          "text": "25.8",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 191.03,
+            "r": 457.74,
+            "b": 199.58
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 12,
+          "row_label": "(A)",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 0,
+          "row_label": "Row 6",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 1,
+          "row_label": "Row 6",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 2,
+          "row_label": "Row 6",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 3,
+          "row_label": "Row 6",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 4,
+          "row_label": "Row 6",
+          "col_label": "h",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 234.13,
+            "t": 201.94,
+            "r": 244.09,
+            "b": 210.49
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 5,
+          "row_label": "Row 6",
+          "col_label": "dk",
+          "text": "16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.54,
+            "t": 201.94,
+            "r": 268.5,
+            "b": 210.49
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 6,
+          "row_label": "Row 6",
+          "col_label": "dv",
+          "text": "16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 285.43,
+            "t": 201.94,
+            "r": 295.4,
+            "b": 210.49
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 7,
+          "row_label": "Row 6",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 8,
+          "row_label": "Row 6",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 9,
+          "row_label": "Row 6",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 10,
+          "row_label": "Row 6",
+          "col_label": "PPL (dev)",
+          "text": "5.01",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 201.94,
+            "r": 422.4,
+            "b": 210.49
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 11,
+          "row_label": "Row 6",
+          "col_label": "BLEU (dev)",
+          "text": "25.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 201.94,
+            "r": 457.74,
+            "b": 210.49
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 12,
+          "row_label": "Row 6",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 0,
+          "row_label": "Row 7",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 1,
+          "row_label": "Row 7",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 2,
+          "row_label": "Row 7",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 3,
+          "row_label": "Row 7",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 4,
+          "row_label": "Row 7",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 5,
+          "row_label": "Row 7",
+          "col_label": "dk",
+          "text": "16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.54,
+            "t": 214.57,
+            "r": 268.5,
+            "b": 223.13
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 6,
+          "row_label": "Row 7",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 7,
+          "row_label": "Row 7",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 8,
+          "row_label": "Row 7",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 9,
+          "row_label": "Row 7",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 10,
+          "row_label": "Row 7",
+          "col_label": "PPL (dev)",
+          "text": "5.16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 214.57,
+            "r": 422.4,
+            "b": 223.13
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 11,
+          "row_label": "Row 7",
+          "col_label": "BLEU (dev)",
+          "text": "25.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 214.57,
+            "r": 457.74,
+            "b": 223.13
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 12,
+          "row_label": "Row 7",
+          "col_label": "params ×106",
+          "text": "58",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 214.57,
+            "r": 493.35,
+            "b": 223.13
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 0,
+          "row_label": "(B)",
+          "col_label": "Col 1",
+          "text": "(B)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.68,
+            "t": 220.03,
+            "r": 131.96,
+            "b": 228.58
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 1,
+          "row_label": "(B)",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 2,
+          "row_label": "(B)",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 3,
+          "row_label": "(B)",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 4,
+          "row_label": "(B)",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 5,
+          "row_label": "(B)",
+          "col_label": "dk",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.54,
+            "t": 225.48,
+            "r": 268.5,
+            "b": 234.04
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 6,
+          "row_label": "(B)",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 7,
+          "row_label": "(B)",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 8,
+          "row_label": "(B)",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 9,
+          "row_label": "(B)",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 10,
+          "row_label": "(B)",
+          "col_label": "PPL (dev)",
+          "text": "5.01",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 225.48,
+            "r": 422.4,
+            "b": 234.04
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 11,
+          "row_label": "(B)",
+          "col_label": "BLEU (dev)",
+          "text": "25.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 225.48,
+            "r": 457.74,
+            "b": 234.04
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 12,
+          "row_label": "(B)",
+          "col_label": "params ×106",
+          "text": "60",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 225.48,
+            "r": 493.35,
+            "b": 234.04
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 0,
+          "row_label": "Row 9",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 1,
+          "row_label": "Row 9",
+          "col_label": "N",
+          "text": "2",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 148.18,
+            "t": 238.12,
+            "r": 153.16,
+            "b": 246.67
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 2,
+          "row_label": "Row 9",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 3,
+          "row_label": "Row 9",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 4,
+          "row_label": "Row 9",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 5,
+          "row_label": "Row 9",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 6,
+          "row_label": "Row 9",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 7,
+          "row_label": "Row 9",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 8,
+          "row_label": "Row 9",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 9,
+          "row_label": "Row 9",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 10,
+          "row_label": "Row 9",
+          "col_label": "PPL (dev)",
+          "text": "6.11",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 238.12,
+            "r": 422.4,
+            "b": 246.67
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 11,
+          "row_label": "Row 9",
+          "col_label": "BLEU (dev)",
+          "text": "23.7",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 238.12,
+            "r": 457.74,
+            "b": 246.67
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 12,
+          "row_label": "Row 9",
+          "col_label": "params ×106",
+          "text": "36",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 238.12,
+            "r": 493.35,
+            "b": 246.67
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 0,
+          "row_label": "Row 10",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 1,
+          "row_label": "Row 10",
+          "col_label": "N",
+          "text": "4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 148.18,
+            "t": 249.03,
+            "r": 153.16,
+            "b": 257.58
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 2,
+          "row_label": "Row 10",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 3,
+          "row_label": "Row 10",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 4,
+          "row_label": "Row 10",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 5,
+          "row_label": "Row 10",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 6,
+          "row_label": "Row 10",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 7,
+          "row_label": "Row 10",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 8,
+          "row_label": "Row 10",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 9,
+          "row_label": "Row 10",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 10,
+          "row_label": "Row 10",
+          "col_label": "PPL (dev)",
+          "text": "5.19",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 249.03,
+            "r": 422.4,
+            "b": 257.58
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 11,
+          "row_label": "Row 10",
+          "col_label": "BLEU (dev)",
+          "text": "25.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 249.03,
+            "r": 457.74,
+            "b": 257.58
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 12,
+          "row_label": "Row 10",
+          "col_label": "params ×106",
+          "text": "50",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 249.03,
+            "r": 493.35,
+            "b": 257.58
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 0,
+          "row_label": "Row 11",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 1,
+          "row_label": "Row 11",
+          "col_label": "N",
+          "text": "8",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 148.18,
+            "t": 259.94,
+            "r": 153.16,
+            "b": 268.49
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 2,
+          "row_label": "Row 11",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 3,
+          "row_label": "Row 11",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 4,
+          "row_label": "Row 11",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 5,
+          "row_label": "Row 11",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 6,
+          "row_label": "Row 11",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 7,
+          "row_label": "Row 11",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 8,
+          "row_label": "Row 11",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 9,
+          "row_label": "Row 11",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 10,
+          "row_label": "Row 11",
+          "col_label": "PPL (dev)",
+          "text": "4.88",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 259.94,
+            "r": 422.4,
+            "b": 268.49
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 11,
+          "row_label": "Row 11",
+          "col_label": "BLEU (dev)",
+          "text": "25.5",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 259.94,
+            "r": 457.74,
+            "b": 268.49
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 12,
+          "row_label": "Row 11",
+          "col_label": "params ×106",
+          "text": "80",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 259.94,
+            "r": 493.35,
+            "b": 268.49
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 0,
+          "row_label": "(C)",
+          "col_label": "Col 1",
+          "text": "(C)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.68,
+            "t": 270.85,
+            "r": 131.96,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 1,
+          "row_label": "(C)",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 2,
+          "row_label": "(C)",
+          "col_label": "dmodel",
+          "text": "256",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 171.26,
+            "t": 270.85,
+            "r": 186.2,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 3,
+          "row_label": "(C)",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 4,
+          "row_label": "(C)",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 5,
+          "row_label": "(C)",
+          "col_label": "dk",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 258.53,
+            "t": 270.85,
+            "r": 268.49,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 6,
+          "row_label": "(C)",
+          "col_label": "dv",
+          "text": "32",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 285.43,
+            "t": 270.85,
+            "r": 295.39,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 7,
+          "row_label": "(C)",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 8,
+          "row_label": "(C)",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 9,
+          "row_label": "(C)",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 10,
+          "row_label": "(C)",
+          "col_label": "PPL (dev)",
+          "text": "5.75",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 270.85,
+            "r": 422.4,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 11,
+          "row_label": "(C)",
+          "col_label": "BLEU (dev)",
+          "text": "24.5",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 270.85,
+            "r": 457.74,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 12,
+          "row_label": "(C)",
+          "col_label": "params ×106",
+          "text": "28",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 270.85,
+            "r": 493.35,
+            "b": 279.4
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 0,
+          "row_label": "Row 13",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 1,
+          "row_label": "Row 13",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 2,
+          "row_label": "Row 13",
+          "col_label": "dmodel",
+          "text": "1024",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 168.77,
+            "t": 281.76,
+            "r": 188.69,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 3,
+          "row_label": "Row 13",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 4,
+          "row_label": "Row 13",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 5,
+          "row_label": "Row 13",
+          "col_label": "dk",
+          "text": "128",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 256.04,
+            "t": 281.76,
+            "r": 270.99,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 6,
+          "row_label": "Row 13",
+          "col_label": "dv",
+          "text": "128",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 282.94,
+            "t": 281.76,
+            "r": 297.88,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 7,
+          "row_label": "Row 13",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 8,
+          "row_label": "Row 13",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 9,
+          "row_label": "Row 13",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 10,
+          "row_label": "Row 13",
+          "col_label": "PPL (dev)",
+          "text": "4.66",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 281.76,
+            "r": 422.4,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 11,
+          "row_label": "Row 13",
+          "col_label": "BLEU (dev)",
+          "text": "26.0",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 281.76,
+            "r": 457.74,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 12,
+          "row_label": "Row 13",
+          "col_label": "params ×106",
+          "text": "168",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 480.9,
+            "t": 281.76,
+            "r": 495.84,
+            "b": 290.31
+          }
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 0,
+          "row_label": "Row 14",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 1,
+          "row_label": "Row 14",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 2,
+          "row_label": "Row 14",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 3,
+          "row_label": "Row 14",
+          "col_label": "dff",
+          "text": "1024",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 202.25,
+            "t": 292.67,
+            "r": 222.17,
+            "b": 301.22
+          }
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 4,
+          "row_label": "Row 14",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 5,
+          "row_label": "Row 14",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 6,
+          "row_label": "Row 14",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 7,
+          "row_label": "Row 14",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 8,
+          "row_label": "Row 14",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 9,
+          "row_label": "Row 14",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 10,
+          "row_label": "Row 14",
+          "col_label": "PPL (dev)",
+          "text": "5.12",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 292.67,
+            "r": 422.4,
+            "b": 301.22
+          }
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 11,
+          "row_label": "Row 14",
+          "col_label": "BLEU (dev)",
+          "text": "25.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 292.67,
+            "r": 457.74,
+            "b": 301.22
+          }
+        },
+        {
+          "row_idx": 13,
+          "col_idx": 12,
+          "row_label": "Row 14",
+          "col_label": "params ×106",
+          "text": "53",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 292.67,
+            "r": 493.35,
+            "b": 301.22
+          }
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 0,
+          "row_label": "Row 15",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 1,
+          "row_label": "Row 15",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 2,
+          "row_label": "Row 15",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 3,
+          "row_label": "Row 15",
+          "col_label": "dff",
+          "text": "4096",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 202.25,
+            "t": 303.58,
+            "r": 222.17,
+            "b": 312.13
+          }
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 4,
+          "row_label": "Row 15",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 5,
+          "row_label": "Row 15",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 6,
+          "row_label": "Row 15",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 7,
+          "row_label": "Row 15",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 8,
+          "row_label": "Row 15",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 9,
+          "row_label": "Row 15",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 10,
+          "row_label": "Row 15",
+          "col_label": "PPL (dev)",
+          "text": "4.75",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 303.58,
+            "r": 422.4,
+            "b": 312.13
+          }
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 11,
+          "row_label": "Row 15",
+          "col_label": "BLEU (dev)",
+          "text": "26.2",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 303.58,
+            "r": 457.74,
+            "b": 312.13
+          }
+        },
+        {
+          "row_idx": 14,
+          "col_idx": 12,
+          "row_label": "Row 15",
+          "col_label": "params ×106",
+          "text": "90",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 483.39,
+            "t": 303.58,
+            "r": 493.35,
+            "b": 312.13
+          }
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 0,
+          "row_label": "Row 16",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 1,
+          "row_label": "Row 16",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 2,
+          "row_label": "Row 16",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 3,
+          "row_label": "Row 16",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 4,
+          "row_label": "Row 16",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 5,
+          "row_label": "Row 16",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 6,
+          "row_label": "Row 16",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 7,
+          "row_label": "Row 16",
+          "col_label": "Pdrop",
+          "text": "0.0",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 315.11,
+            "t": 316.21,
+            "r": 327.57,
+            "b": 324.77
+          }
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 8,
+          "row_label": "Row 16",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 9,
+          "row_label": "Row 16",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 10,
+          "row_label": "Row 16",
+          "col_label": "PPL (dev)",
+          "text": "5.77",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 316.21,
+            "r": 422.4,
+            "b": 324.77
+          }
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 11,
+          "row_label": "Row 16",
+          "col_label": "BLEU (dev)",
+          "text": "24.6",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 316.21,
+            "r": 457.74,
+            "b": 324.77
+          }
+        },
+        {
+          "row_idx": 15,
+          "col_idx": 12,
+          "row_label": "Row 16",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 0,
+          "row_label": "Row 17",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 1,
+          "row_label": "Row 17",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 2,
+          "row_label": "Row 17",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 3,
+          "row_label": "Row 17",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 4,
+          "row_label": "Row 17",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 5,
+          "row_label": "Row 17",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 6,
+          "row_label": "Row 17",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 7,
+          "row_label": "Row 17",
+          "col_label": "Pdrop",
+          "text": "0.2",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 315.11,
+            "t": 327.12,
+            "r": 327.57,
+            "b": 335.67
+          }
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 8,
+          "row_label": "Row 17",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 9,
+          "row_label": "Row 17",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 10,
+          "row_label": "Row 17",
+          "col_label": "PPL (dev)",
+          "text": "4.95",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 327.12,
+            "r": 422.4,
+            "b": 335.67
+          }
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 11,
+          "row_label": "Row 17",
+          "col_label": "BLEU (dev)",
+          "text": "25.5",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 327.12,
+            "r": 457.74,
+            "b": 335.67
+          }
+        },
+        {
+          "row_idx": 16,
+          "col_idx": 12,
+          "row_label": "Row 17",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 0,
+          "row_label": "(D)",
+          "col_label": "Col 1",
+          "text": "(D)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.41,
+            "t": 332.58,
+            "r": 132.23,
+            "b": 341.13
+          }
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 1,
+          "row_label": "(D)",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 2,
+          "row_label": "(D)",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 3,
+          "row_label": "(D)",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 4,
+          "row_label": "(D)",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 5,
+          "row_label": "(D)",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 6,
+          "row_label": "(D)",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 7,
+          "row_label": "(D)",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 8,
+          "row_label": "(D)",
+          "col_label": "ϵls",
+          "text": "0.0",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 344.79,
+            "t": 338.03,
+            "r": 357.25,
+            "b": 346.58
+          }
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 9,
+          "row_label": "(D)",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 10,
+          "row_label": "(D)",
+          "col_label": "PPL (dev)",
+          "text": "4.67",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 338.03,
+            "r": 422.4,
+            "b": 346.58
+          }
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 11,
+          "row_label": "(D)",
+          "col_label": "BLEU (dev)",
+          "text": "25.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 338.03,
+            "r": 457.74,
+            "b": 346.58
+          }
+        },
+        {
+          "row_idx": 17,
+          "col_idx": 12,
+          "row_label": "(D)",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 0,
+          "row_label": "Row 19",
+          "col_label": "Col 1",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 1,
+          "row_label": "Row 19",
+          "col_label": "N",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 2,
+          "row_label": "Row 19",
+          "col_label": "dmodel",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 3,
+          "row_label": "Row 19",
+          "col_label": "dff",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 4,
+          "row_label": "Row 19",
+          "col_label": "h",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 5,
+          "row_label": "Row 19",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 6,
+          "row_label": "Row 19",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 7,
+          "row_label": "Row 19",
+          "col_label": "Pdrop",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 8,
+          "row_label": "Row 19",
+          "col_label": "ϵls",
+          "text": "0.2",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 344.79,
+            "t": 348.94,
+            "r": 357.25,
+            "b": 357.49
+          }
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 9,
+          "row_label": "Row 19",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 10,
+          "row_label": "Row 19",
+          "col_label": "PPL (dev)",
+          "text": "5.47",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 348.94,
+            "r": 422.4,
+            "b": 357.49
+          }
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 11,
+          "row_label": "Row 19",
+          "col_label": "BLEU (dev)",
+          "text": "25.7",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 348.94,
+            "r": 457.74,
+            "b": 357.49
+          }
+        },
+        {
+          "row_idx": 18,
+          "col_idx": 12,
+          "row_label": "Row 19",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 0,
+          "row_label": "(E)",
+          "col_label": "Col 1",
+          "text": "(E)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.96,
+            "t": 361.58,
+            "r": 131.68,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 1,
+          "row_label": "(E)",
+          "col_label": "N",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 2,
+          "row_label": "(E)",
+          "col_label": "dmodel",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 3,
+          "row_label": "(E)",
+          "col_label": "dff",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 4,
+          "row_label": "(E)",
+          "col_label": "h",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 5,
+          "row_label": "(E)",
+          "col_label": "dk",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 6,
+          "row_label": "(E)",
+          "col_label": "dv",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 7,
+          "row_label": "(E)",
+          "col_label": "Pdrop",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 8,
+          "row_label": "(E)",
+          "col_label": "ϵls",
+          "text": "positional embedding instead of sinusoids",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 178.63,
+            "t": 361.58,
+            "r": 345.79,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 9,
+          "row_label": "(E)",
+          "col_label": "train steps",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 10,
+          "row_label": "(E)",
+          "col_label": "PPL (dev)",
+          "text": "4.92",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 361.58,
+            "r": 422.4,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 11,
+          "row_label": "(E)",
+          "col_label": "BLEU (dev)",
+          "text": "25.7",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 361.58,
+            "r": 457.74,
+            "b": 370.13
+          }
+        },
+        {
+          "row_idx": 19,
+          "col_idx": 12,
+          "row_label": "(E)",
+          "col_label": "params ×106",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 0,
+          "row_label": "big",
+          "col_label": "Col 1",
+          "text": "big",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 118.95,
+            "t": 374.22,
+            "r": 131.69,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 1,
+          "row_label": "big",
+          "col_label": "N",
+          "text": "6",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 148.18,
+            "t": 374.22,
+            "r": 153.16,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 2,
+          "row_label": "big",
+          "col_label": "dmodel",
+          "text": "1024",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 168.76,
+            "t": 374.22,
+            "r": 188.69,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 3,
+          "row_label": "big",
+          "col_label": "dff",
+          "text": "4096",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 202.25,
+            "t": 374.22,
+            "r": 222.17,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 4,
+          "row_label": "big",
+          "col_label": "h",
+          "text": "16",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 234.13,
+            "t": 374.22,
+            "r": 244.09,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 5,
+          "row_label": "big",
+          "col_label": "dk",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 6,
+          "row_label": "big",
+          "col_label": "dv",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 7,
+          "row_label": "big",
+          "col_label": "Pdrop",
+          "text": "0.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 315.12,
+            "t": 374.22,
+            "r": 327.57,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 8,
+          "row_label": "big",
+          "col_label": "ϵls",
+          "text": "",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": null
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 9,
+          "row_label": "big",
+          "col_label": "train steps",
+          "text": "300K",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 369.2,
+            "t": 374.22,
+            "r": 391.34,
+            "b": 382.77
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 10,
+          "row_label": "big",
+          "col_label": "PPL (dev)",
+          "text": "4.33",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 404.96,
+            "t": 373.83,
+            "r": 422.4,
+            "b": 382.78
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 11,
+          "row_label": "big",
+          "col_label": "BLEU (dev)",
+          "text": "26.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 440.31,
+            "t": 373.83,
+            "r": 457.74,
+            "b": 382.78
+          }
+        },
+        {
+          "row_idx": 20,
+          "col_idx": 12,
+          "row_label": "big",
+          "col_label": "params ×106",
+          "text": "213",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 480.9,
+            "t": 374.22,
+            "r": 495.85,
+            "b": 382.77
+          }
+        }
+      ],
+      "markdown": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.\n\n|      | N                                         | dmodel                                    | dff                                       | h                                         | dk                                        | dv                                        | Pdrop                                     | ϵls                                       | train steps   |   PPL (dev) |   BLEU (dev) |   params ×106 |\n|------|-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------|---------------|-------------|--------------|---------------|\n| base | 6                                         | 512                                       | 2048                                      | 8                                         | 64                                        | 64                                        | 0.1                                       | 0.1                                       | 100K          |        4.92 |         25.8 |            65 |\n|      |                                           |                                           |                                           | 1                                         | 512                                       | 512                                       |                                           |                                           |               |        5.29 |         24.9 |               |\n|      |                                           |                                           |                                           | 4                                         | 128                                       | 128                                       |                                           |                                           |               |        5.00 |         25.5 |               |\n| (A)  |                                           |                                           |                                           | 16                                        | 32                                        | 32                                        |                                           |                                           |               |        4.91 |         25.8 |               |\n|      |                                           |                                           |                                           | 32                                        | 16                                        | 16                                        |                                           |                                           |               |        5.01 |         25.4 |               |\n|      |                                           |                                           |                                           |                                           | 16                                        |                                           |                                           |                                           |               |        5.16 |         25.1 |            58 |\n| (B)  |                                           |                                           |                                           |                                           | 32                                        |                                           |                                           |                                           |               |        5.01 |         25.4 |            60 |\n|      | 2                                         |                                           |                                           |                                           |                                           |                                           |                                           |                                           |               |        6.11 |         23.7 |            36 |\n|      | 4                                         |                                           |                                           |                                           |                                           |                                           |                                           |                                           |               |        5.19 |         25.3 |            50 |\n|      | 8                                         |                                           |                                           |                                           |                                           |                                           |                                           |                                           |               |        4.88 |         25.5 |            80 |\n| (C)  |                                           | 256                                       |                                           |                                           | 32                                        | 32                                        |                                           |                                           |               |        5.75 |         24.5 |            28 |\n|      |                                           | 1024                                      |                                           |                                           | 128                                       | 128                                       |                                           |                                           |               |        4.66 |         26.0 |           168 |\n|      |                                           |                                           | 1024                                      |                                           |                                           |                                           |                                           |                                           |               |        5.12 |         25.4 |            53 |\n|      |                                           |                                           | 4096                                      |                                           |                                           |                                           |                                           |                                           |               |        4.75 |         26.2 |            90 |\n|      |                                           |                                           |                                           |                                           |                                           |                                           | 0.0                                       |                                           |               |        5.77 |         24.6 |               |\n|      |                                           |                                           |                                           |                                           |                                           |                                           | 0.2                                       |                                           |               |        4.95 |         25.5 |               |\n| (D)  |                                           |                                           |                                           |                                           |                                           |                                           |                                           | 0.0                                       |               |        4.67 |         25.3 |               |\n|      |                                           |                                           |                                           |                                           |                                           |                                           |                                           | 0.2                                       |               |        5.47 |         25.7 |               |\n| (E)  | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids | positional embedding instead of sinusoids |               |        4.92 |         25.7 |               |\n| big  | 6                                         | 1024                                      | 4096                                      | 16                                        |                                           |                                           | 0.3                                       |                                           | 300K          |        4.33 |         26.4 |           213 |"
+    },
+    {
+      "table_id": "Table 4",
+      "page_no": 10,
+      "caption": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)",
+      "bbox": {
+        "l": 144.13,
+        "t": 699.57,
+        "r": 467.54,
+        "b": 554.59
+      },
+      "headers": [
+        "Parser",
+        "Training",
+        "WSJ 23 F1"
+      ],
+      "row_labels": [
+        "Parser",
+        "Vinyals & Kaiser el al. (2014) [37]",
+        "Petrov et al. (2006) [29]",
+        "Zhu et al. (2013) [40]",
+        "Dyer et al. (2016) [8]",
+        "Transformer (4 layers)",
+        "Zhu et al. (2013) [40]",
+        "Huang & Harper (2009) [14]",
+        "McClosky et al. (2006) [26]",
+        "Vinyals & Kaiser el al. (2014) [37]",
+        "Transformer (4 layers)",
+        "Luong et al. (2015) [23]",
+        "Dyer et al. (2016) [8]"
+      ],
+      "rows": [
+        [
+          "Parser",
+          "Training",
+          "WSJ 23 F1"
+        ],
+        [
+          "Vinyals & Kaiser el al. (2014) [37]",
+          "WSJ only, discriminative",
+          "88.3"
+        ],
+        [
+          "Petrov et al. (2006) [29]",
+          "WSJ only, discriminative",
+          "90.4"
+        ],
+        [
+          "Zhu et al. (2013) [40]",
+          "WSJ only, discriminative",
+          "90.4"
+        ],
+        [
+          "Dyer et al. (2016) [8]",
+          "WSJ only, discriminative",
+          "91.7"
+        ],
+        [
+          "Transformer (4 layers)",
+          "WSJ only, discriminative",
+          "91.3"
+        ],
+        [
+          "Zhu et al. (2013) [40]",
+          "semi-supervised",
+          "91.3"
+        ],
+        [
+          "Huang & Harper (2009) [14]",
+          "semi-supervised",
+          "91.3"
+        ],
+        [
+          "McClosky et al. (2006) [26]",
+          "semi-supervised",
+          "92.1"
+        ],
+        [
+          "Vinyals & Kaiser el al. (2014) [37]",
+          "semi-supervised",
+          "92.1"
+        ],
+        [
+          "Transformer (4 layers)",
+          "semi-supervised",
+          "92.7"
+        ],
+        [
+          "Luong et al. (2015) [23]",
+          "multi-task",
+          "93.0"
+        ],
+        [
+          "Dyer et al. (2016) [8]",
+          "generative",
+          "93.3"
+        ]
+      ],
+      "cells": [
+        {
+          "row_idx": 0,
+          "col_idx": 0,
+          "row_label": "Parser",
+          "col_label": "Parser",
+          "text": "Parser",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 206.76,
+            "t": 94.91,
+            "r": 234.87,
+            "b": 103.87
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 1,
+          "row_label": "Parser",
+          "col_label": "Training",
+          "text": "Training",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 334.08,
+            "t": 94.91,
+            "r": 371,
+            "b": 103.87
+          }
+        },
+        {
+          "row_idx": 0,
+          "col_idx": 2,
+          "row_label": "Parser",
+          "col_label": "WSJ 23 F1",
+          "text": "WSJ 23 F1",
+          "is_column_header": true,
+          "is_row_header": false,
+          "bbox": {
+            "l": 414.48,
+            "t": 94.91,
+            "r": 460.97,
+            "b": 103.87
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 0,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "Parser",
+          "text": "Vinyals & Kaiser el al. (2014) [37]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 151.03,
+            "t": 106.6,
+            "r": 290.6,
+            "b": 115.16
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 1,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "Training",
+          "text": "WSJ only, discriminative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 302.56,
+            "t": 106.6,
+            "r": 402.52,
+            "b": 115.16
+          }
+        },
+        {
+          "row_idx": 1,
+          "col_idx": 2,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "WSJ 23 F1",
+          "text": "88.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 106.6,
+            "r": 446.44,
+            "b": 115.16
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 0,
+          "row_label": "Petrov et al. (2006) [29]",
+          "col_label": "Parser",
+          "text": "Petrov et al. (2006) [29]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 172.59,
+            "t": 117.51,
+            "r": 269.04,
+            "b": 126.07
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 1,
+          "row_label": "Petrov et al. (2006) [29]",
+          "col_label": "Training",
+          "text": "WSJ only, discriminative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 302.56,
+            "t": 117.51,
+            "r": 402.52,
+            "b": 126.07
+          }
+        },
+        {
+          "row_idx": 2,
+          "col_idx": 2,
+          "row_label": "Petrov et al. (2006) [29]",
+          "col_label": "WSJ 23 F1",
+          "text": "90.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 117.51,
+            "r": 446.44,
+            "b": 126.07
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 0,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "Parser",
+          "text": "Zhu et al. (2013) [40]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 177.49,
+            "t": 128.42,
+            "r": 264.14,
+            "b": 136.97
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 1,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "Training",
+          "text": "WSJ only, discriminative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 302.56,
+            "t": 128.42,
+            "r": 402.52,
+            "b": 136.97
+          }
+        },
+        {
+          "row_idx": 3,
+          "col_idx": 2,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "WSJ 23 F1",
+          "text": "90.4",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 128.42,
+            "r": 446.44,
+            "b": 136.97
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 0,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "Parser",
+          "text": "Dyer et al. (2016) [8]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 178.05,
+            "t": 139.33,
+            "r": 263.58,
+            "b": 147.88
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 1,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "Training",
+          "text": "WSJ only, discriminative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 302.56,
+            "t": 139.33,
+            "r": 402.52,
+            "b": 147.88
+          }
+        },
+        {
+          "row_idx": 4,
+          "col_idx": 2,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "WSJ 23 F1",
+          "text": "91.7",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 139.33,
+            "r": 446.44,
+            "b": 147.88
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 0,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "Parser",
+          "text": "Transformer (4 layers)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 175.9,
+            "t": 150.24,
+            "r": 265.73,
+            "b": 158.79
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 1,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "Training",
+          "text": "WSJ only, discriminative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 302.56,
+            "t": 150.24,
+            "r": 402.52,
+            "b": 158.79
+          }
+        },
+        {
+          "row_idx": 5,
+          "col_idx": 2,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "WSJ 23 F1",
+          "text": "91.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 150.24,
+            "r": 446.44,
+            "b": 158.79
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 0,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "Parser",
+          "text": "Zhu et al. (2013) [40]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 177.49,
+            "t": 161.15,
+            "r": 264.14,
+            "b": 169.7
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 1,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "Training",
+          "text": "semi-supervised",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 320.17,
+            "t": 161.15,
+            "r": 384.91,
+            "b": 169.7
+          }
+        },
+        {
+          "row_idx": 6,
+          "col_idx": 2,
+          "row_label": "Zhu et al. (2013) [40]",
+          "col_label": "WSJ 23 F1",
+          "text": "91.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 161.15,
+            "r": 446.44,
+            "b": 169.7
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 0,
+          "row_label": "Huang & Harper (2009) [14]",
+          "col_label": "Parser",
+          "text": "Huang & Harper (2009) [14]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 163.27,
+            "t": 172.06,
+            "r": 278.36,
+            "b": 180.61
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 1,
+          "row_label": "Huang & Harper (2009) [14]",
+          "col_label": "Training",
+          "text": "semi-supervised",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 320.17,
+            "t": 172.06,
+            "r": 384.91,
+            "b": 180.61
+          }
+        },
+        {
+          "row_idx": 7,
+          "col_idx": 2,
+          "row_label": "Huang & Harper (2009) [14]",
+          "col_label": "WSJ 23 F1",
+          "text": "91.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 172.06,
+            "r": 446.44,
+            "b": 180.61
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 0,
+          "row_label": "McClosky et al. (2006) [26]",
+          "col_label": "Parser",
+          "text": "McClosky et al. (2006) [26]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 164.83,
+            "t": 182.97,
+            "r": 276.79,
+            "b": 191.52
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 1,
+          "row_label": "McClosky et al. (2006) [26]",
+          "col_label": "Training",
+          "text": "semi-supervised",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 320.17,
+            "t": 182.97,
+            "r": 384.91,
+            "b": 191.52
+          }
+        },
+        {
+          "row_idx": 8,
+          "col_idx": 2,
+          "row_label": "McClosky et al. (2006) [26]",
+          "col_label": "WSJ 23 F1",
+          "text": "92.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 182.97,
+            "r": 446.44,
+            "b": 191.52
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 0,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "Parser",
+          "text": "Vinyals & Kaiser el al. (2014) [37]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 151.03,
+            "t": 193.88,
+            "r": 290.6,
+            "b": 202.43
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 1,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "Training",
+          "text": "semi-supervised",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 320.17,
+            "t": 193.88,
+            "r": 384.91,
+            "b": 202.43
+          }
+        },
+        {
+          "row_idx": 9,
+          "col_idx": 2,
+          "row_label": "Vinyals & Kaiser el al. (2014) [37]",
+          "col_label": "WSJ 23 F1",
+          "text": "92.1",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 193.88,
+            "r": 446.44,
+            "b": 202.43
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 0,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "Parser",
+          "text": "Transformer (4 layers)",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 175.9,
+            "t": 204.79,
+            "r": 265.73,
+            "b": 213.34
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 1,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "Training",
+          "text": "semi-supervised",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 320.17,
+            "t": 204.79,
+            "r": 384.91,
+            "b": 213.34
+          }
+        },
+        {
+          "row_idx": 10,
+          "col_idx": 2,
+          "row_label": "Transformer (4 layers)",
+          "col_label": "WSJ 23 F1",
+          "text": "92.7",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 204.79,
+            "r": 446.44,
+            "b": 213.34
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 0,
+          "row_label": "Luong et al. (2015) [23]",
+          "col_label": "Parser",
+          "text": "Luong et al. (2015) [23]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 172.51,
+            "t": 215.7,
+            "r": 269.12,
+            "b": 224.25
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 1,
+          "row_label": "Luong et al. (2015) [23]",
+          "col_label": "Training",
+          "text": "multi-task",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 332.34,
+            "t": 215.7,
+            "r": 372.74,
+            "b": 224.25
+          }
+        },
+        {
+          "row_idx": 11,
+          "col_idx": 2,
+          "row_label": "Luong et al. (2015) [23]",
+          "col_label": "WSJ 23 F1",
+          "text": "93.0",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 215.7,
+            "r": 446.44,
+            "b": 224.25
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 0,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "Parser",
+          "text": "Dyer et al. (2016) [8]",
+          "is_column_header": false,
+          "is_row_header": true,
+          "bbox": {
+            "l": 178.05,
+            "t": 226.6,
+            "r": 263.58,
+            "b": 235.16
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 1,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "Training",
+          "text": "generative",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 331.99,
+            "t": 226.6,
+            "r": 373.09,
+            "b": 235.16
+          }
+        },
+        {
+          "row_idx": 12,
+          "col_idx": 2,
+          "row_label": "Dyer et al. (2016) [8]",
+          "col_label": "WSJ 23 F1",
+          "text": "93.3",
+          "is_column_header": false,
+          "is_row_header": false,
+          "bbox": {
+            "l": 429.01,
+            "t": 226.6,
+            "r": 446.44,
+            "b": 235.16
+          }
+        }
+      ],
+      "markdown": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)\n\n| Parser                              | Training                 |   WSJ 23 F1 |\n|-------------------------------------|--------------------------|-------------|\n| Vinyals & Kaiser el al. (2014) [37] | WSJ only, discriminative |        88.3 |\n| Petrov et al. (2006) [29]           | WSJ only, discriminative |        90.4 |\n| Zhu et al. (2013) [40]              | WSJ only, discriminative |        90.4 |\n| Dyer et al. (2016) [8]              | WSJ only, discriminative |        91.7 |\n| Transformer (4 layers)              | WSJ only, discriminative |        91.3 |\n| Zhu et al. (2013) [40]              | semi-supervised          |        91.3 |\n| Huang & Harper (2009) [14]          | semi-supervised          |        91.3 |\n| McClosky et al. (2006) [26]         | semi-supervised          |        92.1 |\n| Vinyals & Kaiser el al. (2014) [37] | semi-supervised          |        92.1 |\n| Transformer (4 layers)              | semi-supervised          |        92.7 |\n| Luong et al. (2015) [23]            | multi-task               |        93.0 |\n| Dyer et al. (2016) [8]              | generative               |        93.3 |"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim_text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+      "section": "Abstract",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "confidence": 1,
+      "explanation": "Table 2 shows Transformer (big) achieves 28.4 BLEU for EN-DE, which improves over ConvS2S Ensemble (26.36) by more than 2 BLEU.",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (big)",
+        "col_label": "BLEU / EN-DE",
+        "cell_value": "28.4",
+        "matched_row_idx": 11,
+        "matched_col_idx": 1,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "28.4",
+          "matched_row_idx": 11,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+        },
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "26.36",
+          "matched_row_idx": 9,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [9, 1] = '26.36' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "percentage_points",
+        "claimed_value": 2,
+        "evidence_value": 28.4,
+        "baseline_value": 26.36,
+        "computed_delta_pp": 2.04,
+        "computed_relative_pct": 7.739,
+        "difference": 0.04,
+        "tolerance": 0.5,
+        "within_tolerance": true,
+        "note": "Delta (pp) check: 28.4 - 26.36 = +2.04 pp (relative change: +7.74%); claimed 2 (|diff|=0.04, tol=0.5) -> MATCH."
+      },
+      "validation_status": "VERIFIED"
+    },
+    {
+      "claim_id": "C2",
+      "claim_text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs.",
+      "section": "Abstract",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "confidence": 1,
+      "explanation": "Table 2 confirms Transformer (big) achieves a BLEU score of 41.8 on EN-FR.",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (big)",
+        "col_label": "BLEU / EN-FR",
+        "cell_value": "41.8",
+        "matched_row_idx": 11,
+        "matched_col_idx": 2,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "cell_value": "41.8",
+          "matched_row_idx": 11,
+          "matched_col_idx": 2,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "absolute",
+        "claimed_value": 41.8,
+        "evidence_value": 41.8,
+        "baseline_value": null,
+        "computed_delta_pp": null,
+        "computed_relative_pct": null,
+        "difference": 0,
+        "tolerance": 0.05,
+        "within_tolerance": true,
+        "note": "Absolute check: claimed 41.8 vs verified cell 41.8 (|diff|=0, tol=0.05) -> MATCH."
+      },
+      "validation_status": "VERIFIED"
+    },
+    {
+      "claim_id": "C3",
+      "claim_text": "On the WMT 2014 English-to-German translation task, the big transformer model outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+      "section": "6.1 Machine Translation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "confidence": 1,
+      "explanation": "Table 2 lists Transformer (big) with 28.4 BLEU on EN-DE, exceeding ConvS2S Ensemble (26.36) by more than 2.0 BLEU.",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (big)",
+        "col_label": "BLEU / EN-DE",
+        "cell_value": "28.4",
+        "matched_row_idx": 11,
+        "matched_col_idx": 1,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "28.4",
+          "matched_row_idx": 11,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+        },
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "ConvS2S Ensemble [9]",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "26.36",
+          "matched_row_idx": 9,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [9, 1] = '26.36' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "percentage_points",
+        "claimed_value": 2,
+        "evidence_value": 28.4,
+        "baseline_value": 26.36,
+        "computed_delta_pp": 2.04,
+        "computed_relative_pct": 7.739,
+        "difference": 0.04,
+        "tolerance": 0.5,
+        "within_tolerance": true,
+        "note": "Delta (pp) check: 28.4 - 26.36 = +2.04 pp (relative change: +7.74%); claimed 2 (|diff|=0.04, tol=0.5) -> MATCH."
+      },
+      "validation_status": "VERIFIED"
+    },
+    {
+      "claim_id": "C4",
+      "claim_text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+      "section": "6.1 Machine Translation",
+      "verdict": "CONTRADICTED",
+      "llm_verdict": "CONTRADICTED",
+      "confidence": 1,
+      "explanation": "Table 2 reports the EN-FR BLEU score for Transformer (big) as 41.8, not 41.0.",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (big)",
+        "col_label": "BLEU / EN-FR",
+        "cell_value": "41.8",
+        "matched_row_idx": 11,
+        "matched_col_idx": 2,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "cell_value": "41.8",
+          "matched_row_idx": 11,
+          "matched_col_idx": 2,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "absolute",
+        "claimed_value": 41,
+        "evidence_value": 41.8,
+        "baseline_value": null,
+        "computed_delta_pp": null,
+        "computed_relative_pct": null,
+        "difference": 0.8,
+        "tolerance": 0.5,
+        "within_tolerance": false,
+        "note": "Absolute check: claimed 41 vs verified cell 41.8 (|diff|=0.8, tol=0.5) -> MISMATCH."
+      },
+      "validation_status": "VERIFIED"
+    },
+    {
+      "claim_id": "C5",
+      "claim_text": "For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds, and we trained the base models for a total of 100,000 steps or 12 hours.",
+      "section": "5.2 Hardware and Schedule",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "llm_verdict": "INSUFFICIENT_EVIDENCE",
+      "confidence": 1,
+      "explanation": "No table provides seconds per training step or total training hours.",
+      "evidence": null,
+      "evidence_refs": [],
+      "numeric_check": null,
+      "validation_status": "NO_EVIDENCE_CLAIMED"
+    },
+    {
+      "claim_id": "C6",
+      "claim_text": "For our big models, step time was 1.0 seconds, and the big models were trained for 300,000 steps (3.5 days).",
+      "section": "5.2 Hardware and Schedule",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "llm_verdict": "INSUFFICIENT_EVIDENCE",
+      "confidence": 1,
+      "explanation": "No table provides step time for big models.",
+      "evidence": null,
+      "evidence_refs": [],
+      "numeric_check": null,
+      "validation_status": "NO_EVIDENCE_CLAIMED"
+    },
+    {
+      "claim_id": "C7",
+      "claim_text": "The Transformer (base model) achieves a BLEU score of 27.3 on EN-DE with a training cost of 3.3 * 10^18 FLOPs.",
+      "section": "6.1 Machine Translation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "confidence": 1,
+      "explanation": "Table 2 gives 27.3 for BLEU - EN-DE and 3.3 · 1018 for Training Cost (FLOPs) - EN-DE for Transformer (base model).",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (base model)",
+        "col_label": "BLEU / EN-DE",
+        "cell_value": "27.3",
+        "matched_row_idx": 10,
+        "matched_col_idx": 1,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [10, 1] = '27.3' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (base model)",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "27.3",
+          "matched_row_idx": 10,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [10, 1] = '27.3' in Table 2."
+        },
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (base model)",
+          "col_label": "Training Cost (FLOPs) / EN-DE",
+          "cell_value": "3.3 · 1018",
+          "matched_row_idx": 10,
+          "matched_col_idx": 3,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [10, 3] = '3.3 · 1018' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "absolute",
+        "claimed_value": 27.3,
+        "evidence_value": 27.3,
+        "baseline_value": null,
+        "computed_delta_pp": null,
+        "computed_relative_pct": null,
+        "difference": 0,
+        "tolerance": 0.05,
+        "within_tolerance": true,
+        "note": "Absolute check: claimed 27.3 vs verified cell 27.3 (|diff|=0, tol=0.05) -> MATCH."
+      },
+      "validation_status": "VERIFIED"
+    },
+    {
+      "claim_id": "C8",
+      "claim_text": "The Transformer (big) achieves a BLEU score of 41.8 on EN-FR with a training cost of 2.3 * 10^19 FLOPs.",
+      "section": "6.1 Machine Translation",
+      "verdict": "SUPPORTED",
+      "llm_verdict": "SUPPORTED",
+      "confidence": 1,
+      "explanation": "Table 2 lists 41.8 for BLEU - EN-FR and 2.3 · 1019 for Training Cost (FLOPs) - EN-FR for Transformer (big).",
+      "evidence": {
+        "table_id": "Table 2",
+        "page_no": 8,
+        "row_label": "Transformer (big)",
+        "col_label": "BLEU / EN-FR",
+        "cell_value": "41.8",
+        "matched_row_idx": 11,
+        "matched_col_idx": 2,
+        "verified_in_document": true,
+        "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+      },
+      "evidence_refs": [
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "cell_value": "41.8",
+          "matched_row_idx": 11,
+          "matched_col_idx": 2,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+        },
+        {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "Training Cost (FLOPs) / EN-FR",
+          "cell_value": "2.3 · 1019",
+          "matched_row_idx": 11,
+          "matched_col_idx": 4,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 4] = '2.3 · 1019' in Table 2."
+        }
+      ],
+      "numeric_check": {
+        "performed": true,
+        "comparison_type": "absolute",
+        "claimed_value": 41.8,
+        "evidence_value": 41.8,
+        "baseline_value": null,
+        "computed_delta_pp": null,
+        "computed_relative_pct": null,
+        "difference": 0,
+        "tolerance": 0.05,
+        "within_tolerance": true,
+        "note": "Absolute check: claimed 41.8 vs verified cell 41.8 (|diff|=0, tol=0.05) -> MATCH."
+      },
+      "validation_status": "VERIFIED"
+    }
+  ],
+  "filename": "attention_1706_03762.pdf",
+  "file_url": "/uploads/1ebcdb4699_attention_1706_03762.pdf",
+  "is_pdf": true
+}

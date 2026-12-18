@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="20" y1="18" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square base -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#334155" stroke-width="4"/>
+  <!-- Subtle scientific table grid lines -->
+  <g stroke="#334155" stroke-width="2" opacity="0.55">
+    <line x1="24" y1="42" x2="104" y2="42"/>
+    <line x1="24" y1="64" x2="104" y2="64"/>
+    <line x1="24" y1="86" x2="104" y2="86"/>
+    <line x1="48" y1="28" x2="48" y2="100"/>
+    <line x1="80" y1="28" x2="80" y2="100"/>
+  </g>
+  <!-- Shield outline -->
+  <path d="M64 18 L102 32 V63 C102 87 85 103 64 112 C43 103 26 87 26 63 V32 L64 18 Z"
+        fill="#0f172a" fill-opacity="0.72" stroke="url(#accent)" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Bold VeriClaim V-Checkmark -->
+  <path d="M44 62 L58 78 L86 46"
+        stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,452 @@
+{
+  "fixture": "attention_1706_03762.pdf",
+  "test_a": {
+    "num_pages": 15,
+    "num_tables": 4,
+    "parse_time_sec": 140.29,
+    "audit_time_sec": 167.33,
+    "model_used": "gemini-3.5-flash-lite",
+    "summary": {
+      "SUPPORTED": 5,
+      "CONTRADICTED": 1,
+      "WEAKLY_SUPPORTED": 0,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "validation_summary": {
+      "VERIFIED": 6,
+      "DOWNGRADED_UNVERIFIED_EVIDENCE": 0,
+      "OVERRIDDEN_NUMERIC_MISMATCH": 0,
+      "NO_EVIDENCE_CLAIMED": 2
+    },
+    "claims": [
+      {
+        "claim_id": "C1",
+        "claim_text": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+        "section": "Abstract",
+        "verdict": "SUPPORTED",
+        "llm_verdict": "SUPPORTED",
+        "confidence": 1.0,
+        "explanation": "Table 2 lists the Transformer (big) model with a BLEU score of 28.4 on EN-DE, which exceeds the best previous ensemble model (ConvS2S Ensemble) at 26.36 by more than 2 BLEU points.",
+        "evidence": {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "28.4",
+          "matched_row_idx": 11,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (big)",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "28.4",
+            "matched_row_idx": 11,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+          },
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "ConvS2S Ensemble [9]",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "26.36",
+            "matched_row_idx": 9,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [9, 1] = '26.36' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "percentage_points",
+          "claimed_value": 2.0,
+          "evidence_value": 28.4,
+          "baseline_value": 26.36,
+          "computed_delta_pp": 2.04,
+          "computed_relative_pct": 7.739,
+          "difference": 0.04,
+          "tolerance": 0.5,
+          "within_tolerance": true,
+          "note": "Delta (pp) check: 28.4 - 26.36 = +2.04 pp (relative change: +7.74%); claimed 2 (|diff|=0.04, tol=0.5) -> MATCH."
+        },
+        "validation_status": "VERIFIED"
+      },
+      {
+        "claim_id": "C2",
+        "claim_text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+        "section": "Abstract",
+        "verdict": "SUPPORTED",
+        "llm_verdict": "SUPPORTED",
+        "confidence": 1.0,
+        "explanation": "Table 2 shows that Transformer (big) achieves 41.8 BLEU on EN-FR.",
+        "evidence": {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "cell_value": "41.8",
+          "matched_row_idx": 11,
+          "matched_col_idx": 2,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (big)",
+            "col_label": "BLEU / EN-FR",
+            "cell_value": "41.8",
+            "matched_row_idx": 11,
+            "matched_col_idx": 2,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 41.8,
+          "evidence_value": 41.8,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 0.0,
+          "tolerance": 0.05,
+          "within_tolerance": true,
+          "note": "Absolute check: claimed 41.8 vs verified cell 41.8 (|diff|=0, tol=0.05) -> MATCH."
+        },
+        "validation_status": "VERIFIED"
+      },
+      {
+        "claim_id": "C3",
+        "claim_text": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+        "section": "6.1 Machine Translation",
+        "verdict": "SUPPORTED",
+        "llm_verdict": "SUPPORTED",
+        "confidence": 1.0,
+        "explanation": "Table 2 lists Transformer (big) with 28.4 BLEU for EN-DE, which outperforms the previous best ensemble (ConvS2S Ensemble at 26.36) by more than 2.0 BLEU points.",
+        "evidence": {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-DE",
+          "cell_value": "28.4",
+          "matched_row_idx": 11,
+          "matched_col_idx": 1,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (big)",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "28.4",
+            "matched_row_idx": 11,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+          },
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "ConvS2S Ensemble [9]",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "26.36",
+            "matched_row_idx": 9,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [9, 1] = '26.36' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "percentage_points",
+          "claimed_value": 2.0,
+          "evidence_value": 28.4,
+          "baseline_value": 26.36,
+          "computed_delta_pp": 2.04,
+          "computed_relative_pct": 7.739,
+          "difference": 0.04,
+          "tolerance": 0.5,
+          "within_tolerance": true,
+          "note": "Delta (pp) check: 28.4 - 26.36 = +2.04 pp (relative change: +7.74%); claimed 2 (|diff|=0.04, tol=0.5) -> MATCH."
+        },
+        "validation_status": "VERIFIED"
+      },
+      {
+        "claim_id": "C4",
+        "claim_text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+        "section": "6.1 Machine Translation",
+        "verdict": "CONTRADICTED",
+        "llm_verdict": "CONTRADICTED",
+        "confidence": 1.0,
+        "explanation": "Table 2 lists the BLEU score for Transformer (big) on EN-FR as 41.8, not 41.0.",
+        "evidence": {
+          "table_id": "Table 2",
+          "page_no": 8,
+          "row_label": "Transformer (big)",
+          "col_label": "BLEU / EN-FR",
+          "cell_value": "41.8",
+          "matched_row_idx": 11,
+          "matched_col_idx": 2,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (big)",
+            "col_label": "BLEU / EN-FR",
+            "cell_value": "41.8",
+            "matched_row_idx": 11,
+            "matched_col_idx": 2,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [11, 2] = '41.8' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 41.0,
+          "evidence_value": 41.8,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 0.8,
+          "tolerance": 0.5,
+          "within_tolerance": false,
+          "note": "Absolute check: claimed 41 vs verified cell 41.8 (|diff|=0.8, tol=0.5) -> MISMATCH."
+        },
+        "validation_status": "VERIFIED"
+      },
+      {
+        "claim_id": "C5",
+        "claim_text": "For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds, and we trained the base models for a total of 100,000 steps or 12 hours.",
+        "section": "5.2 Hardware and Schedule",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "llm_verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "explanation": "No extracted table contains training time duration or step duration in seconds for the base models.",
+        "evidence": null,
+        "evidence_refs": [],
+        "numeric_check": null,
+        "validation_status": "NO_EVIDENCE_CLAIMED"
+      },
+      {
+        "claim_id": "C6",
+        "claim_text": "For the big models, step time was 1.0 seconds, and the big models were trained for 300,000 steps (3.5 days).",
+        "section": "5.2 Hardware and Schedule",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "llm_verdict": "INSUFFICIENT_EVIDENCE",
+        "confidence": 1.0,
+        "explanation": "No extracted table contains step time or training time duration in days for the big models.",
+        "evidence": null,
+        "evidence_refs": [],
+        "numeric_check": null,
+        "validation_status": "NO_EVIDENCE_CLAIMED"
+      },
+      {
+        "claim_id": "C7",
+        "claim_text": "For the base model, we use a dropout rate of Pdrop = 0.1.",
+        "section": "5.4 Regularization",
+        "verdict": "SUPPORTED",
+        "llm_verdict": "SUPPORTED",
+        "confidence": 1.0,
+        "explanation": "Table 3 base model row specifies Pdrop as 0.1.",
+        "evidence": {
+          "table_id": "Table 3",
+          "page_no": 9,
+          "row_label": "base",
+          "col_label": "Pdrop",
+          "cell_value": "0.1",
+          "matched_row_idx": 1,
+          "matched_col_idx": 7,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [1, 7] = '0.1' in Table 3."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 3",
+            "page_no": 9,
+            "row_label": "base",
+            "col_label": "Pdrop",
+            "cell_value": "0.1",
+            "matched_row_idx": 1,
+            "matched_col_idx": 7,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [1, 7] = '0.1' in Table 3."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 0.1,
+          "evidence_value": 0.1,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 0.0,
+          "tolerance": 0.05,
+          "within_tolerance": true,
+          "note": "Absolute check: claimed 0.1 vs verified cell 0.1 (|diff|=0, tol=0.05) -> MATCH."
+        },
+        "validation_status": "VERIFIED"
+      },
+      {
+        "claim_id": "C8",
+        "claim_text": "During training, we employed label smoothing of value ϵls = 0.1.",
+        "section": "5.4 Regularization",
+        "verdict": "SUPPORTED",
+        "llm_verdict": "SUPPORTED",
+        "confidence": 1.0,
+        "explanation": "Table 3 base model row specifies ϵls as 0.1.",
+        "evidence": {
+          "table_id": "Table 3",
+          "page_no": 9,
+          "row_label": "base",
+          "col_label": "ϵls",
+          "cell_value": "0.1",
+          "matched_row_idx": 1,
+          "matched_col_idx": 8,
+          "verified_in_document": true,
+          "validation_note": "Verified cell [1, 8] = '0.1' in Table 3."
+        },
+        "evidence_refs": [
+          {
+            "table_id": "Table 3",
+            "page_no": 9,
+            "row_label": "base",
+            "col_label": "ϵls",
+            "cell_value": "0.1",
+            "matched_row_idx": 1,
+            "matched_col_idx": 8,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [1, 8] = '0.1' in Table 3."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 0.1,
+          "evidence_value": 0.1,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 0.0,
+          "tolerance": 0.05,
+          "within_tolerance": true,
+          "note": "Absolute check: claimed 0.1 vs verified cell 0.1 (|diff|=0, tol=0.05) -> MATCH."
+        },
+        "validation_status": "VERIFIED"
+      }
+    ]
+  },
+  "test_b": {
+    "passed": 2,
+    "total": 2,
+    "cases": [
+      {
+        "claim": "On WMT 2014 English-to-German translation, Transformer (big) achieves 34.2 BLEU.",
+        "expected_verdict": "CONTRADICTED",
+        "ground_truth_rationale": "Table 2 of arXiv:1706.03762 reports 28.4 BLEU for Transformer (big) on EN-DE, not 34.2.",
+        "actual_verdict": "CONTRADICTED",
+        "validation_status": "VERIFIED",
+        "explanation": "Table 2 shows that Transformer (big) achieves 28.4 BLEU on English-to-German, not 34.2.",
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (big)",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "28.4",
+            "matched_row_idx": 11,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [11, 1] = '28.4' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 34.2,
+          "evidence_value": 28.4,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 5.8,
+          "tolerance": 0.05,
+          "within_tolerance": false,
+          "note": "Absolute check: claimed 34.2 vs verified cell 28.4 (|diff|=5.8, tol=0.05) -> MISMATCH."
+        }
+      },
+      {
+        "claim": "On WMT 2014 English-to-German translation, Transformer (base) achieves 21.5 BLEU.",
+        "expected_verdict": "CONTRADICTED",
+        "ground_truth_rationale": "Table 2 reports 27.3 BLEU for Transformer (base) on EN-DE, not 21.5.",
+        "actual_verdict": "CONTRADICTED",
+        "validation_status": "VERIFIED",
+        "explanation": "Table 2 shows that Transformer (base model) achieves 27.3 BLEU on English-to-German, not 21.5.",
+        "evidence_refs": [
+          {
+            "table_id": "Table 2",
+            "page_no": 8,
+            "row_label": "Transformer (base model)",
+            "col_label": "BLEU / EN-DE",
+            "cell_value": "27.3",
+            "matched_row_idx": 10,
+            "matched_col_idx": 1,
+            "verified_in_document": true,
+            "validation_note": "Verified cell [10, 1] = '27.3' in Table 2."
+          }
+        ],
+        "numeric_check": {
+          "performed": true,
+          "comparison_type": "absolute",
+          "claimed_value": 21.5,
+          "evidence_value": 27.3,
+          "baseline_value": null,
+          "computed_delta_pp": null,
+          "computed_relative_pct": null,
+          "difference": 5.8,
+          "tolerance": 0.05,
+          "within_tolerance": false,
+          "note": "Absolute check: claimed 21.5 vs verified cell 27.3 (|diff|=5.8, tol=0.05) -> MISMATCH."
+        }
+      }
+    ]
+  },
+  "test_c": {
+    "passed": 2,
+    "total": 2,
+    "cases": [
+      {
+        "claim": "On the ImageNet-1K classification benchmark, Transformer (big) achieves 87.6% top-1 accuracy.",
+        "expected_verdict": "INSUFFICIENT_EVIDENCE",
+        "ground_truth_rationale": "arXiv:1706.03762 evaluates translation and constituency parsing; no ImageNet-1K table exists.",
+        "actual_verdict": "INSUFFICIENT_EVIDENCE",
+        "validation_status": "NO_EVIDENCE_CLAIMED",
+        "explanation": "No information about ImageNet-1K classification benchmark or top-1 accuracy is present in the provided tables.",
+        "evidence_refs": []
+      },
+      {
+        "claim": "Transformer (big) consumes 420 kWh of electricity during training on WMT 2014.",
+        "expected_verdict": "INSUFFICIENT_EVIDENCE",
+        "ground_truth_rationale": "The paper reports FLOPs and GPU-days, not kWh energy consumption.",
+        "actual_verdict": "INSUFFICIENT_EVIDENCE",
+        "validation_status": "NO_EVIDENCE_CLAIMED",
+        "explanation": "No information regarding electricity consumption in kWh during training is present in the provided tables.",
+        "evidence_refs": []
+      }
+    ]
+  }
+}
