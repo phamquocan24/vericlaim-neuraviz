@@ -1,4 +1,4 @@
-"""Canonical document, claim, evidence, and audit schemas for VeriClaim PoC."""
+"""Canonical document, claim, evidence, and audit schemas for VeriClaim Stage 4."""
 
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ Verdict = Literal[
 ValidationStatus = Literal[
     "VERIFIED",
     "DOWNGRADED_UNVERIFIED_EVIDENCE",
+    "AMBIGUOUS_EVIDENCE",
     "OVERRIDDEN_NUMERIC_MISMATCH",
+    "OVERRIDDEN_FALSE_CONTRADICTION",
     "NO_EVIDENCE_CLAIMED",
 ]
 
@@ -25,6 +27,10 @@ NumericComparisonType = Literal[
     "relative_percent",
     "none",
 ]
+
+NumericOperator = Literal["eq", "gt", "lt", "ge", "le", "approx"]
+
+AuditMode = Literal["quick", "deep", "custom"]
 
 
 # --- 1. Canonical Document & Table Provenance Schemas ---
@@ -87,12 +93,15 @@ class EvidencePointer(BaseModel):
     matched_row_idx: Optional[int] = Field(None, description="Programmatically verified 0-based row index")
     matched_col_idx: Optional[int] = Field(None, description="Programmatically verified 0-based column index")
     verified_in_document: bool = Field(False, description="True only if cell was programmatically verified in parsed table")
+    ambiguous_match: bool = Field(False, description="True if multiple distinct cells tied on value and label alignment")
+    candidate_match_count: int = Field(0, description="Number of matching cells found for this pointer")
     validation_note: Optional[str] = None
 
 
 class NumericCheckResult(BaseModel):
     performed: bool = False
     comparison_type: NumericComparisonType = "none"
+    comparison_operator: NumericOperator = "eq"
     claimed_value: Optional[float] = None
     evidence_value: Optional[float] = None
     baseline_value: Optional[float] = None
@@ -119,14 +128,18 @@ class ClaimAudit(BaseModel):
     evidence_refs: List[EvidencePointer] = Field(default_factory=list)
     numeric_check: Optional[NumericCheckResult] = None
     validation_status: ValidationStatus = "NO_EVIDENCE_CLAIMED"
+    retrieved_table_ids: List[str] = Field(default_factory=list)
 
 
 class AuditReport(BaseModel):
     model_used: str
+    audit_mode: AuditMode = "quick"
     parse_time_sec: float
     audit_time_sec: float
     num_pages: int
     num_tables: int
+    input_tokens: int = 0
+    output_tokens: int = 0
     summary: Dict[str, int]
     validation_summary: Dict[str, int]
     tables: List[CanonicalTable]
@@ -167,6 +180,10 @@ class LLMNumericSpec(BaseModel):
     comparison_type: NumericComparisonType = Field(
         "none",
         description="'absolute' for a single number match, 'percentage_points' for additive difference (pp), 'relative_percent' for relative % change, or 'none'",
+    )
+    comparison_operator: NumericOperator = Field(
+        "eq",
+        description="'eq' for exact/rounded match, 'gt' for 'over/more than/>', 'lt' for 'under/less than/<', 'ge' for 'at least/>=', 'le' for 'at most/<=', 'approx' for 'about/approximately/~'",
     )
     claimed_value: Optional[float] = Field(None, description="Primary numeric value stated in the claim (without % sign)")
     target_cell_value: Optional[str] = Field(None, description="Exact cell text for the target value")

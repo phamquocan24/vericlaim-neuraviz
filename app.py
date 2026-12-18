@@ -76,6 +76,7 @@ class AuditUrlRequest(BaseModel):
     url: str
     custom_claims: Optional[str] = None
     force: bool = False
+    mode: str = "quick"
 
 
 PAYWALL_URL_CUES = (
@@ -247,7 +248,13 @@ def audit_document_from_url(payload: AuditUrlRequest):
 
     try:
         precheck_uploaded_file(save_path, ext)
-        report = run_audit(str(save_path), custom_claims=parsed_custom_claims, force=payload.force)
+        audit_mode = payload.mode if payload.mode in ("quick", "deep") else "quick"
+        report = run_audit(
+            str(save_path),
+            custom_claims=parsed_custom_claims,
+            force=payload.force,
+            audit_mode=audit_mode,
+        )
         report.filename = raw_name
         report.file_url = f"/uploads/{quote(stored_name)}"
         report.is_pdf = ext == ".pdf"
@@ -307,6 +314,7 @@ def audit_document(
     file: UploadFile = File(...),
     custom_claims: Optional[str] = Form(None),
     force: bool = Form(False),
+    mode: str = Form("quick"),
 ):
     """Sync endpoint so FastAPI runs blocking Docling + LLM verification in a worker threadpool."""
     original_name = Path(file.filename or "document.pdf").name
@@ -339,7 +347,13 @@ def audit_document(
         parsed_custom_claims = [line.strip() for line in custom_claims.splitlines() if line.strip()]
 
     try:
-        report = run_audit(str(save_path), custom_claims=parsed_custom_claims, force=force)
+        audit_mode = mode if mode in ("quick", "deep") else "quick"
+        report = run_audit(
+            str(save_path),
+            custom_claims=parsed_custom_claims,
+            force=force,
+            audit_mode=audit_mode,
+        )
         report.filename = original_name
         report.file_url = f"/uploads/{quote(stored_name)}"
         report.is_pdf = ext == ".pdf"
@@ -421,6 +435,7 @@ def audit_document_stream(
     file: UploadFile = File(...),
     custom_claims: Optional[str] = Form(None),
     force: bool = Form(False),
+    mode: str = Form("quick"),
 ):
     """Stream real-time NDJSON progress events while auditing an uploaded document."""
     original_name = Path(file.filename or "document.pdf").name
@@ -458,11 +473,13 @@ def audit_document_stream(
         except GuardrailError:
             save_path.unlink(missing_ok=True)
             raise
+        audit_mode = mode if mode in ("quick", "deep") else "quick"
         report = run_audit(
             str(save_path),
             custom_claims=parsed_custom_claims,
             force=force,
             on_progress=emit,
+            audit_mode=audit_mode,
         )
         report.filename = original_name
         report.file_url = f"/uploads/{quote(stored_name)}"
@@ -566,11 +583,13 @@ def audit_document_from_url_stream(payload: AuditUrlRequest):
         if payload.custom_claims and payload.custom_claims.strip():
             parsed_custom_claims = [line.strip() for line in payload.custom_claims.splitlines() if line.strip()]
 
+        audit_mode = payload.mode if payload.mode in ("quick", "deep") else "quick"
         report = run_audit(
             str(save_path),
             custom_claims=parsed_custom_claims,
             force=payload.force,
             on_progress=emit,
+            audit_mode=audit_mode,
         )
         report.filename = raw_name
         report.file_url = f"/uploads/{quote(stored_name)}"

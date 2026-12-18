@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>VeriClaim Stage 4 Evaluation Appendix</title><style>
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.55; max-width: 920px; margin: 0 auto; padding: 32px; }
+h1 { font-size: 26px; border-bottom: 3px solid #10b981; padding-bottom: 8px; margin-bottom: 16px; }
+h2 { font-size: 18px; color: #0f172a; margin-top: 26px; border-left: 4px solid #10b981; padding-left: 10px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+.badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.warn { background: #fffbeb; border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 12px 0; }
+img.plot { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; margin: 10px 0; }
+.slide { page-break-after: always; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; margin-bottom: 24px; min-height: 460px; }
+@media print { .slide { border: none; min-height: 0; } }
+</style></head><body>
+<h1>VeriClaim — Evaluation &amp; Reproducibility Appendix</h1>
+<div class='warn'><b>Status:</b> Template built cleanly — awaiting final locked human-verified holdout run (<code>ablation_results.json</code>). No metrics are fabricated.</div>
+<h2>1. Reproducibility Commands</h2>
+<pre>
+pytest -v
+python -m benchmark.validate_dataset --file benchmark/data/ground_truth_holdout_locked.json --require-verified --check-lock
+python -m benchmark.run_benchmark --ground-truth benchmark/data/ground_truth_holdout_locked.json --fixtures-dir benchmark/papers
+python -m benchmark.analyze_errors
+python -m benchmark.make_plots
+</pre>
+<h2>2. Summary Metrics</h2>
+<table><thead><tr><th>Configuration</th><th>Evidence Attribution Acc ↑</th><th>Grounding Prec ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid ↓</th><th>Abstention Prec ↑</th><th>Macro-F1 ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Raw Text)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>B — LLM + Docling Tables</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>C — VeriClaim Full (Deterministic Verifier)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr></tbody></table>
+<h2>3. E1–E10 Error Taxonomy</h2>
+<p>Populated automatically via <code>benchmark/analyze_errors.py</code> after the locked holdout run.</p>
+</body></html>

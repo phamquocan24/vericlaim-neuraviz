@@ -21,6 +21,11 @@
     <div class="flex flex-wrap items-center gap-2">
       <input id="fileInput" type="file" accept=".pdf,.docx,.html,.htm" onchange="resetAuditUI(false)"
         class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer" />
+      <select id="auditModeSelect" title="Select claim extraction depth"
+        class="bg-slate-800 border border-slate-600 text-slate-200 text-xs px-2 py-1.5 rounded focus:outline-none focus:border-emerald-400">
+        <option value="quick">Quick Scan (8–12)</option>
+        <option value="deep">Deep Audit (Sections)</option>
+      </select>
       <button id="toggleCustomBtn" onclick="toggleCustomClaims()"
         class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs px-3 py-1.5 rounded" title="Optionally specify custom claims to test">
         Custom Claims
@@ -122,7 +127,9 @@
     const validationBadges = {
       VERIFIED: { label: "Cell Verified", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
       DOWNGRADED_UNVERIFIED_EVIDENCE: { label: "Downgraded (Unverified)", cls: "bg-orange-50 text-orange-800 border-orange-300" },
+      AMBIGUOUS_EVIDENCE: { label: "Abstained (Ambiguous Cells)", cls: "bg-amber-50 text-amber-800 border-amber-300" },
       OVERRIDDEN_NUMERIC_MISMATCH: { label: "Python Numeric Override", cls: "bg-rose-50 text-rose-800 border-rose-300" },
+      OVERRIDDEN_FALSE_CONTRADICTION: { label: "Author-Protection Override", cls: "bg-cyan-50 text-cyan-800 border-cyan-300" },
       NO_EVIDENCE_CLAIMED: { label: "No Table Evidence", cls: "bg-slate-100 text-slate-600 border-slate-200" }
     };
 
@@ -506,6 +513,7 @@
 
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("mode", document.getElementById('auditModeSelect').value || "quick");
       if (force) formData.append("force", "true");
       const customClaims = document.getElementById('customClaimsInput').value.trim();
       if (customClaims) formData.append("custom_claims", customClaims);
@@ -545,11 +553,12 @@
       renderLoadingCard("precheck", 5, `Connecting and validating URL ${url}...`);
 
       const customClaims = document.getElementById('customClaimsInput').value.trim();
+      const mode = document.getElementById('auditModeSelect').value || "quick";
       try {
         const res = await fetch("/api/audit-url-stream", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url, custom_claims: customClaims || null, force }),
+          body: JSON.stringify({ url, custom_claims: customClaims || null, force, mode }),
           signal: controller.signal
         });
         await consumeAuditStream(res);
@@ -633,8 +642,11 @@
       document.getElementById('statsBar').classList.remove('hidden');
       document.getElementById('exportMdBtn').classList.remove('hidden');
       document.getElementById('exportJsonBtn').classList.remove('hidden');
+      const tokStr = (data.input_tokens || data.output_tokens)
+        ? ` | Tokens: ${data.input_tokens || 0} in / ${data.output_tokens || 0} out`
+        : '';
       document.getElementById('statMeta').textContent =
-        `Pages: ${data.num_pages} | Tables: ${data.num_tables} | Parse: ${data.parse_time_sec}s | Audit: ${data.audit_time_sec}s | Model: ${data.model_used}`;
+        `Mode: ${data.audit_mode || 'quick'} | Pages: ${data.num_pages} | Tables: ${data.num_tables} | Parse: ${data.parse_time_sec}s | Audit: ${data.audit_time_sec}s | Model: ${data.model_used}${tokStr}`;
       document.getElementById('statSup').textContent = `Supported: ${data.summary.SUPPORTED || 0}`;
       document.getElementById('statCon').textContent = `Contradicted: ${data.summary.CONTRADICTED || 0}`;
       document.getElementById('statWeak').textContent = `Weakly Supported: ${data.summary.WEAKLY_SUPPORTED || 0}`;
@@ -713,6 +725,17 @@
             <b>Python Numeric Check (${escapeHtml(c.numeric_check.comparison_type)}):</b> ${formatSciHtml(c.numeric_check.note)}
           </div>` : '';
 
+        const humanReviewBanner = c.verdict === 'CONTRADICTED' ? `
+          <div class="mt-2 px-2.5 py-1.5 rounded bg-rose-50 border border-rose-200 text-[11px] text-rose-800 flex items-center gap-1.5">
+            <span class="font-bold">Human Review Required:</span>
+            <span>Discrepancy flag for reviewer verification &mdash; not an automated accusation of misconduct.</span>
+          </div>` : '';
+
+        const chartAbstentionNote = (c.verdict === 'INSUFFICIENT_EVIDENCE' && /\b(figure|fig\.|chart|plot|graph)\b/i.test(`${c.claim_text} ${c.explanation}`)) ? `
+          <div class="mt-2 px-2.5 py-1.5 rounded bg-slate-100 border border-slate-200 text-[11px] text-slate-600">
+            <b>Safe Abstention Policy (Strategy A):</b> VeriClaim does not guess chart/figure values; only verified structured table evidence is accepted.
+          </div>` : '';
+
         return `
           <div class="bg-white p-4 rounded-lg border shadow-sm hover:border-blue-300 transition">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -727,6 +750,8 @@
             </div>
             <p class="text-sm font-medium text-slate-900">&ldquo;${formatSciHtml(c.claim_text)}&rdquo;</p>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${formatSciHtml(c.explanation)}</p>
+            ${humanReviewBanner}
+            ${chartAbstentionNote}
             ${refsHtml}
             ${numBox}
           </div>`;

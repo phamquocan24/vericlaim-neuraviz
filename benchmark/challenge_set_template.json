@@ -1,0 +1,77 @@
+{
+  "benchmark_version": "stage4_v1.0",
+  "split": "challenge_set",
+  "locked_date": null,
+  "locked_model_target": "gemini-3.5-flash-lite",
+  "documents": [
+    {
+      "document_id": "arxiv_1706_03762",
+      "filename": "attention_1706_03762.pdf",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "num_pages": 15,
+      "claims": [
+        {
+          "claim_id": "CHAL_01_SCI_EXP",
+          "claim_text": "Transformer (base model) requires 3.3 · 10^19 FLOPs on WMT 2014 EN-DE.",
+          "section": "Challenge Set (Scientific Notation)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "scientific_notation_exponent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (base model)",
+              "col_label": "Training Cost (FLOPs) / EN-DE",
+              "cell_value": "3.3 · 10^18"
+            }
+          ],
+          "rationale": "Table 2 reports 3.3 · 10^18 FLOPs, not 10^19.",
+          "annotation_status": "DRAFT_UNVERIFIED"
+        },
+        {
+          "claim_id": "CHAL_02_PP_VS_REL",
+          "claim_text": "On WMT 2014 EN-DE, Transformer (big) improves over ConvS2S Ensemble by 2.04% relative.",
+          "section": "Challenge Set (pp vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pp_vs_relative_percent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (big)",
+              "col_label": "BLEU / EN-DE",
+              "cell_value": "28.4"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "ConvS2S Ensemble [9]",
+              "col_label": "BLEU / EN-DE",
+              "cell_value": "26.36"
+            }
+          ],
+          "rationale": "28.4 - 26.36 = +2.04 BLEU points (+7.74% relative), not +2.04% relative.",
+          "annotation_status": "DRAFT_UNVERIFIED"
+        },
+        {
+          "claim_id": "CHAL_03_CHART_ABSTAIN",
+          "claim_text": "As shown in Figure 3, attention heads learn long-distance dependencies with 91.2% accuracy.",
+          "section": "Challenge Set (Chart Abstention)",
+          "slice": "challenge_set",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "chart_only_claim",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table reports 91.2% attention-head accuracy; Strategy A requires abstention.",
+          "annotation_status": "DRAFT_UNVERIFIED"
+        }
+      ]
+    }
+  ]
+}

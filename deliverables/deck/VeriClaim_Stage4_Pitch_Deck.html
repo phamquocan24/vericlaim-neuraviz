@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>VeriClaim Stage 4 Pitch Deck</title><style>
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.55; max-width: 920px; margin: 0 auto; padding: 32px; }
+h1 { font-size: 26px; border-bottom: 3px solid #10b981; padding-bottom: 8px; margin-bottom: 16px; }
+h2 { font-size: 18px; color: #0f172a; margin-top: 26px; border-left: 4px solid #10b981; padding-left: 10px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+th { background: #f1f5f9; font-weight: 700; }
+.badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+.warn { background: #fffbeb; border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 12px 0; }
+img.plot { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; margin: 10px 0; }
+.slide { page-break-after: always; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; margin-bottom: 24px; min-height: 460px; }
+@media print { .slide { border: none; min-height: 0; } }
+</style></head><body>
+<div class='slide'><h1>VeriClaim</h1><p><b>Evidence-Grounded Scientific Claim Auditing</b></p><p>NeuraViz AI Challenge 2026–27 · Finalist Stage 4</p><div class='warn'><b>Status:</b> Template built cleanly — awaiting final locked human-verified holdout run (<code>ablation_results.json</code>). No metrics are fabricated.</div></div>
+<div class='slide'><h2>The Problem</h2><p>Even landmark papers contain prose-vs-table discrepancies (e.g., <i>Attention Is All You Need</i>: Section 6.1 states 41.0 BLEU while Table 2 reports 41.8). Manual checking is slow; pure LLMs hallucinate cells and miscalculate pp vs. %.</p></div>
+<div class='slide'><h2>Architecture: Canonical Evidence + Deterministic Verifier</h2><p>Docling Canonical Table Grid &rarr; Layered Candidate Retrieval &rarr; Gemini Semantic Reasoning &rarr; Programmatic Cell Validation &amp; Python Numeric Verifier &rarr; Traceable Verdict.</p></div>
+<div class='slide'><h2>Stage 3 &rarr; Stage 4 Engineering Delta</h2><p>Verifier v2 (ambiguity abstention, inequalities, author-protection override), Quick vs. Deep Audit, NDJSON live progress, XSS-safe DOCX/HTML reader, 10+ guardrails, 33/33 automated tests.</p></div>
+<div class='slide'><h2>Fair 3-Way Ablation Results</h2><table><thead><tr><th>Configuration</th><th>Evidence Attribution Acc ↑</th><th>Grounding Prec ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid ↓</th><th>Abstention Prec ↑</th><th>Macro-F1 ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Raw Text)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>B — LLM + Docling Tables</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr><tr><td><b>C — VeriClaim Full (Deterministic Verifier)</b></td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td><td>[PENDING]</td></tr></tbody></table></div>
+<div class='slide'><h2>Responsible AI &amp; Author Protection</h2><p>Low False-Contradiction Rate · Human-in-the-loop review banners · Strategy A safe chart abstention · Ephemeral manuscript deletion (<code>DELETE /api/cleanup</code>) · Prompt-injection, XSS, SSRF &amp; paywall defenses.</p></div>
+</body></html>

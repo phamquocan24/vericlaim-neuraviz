@@ -1,0 +1,182 @@
+{
+  "manifest_version": "stage4_v1.0",
+  "notes": "Open-access candidate papers across 3 domains (AI_ML, Biomedical, Finance_Economics) and 3 formats (pdf, html, docx). DOCX items are converted from open-access HTML sources with full disclosure.",
+  "papers": [
+    {
+      "document_id": "arxiv_1706_03762",
+      "title": "Attention Is All You Need",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "source_url": "https://arxiv.org/pdf/1706.03762.pdf",
+      "filename": "attention_1706_03762.pdf",
+      "license": "arXiv non-exclusive license (CC/open access)",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2106_09685",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/2106.09685.pdf",
+      "filename": "lora_2106_09685.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_1810_04805",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "source_url": "https://arxiv.org/pdf/1810.04805.pdf",
+      "filename": "bert_1810_04805.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2005_11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/2005.11401.pdf",
+      "filename": "rag_2005_11401.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2305_18290",
+      "title": "Direct Preference Optimization (DPO)",
+      "domain": "AI_ML",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "source_url": "https://arxiv.org/html/2305.18290",
+      "filename": "dpo_2305_18290.html",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2402_03300",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning",
+      "domain": "AI_ML",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "source_url": "https://arxiv.org/html/2402.03300",
+      "filename": "deepseekmath_2402_03300.docx",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py"
+    },
+    {
+      "document_id": "arxiv_2003_08271",
+      "title": "PubMedBERT: Domain-Specific Language Model Pretraining for Biomedical NLP",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/2007.15779.pdf",
+      "filename": "pubmedbert_2007_15779.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_1901_08746",
+      "title": "BioBERT: Pre-trained Biomedical Language Representation Model",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "source_url": "https://arxiv.org/pdf/1901.08746.pdf",
+      "filename": "biobert_1901_08746.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2212_13138",
+      "title": "Large Language Models Encode Clinical Knowledge (Med-PaLM)",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/2212.13138.pdf",
+      "filename": "medpalm_2212_13138.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2402_10373",
+      "title": "BioMistral: Open-Source Pretrained LLMs for Medical Domains",
+      "domain": "Biomedical",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "source_url": "https://arxiv.org/html/2402.10373",
+      "filename": "biomistral_2402_10373.html",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2311_16452",
+      "title": "MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning",
+      "domain": "Biomedical",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "source_url": "https://arxiv.org/html/2311.16452",
+      "filename": "medagents_2311_16452.docx",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py"
+    },
+    {
+      "document_id": "arxiv_1908_10063",
+      "title": "FinBERT: Financial Sentiment Analysis with Pre-trained Language Models",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/1908.10063.pdf",
+      "filename": "finbert_1908_10063.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2303_17564",
+      "title": "BloombergGPT: A Large Language Model for Finance",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "source_url": "https://arxiv.org/pdf/2303.17564.pdf",
+      "filename": "bloomberggpt_2303_17564.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2306_06031",
+      "title": "FinGPT: Open-Source Financial Large Language Models",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "source_url": "https://arxiv.org/pdf/2306.06031.pdf",
+      "filename": "fingpt_2306_06031.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2402_12659",
+      "title": "FinBen: A Holistic Financial Benchmark for Large Language Models",
+      "domain": "Finance_Economics",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "source_url": "https://arxiv.org/html/2402.12659",
+      "filename": "finben_2402_12659.html",
+      "license": "arXiv open access",
+      "conversion_note": null
+    },
+    {
+      "document_id": "arxiv_2311_10723",
+      "title": "DocFinQA: A Long-Context Financial Reasoning Dataset",
+      "domain": "Finance_Economics",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "source_url": "https://arxiv.org/html/2311.10723",
+      "filename": "docfinqa_2311_10723.docx",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Secure configuration and secret loading for VeriClaim PoC."""
+"""Secure configuration, locked model settings, and secret loading for VeriClaim Stage 4."""
 
 from __future__ import annotations
 
@@ -15,14 +15,22 @@ STATIC_DIR = BASE_DIR / "static"
 GEMINI_KEY_FILE = BASE_DIR / "gemini_key.txt"
 
 GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+
+# Stage 4 locked model & deterministic decoding parameters
+LOCKED_MODEL_ID = "gemini-3.5-flash-lite"
+LLM_TEMPERATURE = 0.0
+
+DEFAULT_GEMINI_MODEL = LOCKED_MODEL_ID
 DEFAULT_GEMINI_FALLBACK_MODELS = [
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
     "gemini-3.1-flash-lite",
     "gemini-2.5-flash-lite",
 ]
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
+
+# When True, fallback chain is strictly disabled to guarantee fair 3-way ablation
+BENCHMARK_MODE = os.getenv("VERICLAIM_BENCHMARK_MODE", "0").strip() in ("1", "true", "True")
 
 # Load .env if present (never overrides already-set environment variables)
 load_dotenv(BASE_DIR / ".env", override=False)
@@ -54,7 +62,7 @@ def get_gemini_api_key() -> str | None:
     return _read_key_from_file(GEMINI_KEY_FILE)
 
 
-def get_llm_client() -> Tuple[OpenAI, str]:
+def get_llm_client(model_override: str | None = None) -> Tuple[OpenAI, str]:
     """Return an OpenAI-compatible client and model name (Gemini preferred, OpenAI fallback)."""
     gemini_key = get_gemini_api_key()
     if gemini_key:
@@ -64,13 +72,13 @@ def get_llm_client() -> Tuple[OpenAI, str]:
             timeout=120.0,
             max_retries=1,
         )
-        model = os.getenv("LLM_MODEL", DEFAULT_GEMINI_MODEL)
+        model = model_override or os.getenv("LLM_MODEL", DEFAULT_GEMINI_MODEL)
         return client, model
 
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
         client = OpenAI(api_key=openai_key, timeout=120.0, max_retries=1)
-        model = os.getenv("LLM_MODEL", DEFAULT_OPENAI_MODEL)
+        model = model_override or os.getenv("LLM_MODEL", DEFAULT_OPENAI_MODEL)
         return client, model
 
     raise RuntimeError(
@@ -78,8 +86,12 @@ def get_llm_client() -> Tuple[OpenAI, str]:
     )
 
 
-def get_candidate_models(primary_model: str) -> list[str]:
-    """Return ordered list of models to try (handles transient 503/429 on Gemini free tier)."""
+def get_candidate_models(primary_model: str, benchmark_mode: bool | None = None) -> list[str]:
+    """Return ordered list of models to try. In benchmark mode, strictly returns ONLY primary_model."""
+    is_bench = BENCHMARK_MODE if benchmark_mode is None else benchmark_mode
+    if is_bench:
+        return [primary_model]
+
     env_fallbacks = os.getenv("LLM_FALLBACK_MODELS", "").strip()
     if env_fallbacks:
         extras = [m.strip() for m in env_fallbacks.split(",") if m.strip()]

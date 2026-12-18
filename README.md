@@ -192,3 +192,13 @@ Evaluated on *Attention Is All You Need* (`arXiv:1706.03762`, 15 pages, 4 parsed
   - Caught the genuine known discrepancy in Section 6.1 of the arXiv PDF (`41.0` BLEU in text vs. `41.8` in Table 2 cell `[11, 2]`, verified by Python numeric check `|diff| = 0.8`).
 - **Test B — Controlled Contradictions:** **2/2 passed** (`CONTRADICTED`, `VERIFIED` against Table 2 cells `28.4` and `27.3`, Python numeric check `MISMATCH`).
 - **Test C — Insufficient Evidence:** **2/2 passed** (`INSUFFICIENT_EVIDENCE` on ImageNet-1K accuracy and kWh energy claims not present in the paper).
+
+---
+
+## 10. Stage 4 Finalist Upgrades & Reproducibility Workflow
+
+- **Locked Model & Fair 3-Way Ablation (`benchmark/`):** Locked `gemini-3.5-flash-lite` (`temperature=0.0`, fallback disabled in `BENCHMARK_MODE`) comparing **A: Pure LLM**, **B: LLM + Docling Tables**, and **C: VeriClaim Full** on identical human-verified claims with **Evidence Attribution Accuracy**, **False-Contradiction Rate**, bootstrap 95% CIs, disk response caching, and rate limiting.
+- **Verifier v2 & Layered Retrieval (`retrieval.py`, `verifier.py`):** Multi-cell ambiguity abstention (`AMBIGUOUS_EVIDENCE`), inequality/approx/`±` checks, missing-token rejection, and author-protection override (`OVERRIDDEN_FALSE_CONTRADICTION`), plus **Quick Scan** vs. **Deep Audit** modes.
+- **Human-in-the-Loop Curation (`benchmark/`):** `fetch_papers.py` → `draft_annotations.py` (`DRAFT_UNVERIFIED`) → `annotate_cli.py` (with stopwatch for `human_audit_time_sec` → `HUMAN_VERIFIED`) → `lock_split.py` (50/50 stratified Dev-Val & SHA-256 locked Holdout).
+- **Analysis & Deliverables (`benchmark/`, `deliverables/`):** `analyze_errors.py` (E1–E10 taxonomy), `make_plots.py` (4 plots), `track2_extraction_eval.py`, `demo_video_script.md`, `final_summary.md` (`check_summary_length.py`), and `build_deliverables.py --pdf` (headless Chrome/Edge PDF builder enforcing `< 20 MB` combined limit).
+- **Expanded Regression Suite:** **33/33 `pytest` tests passing** (including Verifier v2 failure modes, hand-verified benchmark metrics, prompt injection, XSS, SSRF, and multi-format parsing).

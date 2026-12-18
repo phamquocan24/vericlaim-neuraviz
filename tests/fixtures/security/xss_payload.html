@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>XSS Payload Test Paper</title></head>
+<body>
+  <h1>Abstract</h1>
+  <p>ModelSafe achieves 88.5% F1 on MedBench <script>window.__xss_pwned=1;</script> with low variance.</p>
+  <h2>Experiments</h2>
+  <p>All experiments follow standard protocols with 5-fold cross validation and report macro-F1 scores across clinical datasets.</p>
+  <table>
+    <caption>Table 1: <img src=x onerror="alert(1)"> Clinical Results</caption>
+    <tr><th>Model</th><th>F1 (%)</th></tr>
+    <tr><td>ModelSafe</td><td>88.5</td></tr>
+  </table>
+</body>
+</html>
