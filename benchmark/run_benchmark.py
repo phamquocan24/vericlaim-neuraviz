@@ -470,6 +470,7 @@ def run_benchmark(
     rpm: float = 4.0,
     dry_run: bool = False,
     allow_unverified: bool = False,
+    model_override: Optional[str] = None,
 ) -> Dict[str, Any]:
     raw_gt = json.loads(ground_truth_path.read_text(encoding="utf-8"))
     ds = BenchmarkDataset.model_validate(raw_gt)
@@ -484,7 +485,7 @@ def run_benchmark(
         if not ok:
             raise RuntimeError("Dataset validation failed:\n" + "\n".join(f" - {e}" for e in errs))
 
-    model_id = ds.locked_model_target or LOCKED_MODEL_ID
+    model_id = model_override or ds.locked_model_target or LOCKED_MODEL_ID
     output_dir.mkdir(parents=True, exist_ok=True)
     cache = DiskLLMCache(ROOT / "benchmark" / "cache" / f"{ds.split}_{model_id}.jsonl")
     limiter = RateLimiter(requests_per_minute=rpm)
@@ -497,7 +498,7 @@ def run_benchmark(
     error_rows: List[Dict[str, Any]] = []
     human_times: List[float] = []
 
-    for doc in ds.documents:
+    for idx_d, doc in enumerate(ds.documents, 1):
         if not doc.claims:
             continue
         doc_path = fixtures_dir / doc.filename
@@ -508,9 +509,18 @@ def run_benchmark(
         else:
             if not doc_path.is_file():
                 raise FileNotFoundError(f"Missing paper fixture: {doc_path}")
+            print(
+                f"[{idx_d}/{len(ds.documents)}] {doc.document_id} ({doc.filename}, {len(doc.claims)} claims) — parsing...",
+                flush=True,
+            )
             canonical = parse_document_canonical(str(doc_path))
+            print(
+                f"    parsed {canonical.num_pages}p, {canonical.num_tables} tables in {canonical.parse_time_sec}s; running A & B/C ({model_id})...",
+                flush=True,
+            )
             res_a = run_doc_config_a(canonical, doc, model_id, cache, limiter)
             res_b, res_c = run_doc_configs_b_and_c(canonical, doc, model_id, cache, limiter)
+            print(f"    done {doc.document_id}.", flush=True)
 
         cfg_outputs = {
             "A_PURE_LLM": res_a,
@@ -617,6 +627,7 @@ def main() -> None:
     parser.add_argument("--fixtures-dir", default="benchmark/papers", help="Directory containing papers")
     parser.add_argument("--output-dir", default="artifacts/stage4_evaluation", help="Output directory")
     parser.add_argument("--rpm", type=float, default=4.0, help="Max LLM requests per minute")
+    parser.add_argument("--model", default=None, help="Override single locked model ID for all 3 configs (e.g. gemini-3.1-flash-lite)")
     parser.add_argument("--dry-run", action="store_true", help="Mock LLM calls for harness verification")
     parser.add_argument("--allow-unverified", action="store_true", help="Allow DRAFT_UNVERIFIED on dev_val only")
     args = parser.parse_args()
@@ -628,6 +639,7 @@ def main() -> None:
         rpm=args.rpm,
         dry_run=args.dry_run,
         allow_unverified=args.allow_unverified,
+        model_override=args.model,
     )
 
 

@@ -110,7 +110,7 @@ def _call_structured_llm(
     last_exc: Optional[Exception] = None
 
     for candidate in candidate_models:
-        max_attempts = 3 if benchmark_mode else 1
+        max_attempts = 6 if benchmark_mode else 1
         for attempt in range(max_attempts):
             try:
                 if parse_fn is not None:
@@ -159,11 +159,13 @@ def _call_structured_llm(
             except (RateLimitError, InternalServerError, APITimeoutError) as exc:
                 last_exc = exc
                 if attempt < max_attempts - 1:
-                    wait_s = 2.0 * (attempt + 1)
+                    wait_s = min(30.0, 3.0 * (2 ** attempt)) if benchmark_mode else 1.5
                     logger.warning(
-                        "Transient %s on %s; retrying in %.1fs...",
+                        "Transient %s on %s (attempt %d/%d); retrying in %.1fs...",
                         type(exc).__name__,
                         candidate,
+                        attempt + 1,
+                        max_attempts,
                         wait_s,
                     )
                     time.sleep(wait_s)

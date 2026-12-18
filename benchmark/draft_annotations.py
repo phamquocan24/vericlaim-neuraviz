@@ -23,24 +23,41 @@ from parser import parse_document_canonical  # noqa: E402
 from retrieval import retrieve_candidate_tables  # noqa: E402
 
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
-_QUANT_RE = re.compile(r"\b\d+(?:\.\d+)?(?:\s*%|\s*pp|\s*BLEU|\s*F1|\s*ROUGE|\s*accuracy|\s*x|\s*×|\s*·\s*10\^)", re.IGNORECASE)
+_QUANT_RE = re.compile(
+    r"(?:\b\d+(?:\.\d+)?\s*(?:%|pp\b|BLEU|F1|ROUGE|accuracy|AUC|TEDS|EM\b|MMLU|GSM8K|MATH|points?|x\b|×|·\s*10\^))|"
+    r"(?:\b(?:achieves?|outperforms?|improves?|reaches?|obtains?|surpasses?|reduces?|increases?|beats?)\b[^.]{0,60}\b\d+(?:\.\d+)?\b)",
+    re.IGNORECASE,
+)
 _NUM_RE = re.compile(r"(\d+\.\d+|\d{2,})")
 
 
 def _extract_slice1_sentences(doc, max_sentences: int = 5) -> List[tuple[str, str]]:
     """Systematically take the first quantitative sentences from Abstract and Main Results (no cherry-picking)."""
     selected: List[tuple[str, str]] = []
+    seen: set[str] = set()
     target_sections = [
-        s for s in doc.sections if any(k in s.heading.lower() for k in ("abstract", "preamble", "result", "experiment", "evaluation"))
+        s
+        for s in doc.sections
+        if s.priority >= 0
+        and (
+            any(k in s.heading.lower() for k in ("abstract", "preamble", "result", "experiment", "evaluation", "main"))
+            or any(k in s.text[:400].lower() for k in ("abstract", "results", "experiments", "evaluation", "table 1", "table 2"))
+        )
     ]
+    if not target_sections:
+        target_sections = [s for s in doc.sections if s.priority >= 0]
+
     for sec in target_sections:
-        # Strip markdown table lines from section text
         prose = "\n".join(ln for ln in sec.text.splitlines() if not ln.strip().startswith("|"))
         for sent in _SENT_SPLIT_RE.split(prose):
             sent = " ".join(sent.split()).strip()
             if len(sent) < 40 or len(sent) > 360:
                 continue
+            key = sent.lower()
+            if key in seen:
+                continue
             if _QUANT_RE.search(sent):
+                seen.add(key)
                 selected.append((sec.heading, sent))
                 if len(selected) >= max_sentences:
                     return selected
@@ -55,10 +72,15 @@ def _prefill_cells(doc, claim_text: str) -> List[ExpectedCell]:
     table = next((t for t in doc.tables if t.table_id == top.table_id), None)
     if table is None or not top.matched_numbers:
         return []
+    # Skip arXiv HTML LaTeX equation layout tables
+    if "\\displaystyle" in table.markdown or "\\frac" in table.markdown:
+        return []
     cells: List[ExpectedCell] = []
     for num_str in top.matched_numbers[:2]:
+        # Require exact numeric token boundary (prevents "3" matching "89.43" or "20" matching "2018")
+        exact_pat = re.compile(rf"(?<![\d.]){re.escape(num_str)}(?![\d.])")
         for cell in table.cells:
-            if num_str in cell.text and not cell.is_column_header:
+            if not cell.is_column_header and exact_pat.search(cell.text):
                 cells.append(
                     ExpectedCell(
                         table_id=table.table_id,
@@ -87,17 +109,27 @@ def _perturb_digit(sentence: str) -> str | None:
         return None
 
 
-def draft_dataset(manifest_path: Path, papers_dir: Path, out_path: Path) -> None:
+def draft_dataset(
+    manifest_path: Path,
+    papers_dir: Path,
+    out_path: Path,
+    backend: str = "lite",
+) -> None:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     docs: List[BenchmarkDocument] = []
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    for p in manifest.get("papers", []):
+    for idx_p, p in enumerate(manifest.get("papers", []), 1):
         fpath = papers_dir / p["filename"]
         if not fpath.is_file():
             print(f"[SKIP] Missing local paper: {fpath.name}")
             continue
-        print(f"[DRAFT] Parsing {fpath.name}...")
-        canonical = parse_document_canonical(str(fpath))
+        print(f"[{idx_p}/{len(manifest.get('papers', []))}] Parsing {fpath.name} (backend={backend})...", flush=True)
+        try:
+            canonical = parse_document_canonical(str(fpath), backend_override=backend)
+        except Exception as exc:
+            print(f"  [WARN] Failed to parse {fpath.name}: {exc}")
+            continue
         prefix = p["document_id"].upper().replace("-", "_")
         claims: List[BenchmarkClaim] = []
 
@@ -172,9 +204,10 @@ def draft_dataset(manifest_path: Path, papers_dir: Path, out_path: Path) -> None
             )
         )
 
-    ds = BenchmarkDataset(split="draft", documents=docs)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(ds.model_dump_json(indent=2), encoding="utf-8")
+        # Incremental save after each paper so progress is never lost
+        ds = BenchmarkDataset(split="draft", documents=docs)
+        out_path.write_text(ds.model_dump_json(indent=2), encoding="utf-8")
+
     total_claims = sum(len(d.claims) for d in docs)
     print(f"Wrote {len(docs)} documents / {total_claims} DRAFT_UNVERIFIED claims -> {out_path}")
 
@@ -184,8 +217,9 @@ def main() -> None:
     parser.add_argument("--manifest", default="benchmark/dataset_manifest.json")
     parser.add_argument("--papers-dir", default="benchmark/papers")
     parser.add_argument("--out", default="benchmark/data/draft_annotations.json")
+    parser.add_argument("--backend", choices=["lite", "docling"], default="lite", help="Parser backend for fast drafting (default: lite)")
     args = parser.parse_args()
-    draft_dataset(Path(args.manifest), Path(args.papers_dir), Path(args.out))
+    draft_dataset(Path(args.manifest), Path(args.papers_dir), Path(args.out), backend=args.backend)
 
 
 if __name__ == "__main__":
