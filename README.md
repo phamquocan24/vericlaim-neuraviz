@@ -1,3 +1,14 @@
+---
+title: VeriClaim Auditor
+emoji: 🛡️
+colorFrom: emerald
+colorTo: cyan
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Evidence-grounded scientific claim auditor (NeuraViz Finalist)
+---
+
 # VeriClaim PoC — Evidence-Grounded Scientific Claim Auditor
 
 > **NeuraViz AI Challenge 2026–27** · Proof of Concept  
