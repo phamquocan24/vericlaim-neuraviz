@@ -53,4 +53,9 @@ def test_lite_parser_backend_for_render_free(rel_path: str, min_tables: int):
     assert doc.num_tables >= min_tables
     assert len(doc.narrative_text) >= 300
     assert all(len(t.cells) > 0 for t in doc.tables)
+    if rel_path.endswith("attention_1706_03762.pdf"):
+        # Verify Table 2 key cells (28.4 and 41.8) are cleanly preserved by booktabs extractor
+        all_cell_texts = {c.text for t in doc.tables for c in t.cells}
+        assert "28.4" in all_cell_texts
+        assert "41.8" in all_cell_texts
     check_parsed_document_guardrails(doc, force=False)

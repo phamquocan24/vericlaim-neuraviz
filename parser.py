@@ -352,6 +352,106 @@ def _grid_to_canonical_table(
     )
 
 
+def _extract_booktabs_tables(page) -> List[List[List[str]]]:
+    """Extract LaTeX booktabs / horizontal-rule academic tables without mid-word column slicing."""
+    pw = page.width
+    h_rules = []
+    for ln in (page.lines or []):
+        if abs(ln["top"] - ln["bottom"]) < 3.0 and (ln["x1"] - ln["x0"]) > pw * 0.35:
+            h_rules.append((ln["top"], ln["x0"], ln["x1"]))
+    for r in (page.rects or []):
+        if abs(r["top"] - r["bottom"]) < 3.0 and (r["x1"] - r["x0"]) > pw * 0.35:
+            h_rules.append((r["top"], r["x0"], r["x1"]))
+    if len(h_rules) < 2:
+        return []
+
+    h_rules.sort(key=lambda x: x[0])
+    groups = [[h_rules[0]]]
+    for rule in h_rules[1:]:
+        prev = groups[-1][-1]
+        if (rule[0] - prev[0]) < 220 and min(rule[2], prev[2]) > max(rule[1], prev[1]):
+            groups[-1].append(rule)
+        else:
+            groups.append([rule])
+
+    tables: List[List[List[str]]] = []
+    for grp in groups:
+        if len(grp) < 2:
+            continue
+        y0 = max(0.0, grp[0][0] - 2.0)
+        y1 = min(float(page.height), grp[-1][0] + 2.0)
+        x0 = max(0.0, min(g[1] for g in grp) - 4.0)
+        x1 = min(float(page.width), max(g[2] for g in grp) + 4.0)
+        if (y1 - y0) < 25.0:
+            continue
+
+        cropped = page.crop((x0, y0, x1, y1))
+        words = cropped.extract_words(x_tolerance=1.5, y_tolerance=2.5, keep_blank_chars=False)
+        if len(words) < 6:
+            continue
+
+        words.sort(key=lambda w: (round(w["top"] / 4.0), w["x0"]))
+        rows_words = []
+        for w in words:
+            if not rows_words or abs(w["top"] - rows_words[-1][0]["top"]) > 4.5:
+                rows_words.append([w])
+            else:
+                rows_words[-1].append(w)
+        if len(rows_words) < 3:
+            continue
+
+        row_spans = []
+        for rw in rows_words:
+            rw.sort(key=lambda w: w["x0"])
+            spans = []
+            for w in rw:
+                if spans and (w["x0"] - spans[-1]["x1"]) < 6.0:
+                    spans[-1]["x1"] = max(spans[-1]["x1"], w["x1"])
+                    spans[-1]["text"] += " " + w["text"]
+                else:
+                    spans.append({"x0": w["x0"], "x1": w["x1"], "text": w["text"]})
+            row_spans.append(spans)
+
+        width_int = int(x1 - x0) + 2
+        cov = [0] * width_int
+        for spans in row_spans[1:]:
+            for sp in spans:
+                a = max(0, int(sp["x0"] - x0))
+                b = min(width_int - 1, int(sp["x1"] - x0))
+                for k in range(a, b + 1):
+                    cov[k] += 1
+
+        col_bounds = []
+        in_col = False
+        c_start = 0
+        for i, v in enumerate(cov):
+            if v > 0 and not in_col:
+                in_col = True
+                c_start = i
+            elif v == 0 and in_col:
+                in_col = False
+                if i - c_start >= 4:
+                    col_bounds.append((x0 + c_start, x0 + i))
+        if in_col:
+            col_bounds.append((x0 + c_start, x0 + width_int))
+        if len(col_bounds) < 2:
+            continue
+
+        grid: List[List[str]] = []
+        for spans in row_spans:
+            row = [""] * len(col_bounds)
+            for sp in spans:
+                mid = (sp["x0"] + sp["x1"]) / 2.0
+                best_c = min(
+                    range(len(col_bounds)),
+                    key=lambda idx: abs((col_bounds[idx][0] + col_bounds[idx][1]) / 2.0 - mid),
+                )
+                row[best_c] = (row[best_c] + " " + sp["text"]).strip()
+            grid.append(row)
+        tables.append(grid)
+    return tables
+
+
 def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
     """Low-RAM (<120 MB) canonical parser using pdfplumber (PDF), BeautifulSoup (HTML), python-docx (DOCX)."""
     path = Path(file_path)
@@ -366,16 +466,16 @@ def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
         with pdfplumber.open(str(path)) as pdf:
             num_pages = max(1, len(pdf.pages))
             for p_idx, page in enumerate(pdf.pages, 1):
-                page_txt = page.extract_text() or ""
+                page_txt = page.extract_text(x_tolerance=1.5) or ""
                 if page_txt.strip():
                     text_parts.append(f"## Page {p_idx}\n{page_txt.strip()}")
 
-                # Try standard line-based table extraction first, then text-aligned fallback for borderless tables
-                extracted_tables = page.extract_tables() or []
+                # Prefer strict gridded tables first; fall back to booktabs horizontal-rule geometry
+                extracted_tables = page.extract_tables(
+                    {"vertical_strategy": "lines", "horizontal_strategy": "lines"}
+                ) or []
                 if not extracted_tables:
-                    extracted_tables = page.extract_tables(
-                        {"vertical_strategy": "text", "horizontal_strategy": "lines"}
-                    ) or []
+                    extracted_tables = _extract_booktabs_tables(page)
 
                 for raw_tbl in extracted_tables:
                     if not raw_tbl:

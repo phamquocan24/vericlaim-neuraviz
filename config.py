@@ -64,20 +64,21 @@ def get_gemini_api_key() -> str | None:
 
 def get_llm_client(model_override: str | None = None) -> Tuple[OpenAI, str]:
     """Return an OpenAI-compatible client and model name (Gemini preferred, OpenAI fallback)."""
+    timeout_sec = float(os.getenv("LLM_TIMEOUT_SEC", "35.0"))
     gemini_key = get_gemini_api_key()
     if gemini_key:
         client = OpenAI(
             api_key=gemini_key,
             base_url=os.getenv("GEMINI_BASE_URL", GEMINI_OPENAI_BASE_URL),
-            timeout=120.0,
-            max_retries=1,
+            timeout=timeout_sec,
+            max_retries=0,
         )
         model = model_override or os.getenv("LLM_MODEL", DEFAULT_GEMINI_MODEL)
         return client, model
 
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
-        client = OpenAI(api_key=openai_key, timeout=120.0, max_retries=1)
+        client = OpenAI(api_key=openai_key, timeout=timeout_sec, max_retries=0)
         model = model_override or os.getenv("LLM_MODEL", DEFAULT_OPENAI_MODEL)
         return client, model
 

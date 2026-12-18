@@ -108,7 +108,7 @@ def _call_structured_llm(
     last_exc: Optional[Exception] = None
 
     for candidate in candidate_models:
-        max_attempts = 3 if benchmark_mode else 2
+        max_attempts = 3 if benchmark_mode else 1
         for attempt in range(max_attempts):
             try:
                 if parse_fn is not None:
