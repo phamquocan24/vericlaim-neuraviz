@@ -41,49 +41,96 @@ def claim_matches(gt_text: str, ext_text: str) -> bool:
     return num_ok and jaccard >= 0.28
 
 
-def evaluate_extraction(gt_path: Path, fixtures_dir: Path, out_path: Path) -> None:
+def evaluate_extraction(
+    gt_path: Path,
+    fixtures_dir: Path,
+    out_path: Path,
+    doc_limit: int | None = None,
+) -> None:
+    import time
+
     ds = BenchmarkDataset.model_validate(json.loads(gt_path.read_text(encoding="utf-8")))
     model_id = ds.locked_model_target or LOCKED_MODEL_ID
     client, _ = get_llm_client(model_override=model_id)
 
-    report = {"model_id": model_id, "split": ds.split, "modes": {}}
+    docs_to_run = [
+        d for d in ds.documents
+        if any(c.slice == "natural_wild" for c in d.claims) and (fixtures_dir / d.filename).is_file()
+    ]
+    if doc_limit is not None:
+        docs_to_run = docs_to_run[:doc_limit]
 
-    for mode in ("quick", "deep"):
-        total_gt = 0
-        total_recalled = 0
-        total_extracted = 0
-        useful_extracted = 0
+    stats = {
+        mode: {
+            "total_gt": 0,
+            "total_recalled": 0,
+            "total_extracted": 0,
+            "useful_extracted": 0,
+            "total_in_tokens": 0,
+            "total_out_tokens": 0,
+            "total_latency_sec": 0.0,
+            "documents_evaluated": 0,
+        }
+        for mode in ("quick", "deep")
+    }
 
-        for doc in ds.documents:
-            slice1 = [c for c in doc.claims if c.slice == "natural_wild"]
-            if not slice1:
-                continue
-            fpath = fixtures_dir / doc.filename
-            if not fpath.is_file():
-                continue
+    for idx, doc in enumerate(docs_to_run, 1):
+        slice1 = [c for c in doc.claims if c.slice == "natural_wild"]
+        fpath = fixtures_dir / doc.filename
+        print(f"[Track 2 {idx}/{len(docs_to_run)}] Parsing {doc.filename}...", flush=True)
+        canonical = parse_document_canonical(str(fpath))
 
-            canonical = parse_document_canonical(str(fpath))
-            extracted, _, _, _ = extract_claims(client, model_id, canonical, audit_mode=mode, benchmark_mode=True)
+        for mode in ("quick", "deep"):
+            t0 = time.time()
+            extracted, _, in_t, out_t = extract_claims(
+                client, model_id, canonical, audit_mode=mode, benchmark_mode=True
+            )
+            dt = time.time() - t0
             ext_texts: List[str] = [e.claim_text for e in extracted]
 
-            total_gt += len(slice1)
-            total_extracted += len(ext_texts)
+            st = stats[mode]
+            st["documents_evaluated"] += 1
+            st["total_gt"] += len(slice1)
+            st["total_extracted"] += len(ext_texts)
+            st["total_in_tokens"] += in_t
+            st["total_out_tokens"] += out_t
+            st["total_latency_sec"] += dt
 
             for gt_c in slice1:
                 if any(claim_matches(gt_c.claim_text, et) for et in ext_texts):
-                    total_recalled += 1
+                    st["total_recalled"] += 1
 
             for et in ext_texts:
                 if bool(_nums(et)):
-                    useful_extracted += 1
+                    st["useful_extracted"] += 1
 
-        recall = total_recalled / total_gt if total_gt else 0.0
-        useful_prec = useful_extracted / total_extracted if total_extracted else 0.0
+            print(
+                f"    mode={mode}: extracted={len(ext_texts)}, in={in_t}, out={out_t}, dt={dt:.2f}s",
+                flush=True,
+            )
+
+    report = {
+        "model_id": model_id,
+        "split": ds.split,
+        "num_documents": len(docs_to_run),
+        "modes": {},
+    }
+    for mode in ("quick", "deep"):
+        st = stats[mode]
+        n_docs = max(1, st["documents_evaluated"])
+        recall = st["total_recalled"] / st["total_gt"] if st["total_gt"] else 0.0
+        useful_prec = st["useful_extracted"] / st["total_extracted"] if st["total_extracted"] else 0.0
         report["modes"][mode] = {
-            "gt_slice1_claims": total_gt,
-            "extracted_claims": total_extracted,
+            "documents_evaluated": st["documents_evaluated"],
+            "gt_slice1_claims": st["total_gt"],
+            "recalled_gt_claims": st["total_recalled"],
+            "extracted_claims": st["total_extracted"],
+            "mean_claims_per_paper": round(st["total_extracted"] / n_docs, 2),
             "claim_recall": round(recall, 4),
             "useful_claim_precision": round(useful_prec, 4),
+            "mean_extract_latency_sec": round(st["total_latency_sec"] / n_docs, 2),
+            "mean_input_tokens_per_paper": round(st["total_in_tokens"] / n_docs, 1),
+            "mean_output_tokens_per_paper": round(st["total_out_tokens"] / n_docs, 1),
         }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -97,8 +144,9 @@ def main() -> None:
     parser.add_argument("--ground-truth", required=True)
     parser.add_argument("--fixtures-dir", default="benchmark/papers")
     parser.add_argument("--out", default="artifacts/stage4_evaluation/track2_extraction.json")
+    parser.add_argument("--limit", type=int, default=None, help="Optional max documents to evaluate")
     args = parser.parse_args()
-    evaluate_extraction(Path(args.ground_truth), Path(args.fixtures_dir), Path(args.out))
+    evaluate_extraction(Path(args.ground_truth), Path(args.fixtures_dir), Path(args.out), doc_limit=args.limit)
 
 
 if __name__ == "__main__":

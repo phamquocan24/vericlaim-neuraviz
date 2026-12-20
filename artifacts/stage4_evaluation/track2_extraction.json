@@ -1,0 +1,31 @@
+{
+  "model_id": "gemini-3.1-flash-lite",
+  "split": "holdout_locked",
+  "num_documents": 6,
+  "modes": {
+    "quick": {
+      "documents_evaluated": 6,
+      "gt_slice1_claims": 43,
+      "recalled_gt_claims": 12,
+      "extracted_claims": 57,
+      "mean_claims_per_paper": 9.5,
+      "claim_recall": 0.2791,
+      "useful_claim_precision": 0.8772,
+      "mean_extract_latency_sec": 4.05,
+      "mean_input_tokens_per_paper": 8815.5,
+      "mean_output_tokens_per_paper": 877.3
+    },
+    "deep": {
+      "documents_evaluated": 6,
+      "gt_slice1_claims": 43,
+      "recalled_gt_claims": 22,
+      "extracted_claims": 98,
+      "mean_claims_per_paper": 16.33,
+      "claim_recall": 0.5116,
+      "useful_claim_precision": 0.9796,
+      "mean_extract_latency_sec": 16.97,
+      "mean_input_tokens_per_paper": 9451.0,
+      "mean_output_tokens_per_paper": 1719.8
+    }
+  }
+}

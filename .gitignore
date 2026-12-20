@@ -27,8 +27,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Stage 4 benchmark runtime artifacts
+# Stage 4 benchmark runtime caches & unsplit drafts
 benchmark/cache/
 benchmark/papers/
-artifacts/stage4_evaluation/runs/
+benchmark/data/draft_annotations.json
+artifacts/*/runs/
+fix/
 

@@ -1,50 +1,38 @@
 1
-00:00:00,000 --> 00:00:14,000
-Even one of the most cited papers in AI history — Attention Is All You Need —
-has a numeric discrepancy between its prose and its experimental table.
+00:00:00,000 --> 00:00:13,000
+Even a landmark paper like Attention Is All You Need claims 41.0 BLEU in prose
+while Table 2 reports 41.8.
 
 2
-00:00:14,500 --> 00:00:30,000
-Section 6.1 states 41.0 BLEU, while Table 2 reports 41.8.
-Peer reviewers verify hundreds of numbers like this by hand,
-while pure LLMs often hallucinate cells or miscalculate percentage points.
+00:00:13,500 --> 00:00:25,000
+Peer reviewers check hundreds of numbers by hand, while pure LLMs hallucinate
+table cells in nearly 16% of claims and confuse percentage points with percentages.
 
 3
-00:00:30,500 --> 00:00:52,000
-VeriClaim is an evidence-verification architecture with a deterministic canonical evidence layer.
-Directly alongside arXiv in Chrome's Side Panel, one click auto-resolves the abstract to PDF,
-parses every table into a cell-level canonical grid, and streams real-time audit progress.
+00:00:25,500 --> 00:01:05,000
+VeriClaim separates neural claim understanding from deterministic Python verification.
+Alongside arXiv in Chrome's Side Panel, one click resolves the PDF, builds a 2D
+canonical cell grid, and streams real-time verification on locked gemini-3.1-flash-lite.
 
 4
-00:00:52,500 --> 00:01:15,000
-Every verdict is traceable to verified table coordinates.
-Let's inspect a Supported claim: clicking jumps directly to Page 8,
-highlighting verified cell [11, 1] = 28.4 and Python's exact delta check (+2.04 BLEU > 2.0).
+00:01:05,500 --> 00:01:50,000
+Clicking Inspect Table scrolls directly to Table 2 cell [11,2] = 41.8 highlighted in rose.
+Python Verifier v2.1 confirms the mismatch in 3.4ms (0.88s full verification/claim, $0.0014/paper),
+shows a Human Review Required banner, and verifies Table 4's 92.7 F1 claim in emerald.
 
 5
-00:01:15,500 --> 00:01:45,000
-Now look at the Contradicted claim: 41.0 in prose versus 41.8 in Table 2.
-Python confirms the mismatch beyond rounding tolerance, and VeriClaim displays a
-Human Review Required banner — never accusing misconduct.
+00:01:50,500 --> 00:02:25,000
+When evidence is absent from tables or tied across duplicate cells, VeriClaim safely abstains.
+Backed by 87/87 passing pytest safeguard tests, it supports PDF, HTML5, and DOCX with LaTeXML
+equation filtering, 10+ security guardrails, and ephemeral cleanup via DELETE /api/cleanup.
 
 6
-00:01:45,500 --> 00:02:05,000
-When evidence is absent from all tables, or lives only in charts,
-VeriClaim safely abstains as Insufficient Evidence rather than guessing.
+00:02:25,500 --> 00:03:20,000
+On our SHA-256 locked N=113 Holdout, VeriClaim boosts Tabular Cell Attribution to 95.8%
+(96.5% overall, 94.3% Macro-F1), holds False-Contradiction Rate at 0.0%, and achieves 0.0% Accepted
+Hallucinated Evidence — while lifting N=36 Stress Set Macro-F1 to 85.5% and cutting FCR to 10.5%.
 
 7
-00:02:05,500 --> 00:02:45,000
-VeriClaim also supports HTML5 and DOCX with an XSS-safe Canonical Reader,
-Quick Scan and Deep Audit modes, multi-device responsive UI,
-10+ pre-LLM guardrails blocking non-tabular files and SSRF,
-and one-click Clear that deletes temporary manuscripts from disk.
-
-8
-00:02:45,500 --> 00:03:25,000
-To prove where deterministic verification beats raw LLMs, we built a Fair 3-Way Ablation
-on a locked, human-verified Two-Slice Holdout using identical claims, documents, and locked Gemini model —
-comparing Pure LLM, LLM + Docling Tables, and VeriClaim Full on Evidence Attribution Accuracy and False-Contradiction Rate.
-
-9
-00:03:25,500 --> 00:03:45,000
-VeriClaim: transparent, evidence-grounded scientific auditing built to assist — never replace — human reviewers.
+00:03:20,500 --> 00:03:40,000
+VeriClaim lets the LLM reason, but never lets the LLM define its own evidence.
+LLM reasons, Python verifies, and humans decide.

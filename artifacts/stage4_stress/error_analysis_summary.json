@@ -1,0 +1,179 @@
+{
+  "total_errors": 5,
+  "counts": {
+    "E1_PARSER": 0,
+    "E2_EXTRACTION": 0,
+    "E3_RETRIEVAL": 0,
+    "E4_AMBIGUITY": 0,
+    "E5_NUMERIC_UNIT": 0,
+    "E6_CONSERVATIVE_ABSTENTION": 0,
+    "E7_FALSE_SUPPORT": 3,
+    "E8_FALSE_CONTRADICTION": 2,
+    "E9_FORMAT": 0,
+    "E10_SCHEMA_OR_LLM": 0
+  },
+  "taxonomy": [
+    {
+      "code": "E1_PARSER",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Docling/Lite layout or table parsing discrepancy (merged cell, header split, OCR noise)"
+    },
+    {
+      "code": "E2_EXTRACTION",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Claim extraction omission or boundary truncation (Track 2 end-to-end mode)"
+    },
+    {
+      "code": "E3_RETRIEVAL",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Candidate table/row retrieval or cell coordinate misalignment on valid verdict"
+    },
+    {
+      "code": "E4_AMBIGUITY",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Multi-cell ambiguity abstention (duplicate numeric values without unique label disambiguation)"
+    },
+    {
+      "code": "E5_NUMERIC_UNIT",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Numeric, unit, or operator mismatch override (pp vs %, bps, exponent, inequality, rounding)"
+    },
+    {
+      "code": "E6_CONSERVATIVE_ABSTENTION",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Conservative abstention on valid claim (author-protection precision-first trade-off)"
+    },
+    {
+      "code": "E7_FALSE_SUPPORT",
+      "count": 3,
+      "share_pct": 60.0,
+      "description": "Predicted SUPPORTED when ground truth is CONTRADICTED or INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "code": "E8_FALSE_CONTRADICTION",
+      "count": 2,
+      "share_pct": 40.0,
+      "description": "Predicted CONTRADICTED on a non-CONTRADICTED claim (author-protection miss)"
+    },
+    {
+      "code": "E9_FORMAT",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Format-specific table/span rendering discrepancy across HTML5, DOCX, or PDF"
+    },
+    {
+      "code": "E10_SCHEMA_OR_LLM",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "LLM structured output omission or semantic misinterpretation (e.g. WEAKLY_SUPPORTED nuance)"
+    }
+  ],
+  "all_rows": [
+    {
+      "document_id": "arxiv_2402_03300",
+      "claim_id": "STRESS_UNIT_02",
+      "slice": "challenge_set",
+      "sub_slice": "2B_arithmetic_unit_trap",
+      "domain": "AI_ML",
+      "format": "docx",
+      "expected": "CONTRADICTED",
+      "predicted": "SUPPORTED",
+      "cell_match": "True",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E7_FALSE_SUPPORT",
+      "root_cause": "Predicted SUPPORTED on CONTRADICTED claim (status=VERIFIED); subtle scope/metric qualifier missed."
+    },
+    {
+      "document_id": "arxiv_2402_10373",
+      "claim_id": "STRESS_AMBIG_04",
+      "slice": "challenge_set",
+      "sub_slice": "2E_duplicate_cell_ambiguity",
+      "domain": "Biomedical",
+      "format": "html",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "predicted": "SUPPORTED",
+      "cell_match": "False",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E7_FALSE_SUPPORT",
+      "root_cause": "Predicted SUPPORTED on INSUFFICIENT_EVIDENCE claim (status=VERIFIED); subtle scope/metric qualifier missed."
+    },
+    {
+      "document_id": "arxiv_2212_13138",
+      "claim_id": "STRESS_AUTH_05",
+      "slice": "challenge_set",
+      "sub_slice": "2D_false_contradiction_author_protection",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "expected": "SUPPORTED",
+      "predicted": "CONTRADICTED",
+      "cell_match": "False",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E8_FALSE_CONTRADICTION",
+      "root_cause": "Predicted CONTRADICTED on SUPPORTED claim (status=VERIFIED); semantic comparison mismatch."
+    },
+    {
+      "document_id": "arxiv_1908_10063",
+      "claim_id": "STRESS_UNIT_05",
+      "slice": "challenge_set",
+      "sub_slice": "2B_arithmetic_unit_trap",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "expected": "CONTRADICTED",
+      "predicted": "SUPPORTED",
+      "cell_match": "True",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E7_FALSE_SUPPORT",
+      "root_cause": "Predicted SUPPORTED on CONTRADICTED claim (status=VERIFIED); subtle scope/metric qualifier missed."
+    },
+    {
+      "document_id": "arxiv_2402_12659",
+      "claim_id": "STRESS_ACCT_01",
+      "slice": "challenge_set",
+      "sub_slice": "2G_negative_delta_sign_trap",
+      "domain": "Finance_Economics",
+      "format": "html",
+      "expected": "SUPPORTED",
+      "predicted": "CONTRADICTED",
+      "cell_match": "True",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E8_FALSE_CONTRADICTION",
+      "root_cause": "Predicted CONTRADICTED on SUPPORTED claim (status=VERIFIED); semantic comparison mismatch."
+    }
+  ],
+  "exemplars": [
+    {
+      "document_id": "arxiv_2402_03300",
+      "claim_id": "STRESS_UNIT_02",
+      "slice": "challenge_set",
+      "sub_slice": "2B_arithmetic_unit_trap",
+      "domain": "AI_ML",
+      "format": "docx",
+      "expected": "CONTRADICTED",
+      "predicted": "SUPPORTED",
+      "cell_match": "True",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E7_FALSE_SUPPORT",
+      "root_cause": "Predicted SUPPORTED on CONTRADICTED claim (status=VERIFIED); subtle scope/metric qualifier missed."
+    },
+    {
+      "document_id": "arxiv_2212_13138",
+      "claim_id": "STRESS_AUTH_05",
+      "slice": "challenge_set",
+      "sub_slice": "2D_false_contradiction_author_protection",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "expected": "SUPPORTED",
+      "predicted": "CONTRADICTED",
+      "cell_match": "False",
+      "validation_status": "VERIFIED",
+      "error_code_E1_to_E10": "E8_FALSE_CONTRADICTION",
+      "root_cause": "Predicted CONTRADICTED on SUPPORTED claim (status=VERIFIED); semantic comparison mismatch."
+    }
+  ]
+}

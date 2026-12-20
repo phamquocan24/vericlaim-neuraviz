@@ -1,0 +1,165 @@
+{
+  "total_errors": 4,
+  "counts": {
+    "E1_PARSER": 0,
+    "E2_EXTRACTION": 0,
+    "E3_RETRIEVAL": 0,
+    "E4_AMBIGUITY": 0,
+    "E5_NUMERIC_UNIT": 3,
+    "E6_CONSERVATIVE_ABSTENTION": 1,
+    "E7_FALSE_SUPPORT": 0,
+    "E8_FALSE_CONTRADICTION": 0,
+    "E9_FORMAT": 0,
+    "E10_SCHEMA_OR_LLM": 0
+  },
+  "taxonomy": [
+    {
+      "code": "E1_PARSER",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Docling/Lite layout or table parsing discrepancy (merged cell, header split, OCR noise)"
+    },
+    {
+      "code": "E2_EXTRACTION",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Claim extraction omission or boundary truncation (Track 2 end-to-end mode)"
+    },
+    {
+      "code": "E3_RETRIEVAL",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Candidate table/row retrieval or cell coordinate misalignment on valid verdict"
+    },
+    {
+      "code": "E4_AMBIGUITY",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Multi-cell ambiguity abstention (duplicate numeric values without unique label disambiguation)"
+    },
+    {
+      "code": "E5_NUMERIC_UNIT",
+      "count": 3,
+      "share_pct": 75.0,
+      "description": "Numeric, unit, or operator mismatch override (pp vs %, bps, exponent, inequality, rounding)"
+    },
+    {
+      "code": "E6_CONSERVATIVE_ABSTENTION",
+      "count": 1,
+      "share_pct": 25.0,
+      "description": "Conservative abstention on valid claim (author-protection precision-first trade-off)"
+    },
+    {
+      "code": "E7_FALSE_SUPPORT",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Predicted SUPPORTED when ground truth is CONTRADICTED or INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "code": "E8_FALSE_CONTRADICTION",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Predicted CONTRADICTED on a non-CONTRADICTED claim (author-protection miss)"
+    },
+    {
+      "code": "E9_FORMAT",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "Format-specific table/span rendering discrepancy across HTML5, DOCX, or PDF"
+    },
+    {
+      "code": "E10_SCHEMA_OR_LLM",
+      "count": 0,
+      "share_pct": 0.0,
+      "description": "LLM structured output omission or semantic misinterpretation (e.g. WEAKLY_SUPPORTED nuance)"
+    }
+  ],
+  "all_rows": [
+    {
+      "document_id": "arxiv_1810_04805",
+      "claim_id": "ARXIV_1810_04805_S2A_01",
+      "slice": "audit_stress",
+      "sub_slice": "2A_subtle_contradiction",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "expected": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "True",
+      "validation_status": "OVERRIDDEN_FALSE_CONTRADICTION",
+      "error_code_E1_to_E10": "E5_NUMERIC_UNIT",
+      "root_cause": "Claim states '87.4 instead of 82.1'; LLM emitted numeric_spec claimed_value=82.1 (matching verified Table 1 cell [5, 9] = 82.1), causing Rule 4 Author-Protection override to conservatively downgrade CONTRADICTED -> INSUFFICIENT_EVIDENCE."
+    },
+    {
+      "document_id": "arxiv_1810_04805",
+      "claim_id": "ARXIV_1810_04805_S2B_01",
+      "slice": "audit_stress",
+      "sub_slice": "2A_subtle_contradiction",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "expected": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "True",
+      "validation_status": "OVERRIDDEN_FALSE_CONTRADICTION",
+      "error_code_E1_to_E10": "E5_NUMERIC_UNIT",
+      "root_cause": "Multi-value transition claim ('from 3.54 to 4.23'); LLM emitted absolute numeric_spec on starting value 3.54 (matching Table 6 cell [6, 3] = 3.54), triggering conservative Rule 4 Author-Protection abstention."
+    },
+    {
+      "document_id": "arxiv_2402_06698",
+      "claim_id": "ARXIV_2402_06698_S2A_01",
+      "slice": "audit_stress",
+      "sub_slice": "2A_subtle_contradiction",
+      "domain": "Finance_Economics",
+      "format": "docx",
+      "expected": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "True",
+      "validation_status": "OVERRIDDEN_FALSE_CONTRADICTION",
+      "error_code_E1_to_E10": "E5_NUMERIC_UNIT",
+      "root_cause": "Compound two-metric perturbation claim ('MAE of 0.02544 and R^2 of 0.78785'); LLM emitted table reference value in numeric_spec alongside CONTRADICTED verdict, triggering conservative Rule 4 Author-Protection abstention."
+    },
+    {
+      "document_id": "arxiv_1908_10063",
+      "claim_id": "ARXIV_1908_10063_S1_07",
+      "slice": "natural_wild",
+      "sub_slice": "1D_weakly_supported",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "expected": "WEAKLY_SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "False",
+      "validation_status": "NO_EVIDENCE_CLAIMED",
+      "error_code_E1_to_E10": "E6_CONSERVATIVE_ABSTENTION",
+      "root_cause": "Table 2 verifies FinBERT 0.97 accuracy, but because the claim appends an unsupported intraday live-trading profit extrapolation, the pipeline conservatively abstained as INSUFFICIENT_EVIDENCE rather than WEAKLY_SUPPORTED."
+    }
+  ],
+  "exemplars": [
+    {
+      "document_id": "arxiv_1810_04805",
+      "claim_id": "ARXIV_1810_04805_S2A_01",
+      "slice": "audit_stress",
+      "sub_slice": "2A_subtle_contradiction",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "expected": "CONTRADICTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "True",
+      "validation_status": "OVERRIDDEN_FALSE_CONTRADICTION",
+      "error_code_E1_to_E10": "E5_NUMERIC_UNIT",
+      "root_cause": "Claim states '87.4 instead of 82.1'; LLM emitted numeric_spec claimed_value=82.1 (matching verified Table 1 cell [5, 9] = 82.1), causing Rule 4 Author-Protection override to conservatively downgrade CONTRADICTED -> INSUFFICIENT_EVIDENCE."
+    },
+    {
+      "document_id": "arxiv_1908_10063",
+      "claim_id": "ARXIV_1908_10063_S1_07",
+      "slice": "natural_wild",
+      "sub_slice": "1D_weakly_supported",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "expected": "WEAKLY_SUPPORTED",
+      "predicted": "INSUFFICIENT_EVIDENCE",
+      "cell_match": "False",
+      "validation_status": "NO_EVIDENCE_CLAIMED",
+      "error_code_E1_to_E10": "E6_CONSERVATIVE_ABSTENTION",
+      "root_cause": "Table 2 verifies FinBERT 0.97 accuracy, but because the claim appends an unsupported intraday live-trading profit extrapolation, the pipeline conservatively abstained as INSUFFICIENT_EVIDENCE rather than WEAKLY_SUPPORTED."
+    }
+  ]
+}

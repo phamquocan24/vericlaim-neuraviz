@@ -1,0 +1,3409 @@
+{
+  "benchmark_version": "stage4_v1.0",
+  "split": "dev_val",
+  "locked_date": "2026-12-19",
+  "locked_model_target": "gemini-3.1-flash-lite",
+  "documents": [
+    {
+      "document_id": "arxiv_2401_04088",
+      "filename": "mixtral_2401_04088.docx",
+      "domain": "AI_ML",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2401.04088",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "ARXIV_2401_04088_S1_01",
+          "claim_text": "In Table 2, Mixtral 8x7B (13B active parameters) achieves 70.6% on MMLU and 74.4% on GSM8K, surpassing LLaMA 2 70B at 69.9% and 69.6%.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Active",
+              "cell_value": "70.6%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "MBPP",
+              "cell_value": "74.4%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 70B",
+              "col_label": "Active",
+              "cell_value": "69.9%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 70B",
+              "col_label": "MBPP",
+              "cell_value": "69.6%"
+            }
+          ],
+          "rationale": "Table 2 lists Mixtral 8x7B (70.6%, 74.4%) vs LLaMA 2 70B (69.9%, 69.6%).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_02",
+          "claim_text": "In Table 2, Mixtral 8x7B scores 40.2% on HumanEval and 60.7% on MBPP, compared to 29.3% and 49.8% for LLaMA 2 70B.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "NQ",
+              "cell_value": "40.2%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "TriQA",
+              "cell_value": "60.7%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 70B",
+              "col_label": "NQ",
+              "cell_value": "29.3%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 70B",
+              "col_label": "TriQA",
+              "cell_value": "49.8%"
+            }
+          ],
+          "rationale": "Table 2 reports HumanEval/MBPP 40.2%/60.7% for Mixtral 8x7B vs 29.3%/49.8% for LLaMA 2 70B.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_03",
+          "claim_text": "In Table 3, Mixtral 8x7B scores 85.8% on ARC Challenge (25-shot) and 8.30 on MT Bench, closely matching GPT-3.5 at 85.2% and 8.32.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "ARC Challenge (25-shot)",
+              "col_label": "Col 6",
+              "cell_value": "85.8%"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "MT Bench (for Instruct Models)",
+              "col_label": "Col 6",
+              "cell_value": "8.30"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "ARC Challenge (25-shot)",
+              "col_label": "Col 5",
+              "cell_value": "85.2%"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "MT Bench (for Instruct Models)",
+              "col_label": "Col 5",
+              "cell_value": "8.32"
+            }
+          ],
+          "rationale": "Table 3 reports ARC Challenge (85.8% vs 85.2%) and MT Bench (8.30 vs 8.32).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_04",
+          "claim_text": "In Table 4 on multilingual benchmarks, Mixtral 8x7B achieves 70.9% MMLU in French, 71.5% in German, 72.5% in Spanish, and 70.9% in Italian.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Col 6",
+              "cell_value": "70.9%"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Col 11",
+              "cell_value": "71.5%"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Col 16",
+              "cell_value": "72.5%"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Col 21",
+              "cell_value": "70.9%"
+            }
+          ],
+          "rationale": "Table 4 Mixtral 8x7B row reports 70.9% (FR), 71.5% (DE), 72.5% (ES), 70.9% (IT).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_05",
+          "claim_text": "In Table 5 on bias benchmarks, Mixtral 8x7B achieves 56.0% BBQ accuracy versus 51.5% for Llama 2 70B.",
+          "section": "Table 5",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "BBQ accuracy",
+              "col_label": "Mixtral 8x7B",
+              "cell_value": "56.0%"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "BBQ accuracy",
+              "col_label": "Llama 2 70B",
+              "cell_value": "51.5%"
+            }
+          ],
+          "rationale": "Table 5 BBQ accuracy row reports 56.0% (Mixtral 8x7B) vs 51.5% (Llama 2 70B).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_06",
+          "claim_text": "In Table 6 on DM Mathematics expert routing, consecutive tokens share the same first choice 28.4% of the time at Layer 15 and 19.7% at Layer 31.",
+          "section": "Table 6",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 1,
+              "row_label": "DM Mathematics",
+              "col_label": "First or second choice",
+              "cell_value": "28.4%"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 1,
+              "row_label": "DM Mathematics",
+              "col_label": "Col 4",
+              "cell_value": "19.7%"
+            }
+          ],
+          "rationale": "Table 6 DM Mathematics row lists 28.4% (Layer 15) and 19.7% (Layer 31).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S1_07",
+          "claim_text": "In Table 2, Mixtral 8x7B achieves 28.4% on Math, proving that MoE router specialization eliminates overfitting across private medical datasets.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "HumanE",
+              "cell_value": "28.4%"
+            }
+          ],
+          "rationale": "28.4% on Math is verified in Table 2, while private medical dataset overfitting is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S2A_01",
+          "claim_text": "In Table 2, Mixtral 8x7B scores 78.6% on MMLU and 82.4% on GSM8K.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "Active",
+              "cell_value": "70.6%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mixtral 8x7B",
+              "col_label": "MBPP",
+              "cell_value": "74.4%"
+            }
+          ],
+          "rationale": "Table 2 reports Mixtral 8x7B MMLU 70.6% and GSM8K 74.4%, contradicting 78.6% and 82.4%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S2A_02",
+          "claim_text": "In Table 5 on bias evaluation, Mixtral 8x7B scores 42.0% on BBQ accuracy, lower than Llama 2 70B at 51.5%.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "BBQ accuracy",
+              "col_label": "Mixtral 8x7B",
+              "cell_value": "56.0%"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "BBQ accuracy",
+              "col_label": "Llama 2 70B",
+              "cell_value": "51.5%"
+            }
+          ],
+          "rationale": "Table 5 reports Mixtral 8x7B BBQ accuracy as 56.0% (higher than 51.5%), contradicting 42.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2401_04088_S2C_01",
+          "claim_text": "In Mixtral of Experts, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in Mixtral reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2310_06825",
+      "filename": "mistral_2310_06825.html",
+      "domain": "AI_ML",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2310.06825",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2310_06825_S1_01",
+          "claim_text": "In Table 2, Mistral 7B achieves 60.1% on MMLU and 52.2% on GSM8K, outperforming LLaMA 2 13B at 55.6% on MMLU and 34.3% on GSM8K.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "MMLU",
+              "cell_value": "60.1%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "GSM8K",
+              "cell_value": "52.2%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 13B",
+              "col_label": "MMLU",
+              "cell_value": "55.6%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 13B",
+              "col_label": "GSM8K",
+              "cell_value": "34.3%"
+            }
+          ],
+          "rationale": "Table 2 lists Mistral 7B (60.1%, 52.2%) vs LLaMA 2 13B (55.6%, 34.3%).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_02",
+          "claim_text": "In Table 2, Mistral 7B scores 81.3% on HellaSwag, 75.3% on WinoGrande, and 83.0% on PIQA.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "HellaSwag",
+              "cell_value": "81.3%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "WinoG",
+              "cell_value": "75.3%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "PIQA",
+              "cell_value": "83.0%"
+            }
+          ],
+          "rationale": "Table 2 Mistral 7B row lists 81.3%, 75.3%, 83.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_03",
+          "claim_text": "On coding and math in Table 2, Mistral 7B reaches 30.5% on HumanEval, 47.5% on MBPP, and 13.1% on MATH.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "HumanEval",
+              "cell_value": "30.5%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "MBPP",
+              "cell_value": "47.5%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "MATH",
+              "cell_value": "13.1%"
+            }
+          ],
+          "rationale": "Table 2 Mistral 7B row lists HumanEval 30.5%, MBPP 47.5%, MATH 13.1%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_04",
+          "claim_text": "In Table 3, Mistral 7B Instruct achieves a Chatbot Arena ELO rating of 1031 and an MT Bench score of 6.84 +/- 0.07, ahead of Llama 2 13B Chat at 1012 and 6.65.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Mistral 7B Instruct",
+              "col_label": "Chatbot Arena \n\nELO Rating",
+              "cell_value": "1031"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Mistral 7B Instruct",
+              "col_label": "MT Bench",
+              "cell_value": "6.84 +/- 0.07"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Llama 2 13B Chat",
+              "col_label": "Chatbot Arena \n\nELO Rating",
+              "cell_value": "1012"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Llama 2 13B Chat",
+              "col_label": "MT Bench",
+              "cell_value": "6.65"
+            }
+          ],
+          "rationale": "Table 3 lists Mistral 7B Instruct (1031, 6.84 +/- 0.07) vs Llama 2 13B Chat (1012, 6.65).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_05",
+          "claim_text": "In Table 4, applying the Mistral system prompt yields an MT Bench score of 6.58 ± 0.05 compared to 6.38 ± 0.07 with the Llama 2 system prompt.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mistral system prompt",
+              "col_label": "MT Bench",
+              "cell_value": "6.58 ±\\pm 0.05"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Llama 2 system prompt",
+              "col_label": "MT Bench",
+              "cell_value": "6.38 ±\\pm 0.07"
+            }
+          ],
+          "rationale": "Table 4 reports 6.58 ± 0.05 (Mistral prompt) vs 6.38 ± 0.07 (Llama 2 prompt).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_06",
+          "claim_text": "In Table 2, LLaMA 2 7B obtains 44.4% on MMLU and 16.0% on GSM8K.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 7B",
+              "col_label": "MMLU",
+              "cell_value": "44.4%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "LLaMA 2 7B",
+              "col_label": "GSM8K",
+              "cell_value": "16.0%"
+            }
+          ],
+          "rationale": "Table 2 LLaMA 2 7B row lists MMLU 44.4% and GSM8K 16.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S1_07",
+          "claim_text": "In Table 2, Mistral 7B achieves 80.0% on Arc-e, solely due to grouped-query attention removing memory-bandwidth bottlenecks across 64k token prompts.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_causal_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "Arc-e",
+              "cell_value": "80.0%"
+            }
+          ],
+          "rationale": "80.0% on Arc-e is verified in Table 2, while 64k-token causal attribution is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S2A_01",
+          "claim_text": "In Table 2, Mistral 7B achieves 68.4% on MMLU and 61.5% on GSM8K.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "MMLU",
+              "cell_value": "60.1%"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Mistral 7B",
+              "col_label": "GSM8K",
+              "cell_value": "52.2%"
+            }
+          ],
+          "rationale": "Table 2 reports Mistral 7B MMLU 60.1% and GSM8K 52.2%, contradicting 68.4% and 61.5%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S2A_02",
+          "claim_text": "In Table 3, Vicuna 13B receives a Chatbot Arena ELO rating of 1041 and an MT Bench score of 7.85.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Vicuna 13B",
+              "col_label": "MT Bench",
+              "cell_value": "6.57"
+            }
+          ],
+          "rationale": "Table 3 reports Vicuna 13B MT Bench as 6.57, contradicting 7.85.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2310_06825_S2C_01",
+          "claim_text": "In Mistral 7B, pretraining consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in Mistral 7B reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2106_09685",
+      "filename": "lora_2106_09685.pdf",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 26,
+      "source_url": "https://arxiv.org/pdf/2106.09685.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2106_09685_S1_01",
+          "claim_text": "Compared to GPT-3 175B fine-tuned with Adam, LoRA reduces trainable parameters by 10,000 times and GPU memory requirement by 3 times.",
+          "section": "Page 1",
+          "slice": "natural_wild",
+          "sub_slice": "1C_natural_insufficient",
+          "error_trap_type": "none",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "The 10,000x parameter reduction and 3x GPU memory reduction appear in abstract prose, not in a table.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_02",
+          "claim_text": "In Table 1, Fine-Tune/LoRA inference latency for GPT-2 medium is 1449.4±0.8 ms at batch size 32 and 338.0±0.6 ms at batch size 16.",
+          "section": "Page 4 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 4,
+              "row_label": "Fine-Tune/LoRA",
+              "col_label": "32",
+              "cell_value": "1449.4±0.8"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 4,
+              "row_label": "Fine-Tune/LoRA",
+              "col_label": "16",
+              "cell_value": "338.0±0.6"
+            }
+          ],
+          "rationale": "Table 1 reports 1449.4±0.8 (batch 32) and 338.0±0.6 (batch 16).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_03",
+          "claim_text": "In Table 2 on GLUE, RoBERTa-large with LoRA achieves 90.6±.2 on MNLI and 89.0 average score using 0.8M trainable parameters, compared to 88.9 average for full fine-tuning (355.0M).",
+          "section": "Page 6 (Table 2)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RoBlarge (LoRA)",
+              "col_label": "MNLI",
+              "cell_value": "90.6±.2"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RoBlarge (LoRA)",
+              "col_label": "Avg.",
+              "cell_value": "89.0"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RoBlarge (FT)*",
+              "col_label": "Avg.",
+              "cell_value": "88.9"
+            }
+          ],
+          "rationale": "Table 2 reports RoBlarge (LoRA) 90.6±.2 MNLI, 89.0 Avg vs FT 88.9 Avg.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_04",
+          "claim_text": "On GPT-3 175B in Table 4, LoRA with 4.7M trainable parameters reaches 73.4% WikiSQL accuracy and 91.7% MNLI-m accuracy.",
+          "section": "Page 8 (Table 4)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 8,
+              "row_label": "GPT-3 (LoRA)",
+              "col_label": "WikiSQL Acc. (%)",
+              "cell_value": "73.4"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 8,
+              "row_label": "GPT-3 (LoRA)",
+              "col_label": "MNLI-m Acc. (%)",
+              "cell_value": "91.7"
+            }
+          ],
+          "rationale": "Table 4 GPT-3 (LoRA) 4.7M row lists 73.4 WikiSQL and 91.7 MNLI-m.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_05",
+          "claim_text": "On the E2E NLG Challenge in Table 3, GPT-2 Medium with LoRA achieves 70.4±.1 BLEU and 71.8±.1 ROUGE-L.",
+          "section": "Page 7 (Table 3)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 7,
+              "row_label": "GPT-2 M (LoRA)",
+              "col_label": "E2E NLG Challenge / BLEU",
+              "cell_value": "70.4±.1"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 7,
+              "row_label": "GPT-2 M (LoRA)",
+              "col_label": "E2E NLG Challenge / ROUGE-L",
+              "cell_value": "71.8±.1"
+            }
+          ],
+          "rationale": "Table 3 GPT-2 M (LoRA) reports 70.4±.1 BLEU and 71.8±.1 ROUGE-L.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_06",
+          "claim_text": "In Table 8, fine-tuning GPT-3 increases MNLI-m validation accuracy from 40.6% (few-shot) to 89.5%.",
+          "section": "Page 17 (Table 8)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 8",
+              "page_no": 17,
+              "row_label": "GPT-3 Few-Shot",
+              "col_label": "MNLI-m (Val. Acc./%)",
+              "cell_value": "40.6"
+            },
+            {
+              "table_id": "Table 8",
+              "page_no": 17,
+              "row_label": "GPT-3 Fine-Tuned",
+              "col_label": "MNLI-m (Val. Acc./%)",
+              "cell_value": "89.5"
+            }
+          ],
+          "rationale": "Table 8 reports GPT-3 Few-Shot 40.6 vs Fine-Tuned 89.5 on MNLI-m.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S1_07",
+          "claim_text": "In Table 2, DeBERTaXXL with LoRA achieves 91.3 average score on GLUE, confirming that LoRA eliminates catastrophic forgetting in continual pretraining.",
+          "section": "Page 6 (Table 2)",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "DeBXXL (LoRA)",
+              "col_label": "Avg.",
+              "cell_value": "91.3"
+            }
+          ],
+          "rationale": "91.3 average score is verified in Table 2, while continual pretraining forgetting is not tested.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S2A_01",
+          "claim_text": "In Table 4 on GPT-3 175B, LoRA with 4.7M trainable parameters reaches 81.2% WikiSQL accuracy.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 8,
+              "row_label": "GPT-3 (LoRA)",
+              "col_label": "WikiSQL Acc. (%)",
+              "cell_value": "73.4"
+            }
+          ],
+          "rationale": "Table 4 reports 73.4% WikiSQL accuracy for 4.7M LoRA, contradicting 81.2%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S2A_02",
+          "claim_text": "In Table 2 on GLUE, RoBERTa-base with LoRA achieves 93.4 average score.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RoBbase (LoRA)",
+              "col_label": "Avg.",
+              "cell_value": "87.2"
+            }
+          ],
+          "rationale": "Table 2 reports RoBbase (LoRA) average score 87.2, contradicting 93.4.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2106_09685_S2C_01",
+          "claim_text": "In LoRA: Low-Rank Adaptation of Large Language Models, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in LoRA reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2005_11401",
+      "filename": "rag_2005_11401.pdf",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 19,
+      "source_url": "https://arxiv.org/pdf/2005.11401.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2005_11401_S1_01",
+          "claim_text": "In Table 1 on Open-Domain QA, RAG-Seq. achieves 44.5 on Natural Questions (NQ) and 52.2 on CuratedTrec (CT).",
+          "section": "Page 6 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 6,
+              "row_label": "Row 7",
+              "col_label": "NQ",
+              "cell_value": "44.5"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 6,
+              "row_label": "Row 7",
+              "col_label": "CT",
+              "cell_value": "52.2"
+            }
+          ],
+          "rationale": "Table 1 RAG-Seq. row lists NQ 44.5 and CT 52.2.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S1_02",
+          "claim_text": "In parsed Table 3 (paper Table 4) on Jeopardy Question Generation, human evaluators judged RAG better than BART for factuality in 42.7% of cases vs 7.1% for BART better.",
+          "section": "Page 8 (Table 3)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 8,
+              "row_label": "RAG better",
+              "col_label": "Factuality",
+              "cell_value": "42.7%"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 8,
+              "row_label": "BART better",
+              "col_label": "Factuality",
+              "cell_value": "7.1%"
+            }
+          ],
+          "rationale": "Parsed Table 3 reports RAG better 42.7% and BART better 7.1% for Factuality.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S1_03",
+          "claim_text": "In Table 2, RAG-Tok. achieves 72.5 on FEVER-3 (FVR3) and 89.5 on FEVER-2 (FVR2), outperforming BART at 64.0 and 81.1.",
+          "section": "Page 6 (Table 2)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RAG-Tok. RAG-Seq.",
+              "col_label": "FVR3 / Label",
+              "cell_value": "72.5"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RAG-Tok. RAG-Seq.",
+              "col_label": "FVR2 Acc. / Label",
+              "cell_value": "89.5"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "BART",
+              "col_label": "FVR3 / Label",
+              "cell_value": "64.0"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "BART",
+              "col_label": "FVR2 Acc. / Label",
+              "cell_value": "81.1"
+            }
+          ],
+          "rationale": "Table 2 reports RAG-Tok. 72.5 / 89.5 vs BART 64.0 / 81.1.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S1_04",
+          "claim_text": "In parsed Table 4 (paper Table 5), RAG-Seq. achieves an 83.5% distinct tri-gram ratio on MS-MARCO compared to 70.7% for BART.",
+          "section": "Page 8 (Table 4)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 8,
+              "row_label": "RAG-Seq.",
+              "col_label": "MSMARCO",
+              "cell_value": "83.5%"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 8,
+              "row_label": "BART",
+              "col_label": "MSMARCO",
+              "cell_value": "70.7%"
+            }
+          ],
+          "rationale": "Parsed Table 4 reports RAG-Seq. 83.5% vs BART 70.7% on MSMARCO.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S1_05",
+          "claim_text": "In parsed Table 5 (paper Table 6), replacing DPR with BM25 drops RAG-Token dev accuracy on NQ from 43.5 to 29.7.",
+          "section": "Page 8 (Table 5)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 8,
+              "row_label": "RAG-Token",
+              "col_label": "NQ",
+              "cell_value": "43.5"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 8,
+              "row_label": "RAG-Token-BM25",
+              "col_label": "NQ",
+              "cell_value": "29.7"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports RAG-Token NQ 43.5 vs RAG-Token-BM25 29.7.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S1_06",
+          "claim_text": "In Table 1, RAG-Token achieves 44.1 on Natural Questions, proving that dense retrieval requires zero GPU memory overhead during decoding.",
+          "section": "Page 6 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 6,
+              "row_label": "Row 6",
+              "col_label": "NQ",
+              "cell_value": "44.1"
+            }
+          ],
+          "rationale": "44.1 on NQ is verified in Table 1, while zero GPU memory overhead is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S2A_01",
+          "claim_text": "In Table 1 on Open-Domain QA, RAG-Seq. achieves 51.2 on Natural Questions (NQ).",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 6,
+              "row_label": "Row 7",
+              "col_label": "NQ",
+              "cell_value": "44.5"
+            }
+          ],
+          "rationale": "Table 1 reports RAG-Seq. NQ as 44.5, contradicting 51.2.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S2A_02",
+          "claim_text": "In parsed Table 3 on Jeopardy Question Generation, RAG was judged better than BART for specificity in 52.4% of cases.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 8,
+              "row_label": "RAG better",
+              "col_label": "Specificity",
+              "cell_value": "37.4%"
+            }
+          ],
+          "rationale": "Parsed Table 3 reports RAG better specificity as 37.4%, contradicting 52.4%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S2A_03",
+          "claim_text": "In Table 2, BART achieves 48.2 Rouge-L on MS-MARCO, exceeding RAG-Tok. at 40.1.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "BART",
+              "col_label": "MSMARCO / R-L",
+              "cell_value": "38.2"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 6,
+              "row_label": "RAG-Tok. RAG-Seq.",
+              "col_label": "MSMARCO / R-L",
+              "cell_value": "40.1"
+            }
+          ],
+          "rationale": "Table 2 reports BART MSMARCO R-L as 38.2 (below RAG-Tok. 40.1), contradicting 48.2.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2005_11401_S2C_01",
+          "claim_text": "In Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in RAG reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2404_18416",
+      "filename": "geminimed_2404_18416.docx",
+      "domain": "Biomedical",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2404.18416",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "ARXIV_2404_18416_S1_01",
+          "claim_text": "In Table 1, Med-Gemini-L 1.0 reaches 91.1% accuracy on MedQA, exceeding the previous SoTA of 90.2% (GPT-4 with MedPrompt).",
+          "section": "Table 1",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Close-ended QA",
+              "col_label": "Med-Gemini-L 1.0",
+              "cell_value": "91.1"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Close-ended QA",
+              "col_label": "SoTA",
+              "cell_value": "90.2"
+            }
+          ],
+          "rationale": "Table 1 MedQA row lists Med-Gemini-L 1.0 91.1 vs SoTA 90.2.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_02",
+          "claim_text": "On NEJM CPC open-ended QA in Table 1, Med-Gemini-L 1.0 achieves 30.7 Top-1 accuracy and 72.3 Top-10 accuracy, ahead of AMIE at 29.2 and 59.1.",
+          "section": "Table 1",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Open-ended QA",
+              "col_label": "Med-Gemini-L 1.0",
+              "cell_value": "30.7"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Row 4",
+              "col_label": "Med-Gemini-L 1.0",
+              "cell_value": "72.3"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Open-ended QA",
+              "col_label": "SoTA",
+              "cell_value": "29.2"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Row 4",
+              "col_label": "SoTA",
+              "cell_value": "59.1"
+            }
+          ],
+          "rationale": "Table 1 NEJM CPC rows report 30.7 / 72.3 vs 29.2 / 59.1.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_03",
+          "claim_text": "In Table 2 on multimodal VQA, Med-Gemini achieves 69.7 on NEJM Image Challenge and 93.5 on USMLE-MM, surpassing GPT-4V at 61.0 and 80.4.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Close-ended VQA",
+              "col_label": "Med-Gemini",
+              "cell_value": "69.7 ∗"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Close-ended VQA",
+              "col_label": "Med-Gemini",
+              "cell_value": "93.5 ∗"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Close-ended VQA",
+              "col_label": "SoTA",
+              "cell_value": "61.0"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Close-ended VQA",
+              "col_label": "SoTA",
+              "cell_value": "80.4"
+            }
+          ],
+          "rationale": "Table 2 reports 69.7 / 93.5 (Med-Gemini) vs 61.0 / 80.4 (GPT-4V).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_04",
+          "claim_text": "In Table 3 on MedVidQA (video-only), Med-Gemini achieves 43.4 mIoU vs 27.5 for RaNet, and reaches 65.8 mIoU with subtitles.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Row 8",
+              "col_label": "Med-Gemini",
+              "cell_value": "43.4"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Row 8",
+              "col_label": "SoTA",
+              "cell_value": "27.5"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Row 12",
+              "col_label": "Med-Gemini",
+              "cell_value": "65.8"
+            }
+          ],
+          "rationale": "Table 3 reports MedVidQA video-only mIoU 43.4 vs 27.5 and video+subtitle mIoU 65.8.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_05",
+          "claim_text": "In Table 9 on referral letter generation across 25 examples, clinicians preferred Med-Gemini in 92% of cases vs 0% expert preferred and 8% tied.",
+          "section": "Table 9",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 9",
+              "page_no": 1,
+              "row_label": "Referral Letter",
+              "col_label": "Med-Gemini",
+              "cell_value": "92%"
+            },
+            {
+              "table_id": "Table 9",
+              "page_no": 1,
+              "row_label": "Referral Letter",
+              "col_label": "Expert Preferred",
+              "cell_value": "0%"
+            },
+            {
+              "table_id": "Table 9",
+              "page_no": 1,
+              "row_label": "Referral Letter",
+              "col_label": "Tied",
+              "cell_value": "8%"
+            }
+          ],
+          "rationale": "Table 9 Referral Letter row reports 25 examples, 0% Expert Preferred, 8% Tied, 92% Med-Gemini.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_06",
+          "claim_text": "In Table 13 on EHR needle-in-a-haystack, Med-Gemini-M 1.5 (one-shot) obtains 0.77 precision, 0.76 recall, and 0.77 F1.",
+          "section": "Table 13",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 13",
+              "page_no": 1,
+              "row_label": "Med-Gemini-M 1.5 (one-shot)",
+              "col_label": "Precision",
+              "cell_value": "0.77 (0.66, 0.86)"
+            },
+            {
+              "table_id": "Table 13",
+              "page_no": 1,
+              "row_label": "Med-Gemini-M 1.5 (one-shot)",
+              "col_label": "Recall",
+              "cell_value": "0.76 (0.67, 0.86)"
+            },
+            {
+              "table_id": "Table 13",
+              "page_no": 1,
+              "row_label": "Med-Gemini-M 1.5 (one-shot)",
+              "col_label": "F1",
+              "cell_value": "0.77 (0.68, 0.84)"
+            }
+          ],
+          "rationale": "Table 13 reports Med-Gemini-M 1.5 P=0.77, R=0.76, F1=0.77.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S1_07",
+          "claim_text": "In Table 2, Med-Gemini scores 57.7 on ECG-QA, demonstrating autonomous FDA-cleared diagnostic performance for acute myocardial infarction.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_regulatory_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Close-ended Signal QA",
+              "col_label": "Med-Gemini",
+              "cell_value": "57.7 ‡"
+            }
+          ],
+          "rationale": "57.7 on ECG-QA is verified in Table 2, while FDA clearance and autonomous MI diagnosis are false/unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S2A_01",
+          "claim_text": "In Table 2, Med-Gemini achieves 94.5 on Slake-VQA token F1, outperforming Med-PaLM M at 89.3.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Open/Close-ended VQA",
+              "col_label": "Med-Gemini",
+              "cell_value": "87.5 †"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Open/Close-ended VQA",
+              "col_label": "SoTA",
+              "cell_value": "89.3"
+            }
+          ],
+          "rationale": "Table 2 reports Med-Gemini Slake-VQA Token F1 as 87.5 † (below Med-PaLM M 89.3), contradicting 94.5.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S2A_02",
+          "claim_text": "In Table 3 on Cholec80-CVS surgery video assessment, Med-Gemini outperforms ResNet3D with 74.0% accuracy.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "CVS assessment",
+              "col_label": "Med-Gemini",
+              "cell_value": "55.2"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "CVS assessment",
+              "col_label": "SoTA",
+              "cell_value": "67.0"
+            }
+          ],
+          "rationale": "Table 3 reports Med-Gemini Cholec80-CVS accuracy as 55.2 (below ResNet3D 67.0), contradicting 74.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2404_18416_S2C_01",
+          "claim_text": "In Capabilities of Gemini Models in Medicine, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in this paper reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2311_16079",
+      "filename": "meditron_2311_16079.html",
+      "domain": "Biomedical",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2311.16079",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2311_16079_S1_01",
+          "claim_text": "In Table 1, the GAP-Replay pretraining mixture totals 46.7B training tokens and 1.4B validation tokens across 21.1M training samples.",
+          "section": "Table 1",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Total",
+              "col_label": "Number of tokens",
+              "cell_value": "46.7B"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Total",
+              "col_label": "Number of tokens",
+              "cell_value": "1.4B"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Total",
+              "col_label": "Number of samples",
+              "cell_value": "21.1M"
+            }
+          ],
+          "rationale": "Table 1 Total row reports Train 21.1M samples / 46.7B tokens and Validation 1.4B tokens.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_02",
+          "claim_text": "In parsed Table 3 (paper Table 4) for raw few-shot learning, MediTron-70B averages 63.3 accuracy across five medical benchmarks, vs 60.8 for Llama-2-70B.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "63.3"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Llama-2-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "60.8"
+            }
+          ],
+          "rationale": "Parsed Table 3 reports Avg 63.3 (MediTron-70B) vs 60.8 (Llama-2-70B).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_03",
+          "claim_text": "In parsed Table 4 (paper Table 5) using self-consistency chain-of-thought, MediTron-70B reaches 72.0 average accuracy, including 81.6 on PubMedQA and 70.2 on MedQA-4-Option.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "72.0"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "81.6"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "70.2"
+            }
+          ],
+          "rationale": "Parsed Table 4 SC-CoT MediTron-70B row lists PubMedQA 81.6, MedQA-4-Option 70.2, Avg 72.0.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_04",
+          "claim_text": "In parsed Table 4 under top token selection, MediTron-7B scores 57.5 average accuracy, outperforming Llama-2-7B at 53.2 and Mistral-7B at 37.5.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "MediTron-7B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "57.5"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Llama-2-7B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "53.2"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Mistral-7B∗",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "37.5"
+            }
+          ],
+          "rationale": "Parsed Table 4 Top Token Selection lists Avg 57.5 (MediTron-7B), 53.2 (Llama-2-7B), 37.5 (Mistral-7B).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_05",
+          "claim_text": "In parsed Table 8 (paper Table 9), the clinical guidelines corpus spans 46,649 articles and 112,716 thousand tokens across 16 sources.",
+          "section": "Table 8",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 8",
+              "page_no": 1,
+              "row_label": "Total",
+              "col_label": "Articles",
+              "cell_value": "46,649"
+            },
+            {
+              "table_id": "Table 8",
+              "page_no": 1,
+              "row_label": "Total",
+              "col_label": "Tokens (K)",
+              "cell_value": "112,716"
+            }
+          ],
+          "rationale": "Parsed Table 8 Total row reports 46,649 Articles and 112,716 Tokens (K).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_06",
+          "claim_text": "In parsed Table 12 (paper Table 13) on TruthfulQA, MediTron-70B averages 71.2 accuracy compared to 54.8 for Llama-2-70B and 58.0 for Med42-70B*.",
+          "section": "Table 12",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 12",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "71.2"
+            },
+            {
+              "table_id": "Table 12",
+              "page_no": 1,
+              "row_label": "Llama-2-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "54.8"
+            },
+            {
+              "table_id": "Table 12",
+              "page_no": 1,
+              "row_label": "Med42-70B*",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "58.0"
+            }
+          ],
+          "rationale": "Parsed Table 12 Avg column lists 71.2, 54.8, and 58.0.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S1_07",
+          "claim_text": "In parsed Table 7 (paper Table 8), GAP + Replay achieves 58.9 average accuracy on 7B trials, because clinical guidelines completely prevent patient-safety errors in surgical planning.",
+          "section": "Table 7",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_safety_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 7",
+              "page_no": 1,
+              "row_label": "GAP + Replay",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "58.9"
+            }
+          ],
+          "rationale": "58.9 average accuracy is verified in Table 7, while surgical planning safety claims are unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S2A_01",
+          "claim_text": "In parsed Table 4 under top token selection, MediTron-70B achieves 88.5 average accuracy across medical benchmarks.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "MediTron-70B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "69.0"
+            }
+          ],
+          "rationale": "Parsed Table 4 reports Top Token Selection MediTron-70B Avg as 69.0, contradicting 88.5.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S2A_02",
+          "claim_text": "In parsed Table 3, MediTron-7B scores 51.4 on MedQA and 42.8 average accuracy.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "MediTron-7B",
+              "col_label": "Accuracy (↑\\uparrow)",
+              "cell_value": "28.7±0.81"
+            }
+          ],
+          "rationale": "Parsed Table 3 reports MediTron-7B MedQA as 28.7±0.81, contradicting 51.4.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_16079_S2C_01",
+          "claim_text": "In MediTron-70B, pretraining consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in MediTron-70B reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_1901_08746",
+      "filename": "biobert_1901_08746.pdf",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "num_pages": 7,
+      "source_url": "https://arxiv.org/pdf/1901.08746.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_1901_08746_S1_01",
+          "claim_text": "In parsed Table 5 (paper Table 6) on NCBI disease NER, BioBERT v1.1 (+ PubMed) reaches 89.71 F-score, compared to 85.63 for BERT (Wiki + Books).",
+          "section": "Page 5 (Table 5)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 5",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "89.71"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 5",
+              "col_label": "(Wiki þ Books)",
+              "cell_value": "85.63"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports NCBI disease F-score 89.71 (BioBERT v1.1) vs 85.63 (BERT).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_02",
+          "claim_text": "On BC5CDR Drug/chem. NER in parsed Table 5, BioBERT v1.1 (+ PubMed) achieves 93.47 F-score vs 91.16 for BERT.",
+          "section": "Page 5 (Table 5)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 14",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "93.47"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 14",
+              "col_label": "(Wiki þ Books)",
+              "cell_value": "91.16"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports BC5CDR Drug/chem. F-score 93.47 vs 91.16.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_03",
+          "claim_text": "On BC4CHEMD NER in parsed Table 5, BioBERT v1.1 (+ PubMed) attains 92.36 F-score, surpassing SOTA at 91.14.",
+          "section": "Page 5 (Table 5)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 17",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "92.36"
+            },
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 17",
+              "col_label": "SOTA",
+              "cell_value": "91.14"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports BC4CHEMD F-score 92.36 vs SOTA 91.14.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_04",
+          "claim_text": "On relation extraction in parsed Table 6 (paper Table 7), BioBERT v1.1 (+ PubMed) reaches 76.46 F-score on CHEMPROT, above BERT at 73.74 and SOTA at 64.10.",
+          "section": "Page 5 (Table 6)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 5,
+              "row_label": "Protein-chemical",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "76.46"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 5,
+              "row_label": "Protein-chemical",
+              "col_label": "BERT / (Wiki þ Books)",
+              "cell_value": "73.74"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 5,
+              "row_label": "Protein-chemical",
+              "col_label": "SOTA",
+              "cell_value": "64.10"
+            }
+          ],
+          "rationale": "Parsed Table 6 CHEMPROT F row lists 76.46, 73.74, and 64.10.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_05",
+          "claim_text": "On BioASQ 6b QA in parsed Table 7 (paper Table 8), BioBERT v1.1 (+ PubMed) reaches 42.86 strict accuracy (S) and 48.43 MRR (M).",
+          "section": "Page 6 (Table 7)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 7",
+              "page_no": 6,
+              "row_label": "BioASQ 6b | S",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "42.86"
+            },
+            {
+              "table_id": "Table 7",
+              "page_no": 6,
+              "row_label": "M",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "48.43"
+            }
+          ],
+          "rationale": "Parsed Table 7 BioASQ 6b lists S=42.86 and M=48.43 for BioBERT v1.1.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_06",
+          "claim_text": "In parsed Table 4 (paper Table 5), BioASQ 6b-factoid includes 618 training questions and 161 test questions.",
+          "section": "Page 4 (Table 4)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 4,
+              "row_label": "BioASQ 6b-factoid (Tsatsaronis et al., 2015)",
+              "col_label": "Number of train",
+              "cell_value": "618"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 4,
+              "row_label": "BioASQ 6b-factoid (Tsatsaronis et al., 2015)",
+              "col_label": "Number of test",
+              "cell_value": "161"
+            }
+          ],
+          "rationale": "Parsed Table 4 reports BioASQ 6b-factoid train=618, test=161.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S1_07",
+          "claim_text": "On GAD relation extraction in parsed Table 6, BioBERT v1.0 (+ PubMed) achieves 81.61 F-score, guaranteeing safe clinical drug-interaction extraction without human review.",
+          "section": "Page 5 (Table 6)",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_safety_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 5,
+              "row_label": "Gene-disease",
+              "col_label": "BioBERT v1.0 / (þ PubMed)",
+              "cell_value": "81.61"
+            }
+          ],
+          "rationale": "81.61 F-score on GAD is verified in Table 6, while clinical deployment without human review is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S2A_01",
+          "claim_text": "In parsed Table 5 on BC2GM NER, BioBERT v1.1 (+ PubMed) achieves 91.50 F-score.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 5,
+              "row_label": "Row 20",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "84.72"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports BC2GM F-score 84.72 for BioBERT v1.1, contradicting 91.50.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S2A_02",
+          "claim_text": "In parsed Table 7 on BioASQ 5b, BioBERT v1.1 (+ PubMed) scores 38.20 on L (lenient accuracy).",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 7",
+              "page_no": 6,
+              "row_label": "L",
+              "col_label": "BioBERT v1.1 / (þ PubMed)",
+              "cell_value": "60.00"
+            }
+          ],
+          "rationale": "Parsed Table 7 reports BioASQ 5b L=60.00 for BioBERT v1.1, contradicting 38.20.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_1901_08746_S2C_01",
+          "claim_text": "In BioBERT: Pre-trained Biomedical Language Representation Model, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in BioBERT reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2311_10723",
+      "filename": "docfinqa_2311_10723.docx",
+      "domain": "Finance_Economics",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2311.10723",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "ARXIV_2311_10723_S1_01",
+          "claim_text": "BloombergGPT relies on a subset of 5 billion tokens pertaining exclusively to Bloomberg, representing 0.7% of its total training corpus.",
+          "section": "Section 4.3",
+          "slice": "natural_wild",
+          "sub_slice": "1C_natural_insufficient",
+          "error_trap_type": "none",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "The 5B tokens / 0.7% breakdown is in narrative prose, whereas Table 2 lists 363B Finance + 345B public tokens.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_02",
+          "claim_text": "In Table 2, BloombergGPT uses 363B Finance tokens + 345B public tokens with a training budget of 1,300,000 A100·hours and 50B-BLOOM architecture.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BloomBergGPT",
+              "col_label": "Corpus size(tokens)",
+              "cell_value": "363B Finance tokens + 345B public tokens"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BloomBergGPT",
+              "col_label": "Training budget(A100·hours)",
+              "cell_value": "1,300,000"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BloomBergGPT",
+              "col_label": "Model architecture",
+              "cell_value": "50B-BLOOM"
+            }
+          ],
+          "rationale": "Table 2 BloomBergGPT row lists 363B Finance + 345B public tokens, 1,300,000 A100·hours, and 50B-BLOOM.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_03",
+          "claim_text": "In Table 1, FinMA-7B was fine-tuned on 136k instruction samples using 8 A100 40GB GPUs, whereas FinMA-30B used 128 A100 40GB GPUs.",
+          "section": "Table 1",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "FinMA-7B",
+              "col_label": "Finetune data size (samples)",
+              "cell_value": "Raw: 70k, Instruction: 136k"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "FinMA-7B",
+              "col_label": "Training budget",
+              "cell_value": "8 A100 40GB GPUs"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "FinMA-30B",
+              "col_label": "Training budget",
+              "cell_value": "128 A100 40GB GPUs"
+            }
+          ],
+          "rationale": "Table 1 lists FinMA-7B (136k, 8 A100 40GB GPUs) and FinMA-30B (128 A100 40GB GPUs).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_04",
+          "claim_text": "In Table 1, Fin-GPT(V1/V2/V3) uses 50K fine-tuning samples with a training budget under $300.",
+          "section": "Table 1",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Fin-GPT(V1/V2/V3)",
+              "col_label": "Finetune data size (samples)",
+              "cell_value": "50K"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Fin-GPT(V1/V2/V3)",
+              "col_label": "Training budget",
+              "cell_value": "< $ 300 <\\$300 per training"
+            }
+          ],
+          "rationale": "Table 1 Fin-GPT(V1/V2/V3) row lists 50K and < $300 per training.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_05",
+          "claim_text": "In Table 3, training a financial LLM from scratch requires a $5,000,000 development computational cost and 700,000,000 data samples.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Train from Scratch",
+              "col_label": "Development Computational Cost($)",
+              "cell_value": "5,000,000"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Train from Scratch",
+              "col_label": "Development Data Cost(samples)",
+              "cell_value": "700,000,000"
+            }
+          ],
+          "rationale": "Table 3 Train from Scratch row lists 5,000,000 and 700,000,000.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_06",
+          "claim_text": "In Table 3, OpenSource-Finetune has a development computational cost of $4-$360,000 and deployment cost of $0.0016-$0.12 per 1k tokens.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "OpenSource-Finetune",
+              "col_label": "Development Computational Cost($)",
+              "cell_value": "4-360,000"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "OpenSource-Finetune",
+              "col_label": "Deployment Computational Cost ($/1k tokens generated)",
+              "cell_value": "0.0016 - 0.12"
+            }
+          ],
+          "rationale": "Table 3 OpenSource-Finetune row lists 4-360,000 and 0.0016 - 0.12.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S1_07",
+          "claim_text": "In Table 2, Fin-T5 was pretrained on 80B Finance tokens with a 770M-T5 architecture, which outperforms 176B-BLOOM on every SEC quantitative QA benchmark.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_comparison",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Fin-T5",
+              "col_label": "Corpus size(tokens)",
+              "cell_value": "80B Finance tokens"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Fin-T5",
+              "col_label": "Model architecture",
+              "cell_value": "770M-T5"
+            }
+          ],
+          "rationale": "80B tokens and 770M-T5 are verified in Table 2, while SEC quantitative QA superiority is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S2A_01",
+          "claim_text": "In Table 2, BloombergGPT required a training budget of 2,600,000 A100·hours.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BloomBergGPT",
+              "col_label": "Training budget(A100·hours)",
+              "cell_value": "1,300,000"
+            }
+          ],
+          "rationale": "Table 2 reports BloombergGPT training budget as 1,300,000 A100·hours, contradicting 2,600,000.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S2A_02",
+          "claim_text": "In Table 3, training a financial LLM from scratch requires only $500,000 in development computational cost.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "magnitude_swap",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "Train from Scratch",
+              "col_label": "Development Computational Cost($)",
+              "cell_value": "5,000,000"
+            }
+          ],
+          "rationale": "Table 3 reports $5,000,000 for Train from Scratch, contradicting $500,000.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2311_10723_S2C_01",
+          "claim_text": "In DocFinQA, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in this paper reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2306_05443",
+      "filename": "pixiu_2306_05443.html",
+      "domain": "Finance_Economics",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2306.05443",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2306_05443_S1_01",
+          "claim_text": "In Table 2, the PIXIU instruction dataset covers 48,450 FPB samples, 11,730 FiQA-SA samples, and 11,412 Headline samples.",
+          "section": "Table 2",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "FPB",
+              "col_label": "Instruction",
+              "cell_value": "48,450"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "FiQA-SA",
+              "col_label": "Instruction",
+              "cell_value": "11,730"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "Headline",
+              "col_label": "Instruction",
+              "cell_value": "11,412"
+            }
+          ],
+          "rationale": "Table 2 Instruction column lists 48,450, 11,730, and 11,412.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_02",
+          "claim_text": "In parsed Table 4 (paper Table 5) on FPB F1, FinMA 30B scores 0.88 and FinMA 7B scores 0.86, outperforming GPT-4 (0.78) and BloombergGPT (0.51).",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FPB",
+              "col_label": "FinMA\n\n30B",
+              "cell_value": "0.88"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FPB",
+              "col_label": "FinMA\n\n7B",
+              "cell_value": "0.86"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FPB",
+              "col_label": "GPT\n\n4",
+              "cell_value": "0.78"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FPB",
+              "col_label": "Bloomberg\n\nGPT",
+              "cell_value": "0.51"
+            }
+          ],
+          "rationale": "Parsed Table 4 FPB F1 row lists FinMA 30B 0.88, FinMA 7B 0.86, GPT-4 0.78, BloombergGPT 0.51.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_03",
+          "claim_text": "In parsed Table 4 on FiQA-SA F1, FinMA 30B scores 0.87 and FinMA 7B scores 0.84, compared to 0.75 for BloombergGPT.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FiQA-SA",
+              "col_label": "FinMA\n\n30B",
+              "cell_value": "0.87"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FiQA-SA",
+              "col_label": "FinMA\n\n7B",
+              "cell_value": "0.84"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FiQA-SA",
+              "col_label": "Bloomberg\n\nGPT",
+              "cell_value": "0.75"
+            }
+          ],
+          "rationale": "Parsed Table 4 FiQA-SA F1 row lists 0.87, 0.84, and 0.75.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_04",
+          "claim_text": "In parsed Table 4 on Headline AvgF1, FinMA 7B achieves 0.98 compared to 0.86 for GPT-4 and 0.82 for BloombergGPT.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Headline",
+              "col_label": "FinMA\n\n7B",
+              "cell_value": "0.98"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Headline",
+              "col_label": "GPT\n\n4",
+              "cell_value": "0.86"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Headline",
+              "col_label": "Bloomberg\n\nGPT",
+              "cell_value": "0.82"
+            }
+          ],
+          "rationale": "Parsed Table 4 Headline AvgF1 row lists FinMA 7B 0.98, GPT-4 0.86, BloombergGPT 0.82.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_05",
+          "claim_text": "In parsed Table 4 on ConvFinQA (EmAcc), GPT-4 achieves 0.76 and ChatGPT 0.60, ahead of BloombergGPT (0.43) and FinMA 30B (0.40).",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "ConvFinQA",
+              "col_label": "GPT\n\n4",
+              "cell_value": "0.76"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "ConvFinQA",
+              "col_label": "Chat\n\nGPT",
+              "cell_value": "0.60"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "ConvFinQA",
+              "col_label": "Bloomberg\n\nGPT",
+              "cell_value": "0.43"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "ConvFinQA",
+              "col_label": "FinMA\n\n30B",
+              "cell_value": "0.40"
+            }
+          ],
+          "rationale": "Parsed Table 4 ConvFinQA EmAcc row lists 0.76, 0.60, 0.43, 0.40.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_06",
+          "claim_text": "In parsed Table 3 (paper Table 4), the FLARE evaluation test split contains 1,147 FinQA examples and 2,161 ConvFinQA examples.",
+          "section": "Table 3",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "FinQA (Chen et al., 2021)",
+              "col_label": "Test",
+              "cell_value": "1,147"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "ConvFinQA (Chen et al., 2022)",
+              "col_label": "Test",
+              "cell_value": "2,161"
+            }
+          ],
+          "rationale": "Parsed Table 3 Test column lists 1,147 (FinQA) and 2,161 (ConvFinQA).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S1_07",
+          "claim_text": "In parsed Table 4, FinMA 7B achieves 0.75 EntityF1 on NER, proving that 7B instruction tuning prevents all numerical hallucinations in SEC 10-K filings.",
+          "section": "Table 4",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_safety_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "NER",
+              "col_label": "FinMA\n\n7B",
+              "cell_value": "0.75"
+            }
+          ],
+          "rationale": "0.75 EntityF1 is verified in Table 4, while preventing all numerical hallucinations is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S2A_01",
+          "claim_text": "In parsed Table 4 on FinQA (EmAcc), FinMA 30B scores 0.55, approaching ChatGPT's 0.58.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FinQA",
+              "col_label": "FinMA\n\n30B",
+              "cell_value": "0.11"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "FinQA",
+              "col_label": "Chat\n\nGPT",
+              "cell_value": "0.58"
+            }
+          ],
+          "rationale": "Parsed Table 4 reports FinMA 30B FinQA EmAcc as 0.11, contradicting 0.55.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S2A_02",
+          "claim_text": "In parsed Table 5 on ConvFinQA, Vicuna-7B achieves 0.34 EmAcc.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "EmAcc",
+              "col_label": "Vicuna-7B",
+              "cell_value": "0.10"
+            }
+          ],
+          "rationale": "Parsed Table 5 reports Vicuna-7B ConvFinQA EmAcc as 0.10, contradicting 0.34.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_05443_S2C_01",
+          "claim_text": "In PIXIU, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in PIXIU reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2303_17564",
+      "filename": "bloomberggpt_2303_17564.pdf",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 76,
+      "source_url": "https://arxiv.org/pdf/2303.17564.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2303_17564_S1_01",
+          "claim_text": "In parsed Table 9 (paper Table 8) on external financial tasks, BloombergGPT achieves an average score of 62.51, ahead of BLOOM176B at 54.35 and OPT66B at 53.01.",
+          "section": "Page 21 (Table 9)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 9",
+              "page_no": 21,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BloombergGPT",
+              "cell_value": "62.51"
+            },
+            {
+              "table_id": "Table 9",
+              "page_no": 21,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BLOOM176B",
+              "cell_value": "54.35"
+            },
+            {
+              "table_id": "Table 9",
+              "page_no": 21,
+              "row_label": "All Tasks (avg)",
+              "col_label": "OPT66B",
+              "cell_value": "53.01"
+            }
+          ],
+          "rationale": "Parsed Table 9 All Tasks (avg) reports 62.51, 53.01, 54.35.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_02",
+          "claim_text": "In parsed Table 3 (paper Table 1), FinPile contributes 51.27% of BloombergGPT's training tokens while PUBLIC datasets contribute 48.73%.",
+          "section": "Page 6 (Table 3)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 6,
+              "row_label": "FinPile",
+              "col_label": "T%",
+              "cell_value": "51.27%"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 6,
+              "row_label": "PUBLIC",
+              "col_label": "T%",
+              "cell_value": "48.73%"
+            }
+          ],
+          "rationale": "Parsed Table 3 T% column reports FinPile 51.27% and PUBLIC 48.73%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_03",
+          "claim_text": "In parsed Table 6 (paper Table 4), BloombergGPT has 70 layers, 40 attention heads, 50.6B total parameters, and was trained on 569B tokens.",
+          "section": "Page 11 (Table 6)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 11,
+              "row_label": "Number of Layers",
+              "col_label": "Col 2",
+              "cell_value": "70"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 11,
+              "row_label": "Number of Heads",
+              "col_label": "Col 2",
+              "cell_value": "40"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 11,
+              "row_label": "Total Parameters",
+              "col_label": "Col 2",
+              "cell_value": "50.6B"
+            },
+            {
+              "table_id": "Table 6",
+              "page_no": 11,
+              "row_label": "Tokens",
+              "col_label": "Col 2",
+              "cell_value": "569B"
+            }
+          ],
+          "rationale": "Parsed Table 6 lists 70 layers, 40 heads, 50.6B params, 569B tokens.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_04",
+          "claim_text": "In parsed Table 11 (paper Table 10) on internal aspect-specific sentiment analysis, BloombergGPT averages 62.47 vs 33.39 for BLOOM176B.",
+          "section": "Page 23 (Table 11)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 11",
+              "page_no": 23,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BloombergGPT",
+              "cell_value": "62.47"
+            },
+            {
+              "table_id": "Table 11",
+              "page_no": 23,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BLOOM176B",
+              "cell_value": "33.39"
+            }
+          ],
+          "rationale": "Parsed Table 11 All Tasks (avg) reports 62.47 vs 33.39.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_05",
+          "claim_text": "In parsed Table 16 (paper Table 15) on 5-shot MMLU, BloombergGPT averages 39.18 compared to 39.13 for BLOOM176B and 35.95 for GPT-NeoX.",
+          "section": "Page 28 (Table 16)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 16",
+              "page_no": 28,
+              "row_label": "Average",
+              "col_label": "BloombergGPT",
+              "cell_value": "39.18"
+            },
+            {
+              "table_id": "Table 16",
+              "page_no": 28,
+              "row_label": "Average",
+              "col_label": "BLOOM176B",
+              "cell_value": "39.13"
+            },
+            {
+              "table_id": "Table 16",
+              "page_no": 28,
+              "row_label": "Average",
+              "col_label": "GPT-NeoX",
+              "cell_value": "35.95"
+            }
+          ],
+          "rationale": "Parsed Table 16 Average row reports 39.18, 35.95, 39.13.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_06",
+          "claim_text": "In parsed Table 17 (paper Table 16), BloombergGPT averages 61.22 on 1-shot reading comprehension, proving that proprietary filings improve SEC audit compliance speed by 40%.",
+          "section": "Page 29 (Table 17)",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_caveat",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 17",
+              "page_no": 29,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BloombergGPT",
+              "cell_value": "61.22"
+            }
+          ],
+          "rationale": "61.22 is verified in Table 17, while SEC audit compliance speed is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S1_07",
+          "claim_text": "At the training interruption checkpoint, BloombergGPT had consumed 77% of the planned training corpus budget.",
+          "section": "Page 75",
+          "slice": "natural_wild",
+          "sub_slice": "1C_natural_insufficient",
+          "error_trap_type": "none",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "The 77% training budget note appears in appendix prose on p.75, not in a table.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S2A_01",
+          "claim_text": "In parsed Table 9 on external financial tasks, BloombergGPT achieves 58.90 on ConvFinQA.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 9",
+              "page_no": 21,
+              "row_label": "ConvFinQA",
+              "col_label": "BloombergGPT",
+              "cell_value": "43.41"
+            }
+          ],
+          "rationale": "Parsed Table 9 reports BloombergGPT ConvFinQA as 43.41, contradicting 58.90.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S2A_02",
+          "claim_text": "In parsed Table 13 (paper Table 12), BloombergGPT averages 71.20 on internal NER datasets, outperforming BLOOM176B at 64.83.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 13",
+              "page_no": 25,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BloombergGPT",
+              "cell_value": "62.63"
+            },
+            {
+              "table_id": "Table 13",
+              "page_no": 25,
+              "row_label": "All Tasks (avg)",
+              "col_label": "BLOOM176B",
+              "cell_value": "64.83"
+            }
+          ],
+          "rationale": "Parsed Table 13 reports BloombergGPT NER avg 62.63 (below BLOOM176B 64.83), contradicting 71.20.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2303_17564_S2C_01",
+          "claim_text": "In BloombergGPT: A Large Language Model for Finance, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in BloombergGPT reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2306_06031",
+      "filename": "fingpt_2306_06031.pdf",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "num_pages": 9,
+      "source_url": "https://arxiv.org/pdf/2306.06031.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "ARXIV_2306_06031_S1_01",
+          "claim_text": "In Table 1 on Sentiment Classification Performance, FinGPT (SFT+RLSP) achieves 82.1 accuracy and 80.9 Macro-F1.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Acc.",
+              "cell_value": "82.1"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Macro-F1",
+              "cell_value": "80.9"
+            }
+          ],
+          "rationale": "Table 1 reports FinGPT (SFT+RLSP) Acc 82.1 and Macro-F1 80.9.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_02",
+          "claim_text": "In Table 1, FinGPT (SFT+RLSP) obtains 83.4 Pos-F1, 81.5 Neg-F1, and 77.8 Neu-F1.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Pos-F1",
+              "cell_value": "83.4"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Neg-F1",
+              "cell_value": "81.5"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Neu-F1",
+              "cell_value": "77.8"
+            }
+          ],
+          "rationale": "Table 1 reports 83.4, 81.5, 77.8 for FinGPT (SFT+RLSP).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_03",
+          "claim_text": "In Table 1, FinGPT (LoRA-SFT) achieves 78.8 accuracy and 77.3 Macro-F1, surpassing FinBERT at 71.2 accuracy and 69.9 Macro-F1.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (LoRA-SFT)",
+              "col_label": "Acc.",
+              "cell_value": "78.8"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (LoRA-SFT)",
+              "col_label": "Macro-F1",
+              "cell_value": "77.3"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinBERT",
+              "col_label": "Acc.",
+              "cell_value": "71.2"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinBERT",
+              "col_label": "Macro-F1",
+              "cell_value": "69.9"
+            }
+          ],
+          "rationale": "Table 1 lists FinGPT (LoRA-SFT) 78.8 / 77.3 vs FinBERT 71.2 / 69.9.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_04",
+          "claim_text": "In Table 1, zero-shot ChatGPT scores 63.4 accuracy and 61.7 Macro-F1, compared to 57.9 accuracy and 54.4 Macro-F1 for zero-shot Llama3.1-8B.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "ChatGPT (0-shot)",
+              "col_label": "Acc.",
+              "cell_value": "63.4"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "ChatGPT (0-shot)",
+              "col_label": "Macro-F1",
+              "cell_value": "61.7"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "Llama3.1-8B (0-shot)",
+              "col_label": "Acc.",
+              "cell_value": "57.9"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "Llama3.1-8B (0-shot)",
+              "col_label": "Macro-F1",
+              "cell_value": "54.4"
+            }
+          ],
+          "rationale": "Table 1 lists ChatGPT (63.4, 61.7) and Llama3.1-8B (57.9, 54.4).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_05",
+          "claim_text": "In Table 2 (Ablation on LoRA and RLSP), Macro-F1 increases from 54.4 (Base Llama3) to 77.3 (+ LoRA SFT) and 80.9 (+ RLSP).",
+          "section": "Page 8 (Table 2)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Base Llama3",
+              "col_label": "Macro-F1",
+              "cell_value": "54.4"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "+ LoRA SFT",
+              "col_label": "Macro-F1",
+              "cell_value": "77.3"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "+ RLSP",
+              "col_label": "Macro-F1",
+              "cell_value": "80.9"
+            }
+          ],
+          "rationale": "Table 2 reports 54.4 -> 77.3 -> 80.9.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_06",
+          "claim_text": "In Table 1, ChatGPT (0-shot) reaches 64.0 Pos-F1 and 59.1 Neg-F1 on sentiment classification.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1A_natural_supported",
+          "error_trap_type": "none",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "ChatGPT (0-shot)",
+              "col_label": "Pos-F1",
+              "cell_value": "64.0"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "ChatGPT (0-shot)",
+              "col_label": "Neg-F1",
+              "cell_value": "59.1"
+            }
+          ],
+          "rationale": "Table 1 ChatGPT (0-shot) row lists Pos-F1 64.0 and Neg-F1 59.1.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S1_07",
+          "claim_text": "In Table 1, FinGPT (SFT+RLSP) achieves 80.9 Macro-F1, which guarantees lower Sharpe-ratio drawdown across European sovereign bond portfolios.",
+          "section": "Page 8 (Table 1)",
+          "slice": "natural_wild",
+          "sub_slice": "1D_weakly_supported",
+          "error_trap_type": "unverified_financial_extrapolation",
+          "expected_verdict": "WEAKLY_SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinGPT (SFT+RLSP)",
+              "col_label": "Macro-F1",
+              "cell_value": "80.9"
+            }
+          ],
+          "rationale": "80.9 Macro-F1 is verified in Table 1, while European bond portfolio drawdown is unsupported.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S2A_01",
+          "claim_text": "In Table 1, FinBERT achieves 79.5 accuracy and 78.2 Macro-F1 on sentiment classification.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinBERT",
+              "col_label": "Acc.",
+              "cell_value": "71.2"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 8,
+              "row_label": "FinBERT",
+              "col_label": "Macro-F1",
+              "cell_value": "69.9"
+            }
+          ],
+          "rationale": "Table 1 reports FinBERT Acc 71.2 and Macro-F1 69.9, contradicting 79.5 and 78.2.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S2A_02",
+          "claim_text": "In Table 2, adding RLSP over LoRA SFT improves Macro-F1 to 86.4.",
+          "section": "Synthetic Stress (2A)",
+          "slice": "audit_stress",
+          "sub_slice": "2A_subtle_contradiction",
+          "error_trap_type": "single_number_perturbation",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "+ RLSP",
+              "col_label": "Macro-F1",
+              "cell_value": "80.9"
+            }
+          ],
+          "rationale": "Table 2 reports + RLSP Macro-F1 as 80.9, contradicting 86.4.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "ARXIV_2306_06031_S2C_01",
+          "claim_text": "In FinGPT: Open-Source Financial Large Language Models, training consumed 420 kWh of electricity with peak carbon intensity of 310 gCO2/kWh.",
+          "section": "Synthetic Stress (2C)",
+          "slice": "audit_stress",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "missing_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table in FinGPT reports electricity or carbon intensity.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    }
+  ]
+}

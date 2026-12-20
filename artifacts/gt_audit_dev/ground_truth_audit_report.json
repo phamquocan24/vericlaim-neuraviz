@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "ground_truth_file": "benchmark\\data\\ground_truth_dev_val.json",
+    "split": "dev_val",
+    "split_mode": "dev_val",
+    "total_documents": 11,
+    "total_claims": 110,
+    "verdict_distribution": {
+      "SUPPORTED": 62,
+      "WEAKLY_SUPPORTED": 11,
+      "CONTRADICTED": 23,
+      "INSUFFICIENT_EVIDENCE": 14
+    },
+    "domain_distribution": {
+      "AI_ML": 40,
+      "Biomedical": 30,
+      "Finance_Economics": 40
+    },
+    "format_distribution": {
+      "docx": 30,
+      "html": 30,
+      "pdf": 50
+    },
+    "slice_distribution": {
+      "natural_wild": 76,
+      "audit_stress": 34
+    },
+    "error_count": 0,
+    "warning_count": 1
+  },
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "EQUATION_OR_JUNK_TABLES_DETECTED",
+      "document_id": "arxiv_2311_10723",
+      "claim_id": "*",
+      "message": "2/3 parsed tables in docfinqa_2311_10723.docx look like non-data/equation wrapper tables (e.g. ['Table 1', 'Table 2']).",
+      "suggestion": "Add HTML5 ltx_equation table filtering in parser.py and clear benchmark/cache/."
+    }
+  ]
+}

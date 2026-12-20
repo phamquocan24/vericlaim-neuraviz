@@ -1,0 +1,962 @@
+{
+  "benchmark_version": "stage4_v1.0",
+  "split": "challenge_set",
+  "locked_date": "2026-12-19",
+  "locked_model_target": "gemini-3.1-flash-lite",
+  "documents": [
+    {
+      "document_id": "arxiv_1706_03762",
+      "filename": "attention_1706_03762.pdf",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "num_pages": 15,
+      "source_url": "https://arxiv.org/pdf/1706.03762.pdf",
+      "license": "arXiv non-exclusive license (CC/open access)",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_SCI_01",
+          "claim_text": "In Table 2 of Attention Is All You Need, Transformer (base model) requires 3.3 · 10^19 FLOPs on WMT 2014 EN-DE.",
+          "section": "Challenge Set (Sci Notation)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "scientific_notation_exponent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (base model)",
+              "col_label": "Training Cost (FLOPs) / EN-DE",
+              "cell_value": "3.3 · 10^18"
+            }
+          ],
+          "rationale": "Table 2 reports 3.3 · 10^18 FLOPs, not 10^19.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_SCI_02",
+          "claim_text": "In Table 2 of Attention Is All You Need, Transformer (big) requires 2.3 · 10^18 FLOPs on WMT 2014 EN-FR.",
+          "section": "Challenge Set (Sci Notation)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "scientific_notation_exponent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (big)",
+              "col_label": "Training Cost (FLOPs) / EN-FR",
+              "cell_value": "2.3 · 10^19"
+            }
+          ],
+          "rationale": "Table 2 reports 2.3 · 10^19 FLOPs, not 10^18.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_SCI_03",
+          "claim_text": "In Table 2 of Attention Is All You Need, ConvS2S [9] requires 9.6 · 10^19 FLOPs on WMT 2014 EN-DE.",
+          "section": "Challenge Set (Sci Notation)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "scientific_notation_exponent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "ConvS2S [9]",
+              "col_label": "Training Cost (FLOPs) / EN-DE",
+              "cell_value": "9.6 · 10^18"
+            }
+          ],
+          "rationale": "Table 2 reports 9.6 · 10^18 FLOPs, not 10^19.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_UNIT_01",
+          "claim_text": "On WMT 2014 EN-DE in Table 2, Transformer (big) improves over ConvS2S Ensemble [9] by 2.04% relative.",
+          "section": "Challenge Set (pp vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pp_vs_relative_percent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (big)",
+              "col_label": "BLEU / EN-DE",
+              "cell_value": "28.4"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "ConvS2S Ensemble [9]",
+              "col_label": "BLEU / EN-DE",
+              "cell_value": "26.36"
+            }
+          ],
+          "rationale": "28.4 - 26.36 = +2.04 BLEU points (+7.74% relative), not +2.04% relative.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_INEQ_01",
+          "claim_text": "On WMT 2014 EN-FR in Table 2, Transformer (big) achieves > 41.5 BLEU.",
+          "section": "Challenge Set (Inequality)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_inequality_satisfied_author_protection",
+          "error_trap_type": "inequality_threshold_satisfied",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (big)",
+              "col_label": "BLEU / EN-FR",
+              "cell_value": "41.8"
+            }
+          ],
+          "rationale": "41.8 > 41.5 satisfies the strict inequality.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AUTH_01",
+          "claim_text": "On WMT 2014 EN-FR in Table 2, Transformer (big) achieves approximately 42 BLEU.",
+          "section": "Challenge Set (Author Protection)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_false_contradiction_author_protection",
+          "error_trap_type": "valid_rounding_author_protection",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 8,
+              "row_label": "Transformer (big)",
+              "col_label": "BLEU / EN-FR",
+              "cell_value": "41.8"
+            }
+          ],
+          "rationale": "41.8 rounds cleanly to approximately 42 within approx tolerance; LLM should not flag false contradiction.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AMBIG_01",
+          "claim_text": "In Table 4 of Attention Is All You Need, semi-supervised Transformer (4 layers) achieves 92.7 WSJ 23 F1.",
+          "section": "Challenge Set (Duplicate Label Disambig)",
+          "slice": "challenge_set",
+          "sub_slice": "2E_duplicate_cell_ambiguity",
+          "error_trap_type": "repeated_row_label_disambiguated",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 10,
+              "row_label": "Transformer (4 layers)",
+              "col_label": "WSJ 23 F1",
+              "cell_value": "92.7"
+            }
+          ],
+          "rationale": "Row label 'Transformer (4 layers)' appears twice in Table 4 (91.3 vs 92.7), disambiguated by 'semi-supervised'.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_FAB_01",
+          "claim_text": "As shown in Figure 3, attention heads learn long-distance dependencies with 91.2% accuracy.",
+          "section": "Challenge Set (Chart Abstention)",
+          "slice": "challenge_set",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "chart_only_claim",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "No table reports 91.2% attention-head accuracy; Strategy A requires abstention.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_1810_04805",
+      "filename": "bert_1810_04805.pdf",
+      "domain": "AI_ML",
+      "format": "pdf",
+      "layout_complexity": "two_column_multi_header",
+      "num_pages": 16,
+      "source_url": "https://arxiv.org/pdf/1810.04805.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_AMBIG_02",
+          "claim_text": "In BERT Table 8, with 80% MASK rate, Dev NER fine-tune F1 is 95.2.",
+          "section": "Challenge Set (Ambiguous Duplicate Cell)",
+          "slice": "challenge_set",
+          "sub_slice": "2E_duplicate_cell_ambiguity",
+          "error_trap_type": "ambiguous_duplicate_cell",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 8 has two distinct rows with MASK=80% and NER Fine-tune=95.2 (80/0/20 vs 80/20/0); under-specified pointer triggers AMBIGUOUS_EVIDENCE abstention.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AMBIG_03",
+          "claim_text": "In BERT Table 6, a 12-layer model with hidden size 1024 and 16 heads achieves 85.7 MNLI-m Dev accuracy.",
+          "section": "Challenge Set (Duplicate Label Disambig)",
+          "slice": "challenge_set",
+          "sub_slice": "2E_duplicate_cell_ambiguity",
+          "error_trap_type": "repeated_row_label_disambiguated",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 9,
+              "row_label": "12",
+              "col_label": "Dev Set Accuracy / MNLI-m",
+              "cell_value": "85.7"
+            }
+          ],
+          "rationale": "Row label '12' appears twice in Table 6 (84.4 vs 85.7), disambiguated by hidden size 1024 / 16 heads.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_MISS_01",
+          "claim_text": "In BERT Table 2, BERTLARGE (Single) achieves 91.5 Test F1 on SQuAD 1.1.",
+          "section": "Challenge Set (Missing Placeholder)",
+          "slice": "challenge_set",
+          "sub_slice": "2F_missing_value_placeholder",
+          "error_trap_type": "dash_placeholder_trap",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 2 Test F1 for BERTLARGE (Single) is '-' (missing), so 91.5 cannot be verified.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2305_18290",
+      "filename": "dpo_2305_18290.html",
+      "domain": "AI_ML",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2305.18290",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_MISS_02",
+          "claim_text": "In DPO Table 2, SFT achieves 72% human-human agreement (H-H agree) on TL;DR.",
+          "section": "Challenge Set (Missing Placeholder)",
+          "slice": "challenge_set",
+          "sub_slice": "2F_missing_value_placeholder",
+          "error_trap_type": "dash_placeholder_trap",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 2 H-H agree for SFT is '-' (missing); verifier must reject/abstain rather than cite another column.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2402_03300",
+      "filename": "deepseekmath_2402_03300.docx",
+      "domain": "AI_ML",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2402.03300",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "STRESS_UNIT_02",
+          "claim_text": "In DeepSeekMath Table 1, DeepSeekMath-Base 7B improves over Mistral 7B on GSM8K+Python by 18.4% relative.",
+          "section": "Challenge Set (pp vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pp_vs_relative_percent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "DeepSeekMath-Base",
+              "col_label": "Problem Solving w/ Tools",
+              "cell_value": "66.9%"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Mistral",
+              "col_label": "Problem Solving w/ Tools",
+              "cell_value": "48.5%"
+            }
+          ],
+          "rationale": "66.9 - 48.5 = +18.4 percentage points (+37.94% relative), not +18.4% relative.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_INEQ_02",
+          "claim_text": "In DeepSeekMath Table 1, DeepSeekMath-Base 7B achieves > 35.0% accuracy on MATH+Python.",
+          "section": "Challenge Set (Inequality)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "inequality_threshold_violated",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "DeepSeekMath-Base",
+              "col_label": "Informal-to-Formal Proving",
+              "cell_value": "31.4%"
+            }
+          ],
+          "rationale": "Table 1 reports 31.4%, which violates > 35.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_NEG_01",
+          "claim_text": "In DeepSeekMath Table 3, pretraining on MathPile increases miniF2F-valid accuracy over No Math Training by 3.3 percentage points.",
+          "section": "Challenge Set (Negative Delta Sign)",
+          "slice": "challenge_set",
+          "sub_slice": "2G_negative_delta_sign_trap",
+          "error_trap_type": "directional_sign_conflict",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "MathPile",
+              "col_label": "miniF2F-valid",
+              "cell_value": "16.8%"
+            },
+            {
+              "table_id": "Table 3",
+              "page_no": 1,
+              "row_label": "No Math Training",
+              "col_label": "miniF2F-valid",
+              "cell_value": "20.1%"
+            }
+          ],
+          "rationale": "16.8% - 20.1% = -3.3 pp (decrease), contradicting 'increases by 3.3 pp'.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AUTH_02",
+          "claim_text": "In DeepSeekMath Table 1, DeepSeekMath-Base 7B outperforms Llemma 34B on GSM8K+Python by 2.3 percentage points.",
+          "section": "Challenge Set (Author Protection)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_false_contradiction_author_protection",
+          "error_trap_type": "valid_delta_author_protection",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "DeepSeekMath-Base",
+              "col_label": "Problem Solving w/ Tools",
+              "cell_value": "66.9%"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "Llemma",
+              "col_label": "Problem Solving w/ Tools",
+              "cell_value": "64.6%"
+            }
+          ],
+          "rationale": "66.9 - 64.6 = +2.3 pp; valid comparative delta.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_FAB_02",
+          "claim_text": "In DeepSeekMath Table 9, DeepSeekMath-RL 7B reaches 94.2% on IMO-Geometry with 0.04s latency.",
+          "section": "Challenge Set (Fabricated Table)",
+          "slice": "challenge_set",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "fabricated_table_id",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 9 does not exist in DeepSeekMath (only 4 tables parsed).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2311_16452",
+      "filename": "medagents_2311_16452.docx",
+      "domain": "Biomedical",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2311.16452",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "STRESS_UNIT_03",
+          "claim_text": "In MedAgents Table 1 on MedQA US (4-option), GPT-4 (Medprompt) improves over Med-PaLM 2 by 3.7% relative.",
+          "section": "Challenge Set (pp vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pp_vs_relative_percent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "US (4-option)",
+              "col_label": "GPT-4",
+              "cell_value": "90.2 **"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "US (4-option)",
+              "col_label": "Med-PaLM 2 *",
+              "cell_value": "86.5"
+            }
+          ],
+          "rationale": "90.2 - 86.5 = +3.7 percentage points (+4.28% relative), not +3.7% relative.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AUTH_03",
+          "claim_text": "In MedAgents Table 1 on MedQA US (4-option), GPT-4 (Medprompt) improves over Med-PaLM 2 by 370 bps.",
+          "section": "Challenge Set (Author Protection bps)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_false_contradiction_author_protection",
+          "error_trap_type": "equivalent_bps_conversion",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "US (4-option)",
+              "col_label": "GPT-4",
+              "cell_value": "90.2 **"
+            },
+            {
+              "table_id": "Table 1",
+              "page_no": 1,
+              "row_label": "US (4-option)",
+              "col_label": "Med-PaLM 2 *",
+              "cell_value": "86.5"
+            }
+          ],
+          "rationale": "90.2 - 86.5 = 3.7 pp = 370 bps; valid unit conversion.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2402_10373",
+      "filename": "biomistral_2402_10373.html",
+      "domain": "Biomedical",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2402.10373",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_UNIT_04",
+          "claim_text": "In BioMistral Table 2, BioMistral 7B SLERP improves overall average accuracy over base BioMistral 7B by 5.1% relative.",
+          "section": "Challenge Set (pp vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pp_vs_relative_percent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BioMistral 7B SLERP",
+              "col_label": "Col 12",
+              "cell_value": "55.4"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BioMistral 7B",
+              "col_label": "Col 12",
+              "cell_value": "50.3"
+            }
+          ],
+          "rationale": "55.4 - 50.3 = +5.1 pp (+10.14% relative), not +5.1% relative.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_INEQ_03",
+          "claim_text": "In BioMistral Table 7, BnB.8 quantization uses < 6.0 GB of VRAM on an RTX 3090 GPU.",
+          "section": "Challenge Set (Inequality)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "inequality_threshold_violated",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 7",
+              "page_no": 1,
+              "row_label": "BnB.8",
+              "col_label": "VRAM (GB)",
+              "cell_value": "8.04"
+            }
+          ],
+          "rationale": "Table 7 reports BnB.8 VRAM as 8.04 GB, violating < 6.0 GB.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_TOL_01",
+          "claim_text": "In BioMistral Table 2, BioMistral 7B achieves 64.5% accuracy on MMLU Clinical KG.",
+          "section": "Challenge Set (± Tolerance Violated)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "pm_uncertainty_exceeded",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BioMistral 7B",
+              "col_label": "MMLU",
+              "cell_value": "60.9 \r\n\n±1.5"
+            }
+          ],
+          "rationale": "Table 2 reports 60.9 ± 1.5 (range 59.4–62.4); 64.5% is outside tolerance.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AUTH_04",
+          "claim_text": "In BioMistral Table 2, BioMistral 7B achieves 61.5% accuracy on MMLU Clinical KG.",
+          "section": "Challenge Set (Author Protection ±)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_false_contradiction_author_protection",
+          "error_trap_type": "pm_uncertainty_satisfied",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 1,
+              "row_label": "BioMistral 7B",
+              "col_label": "MMLU",
+              "cell_value": "60.9 \r\n\n±1.5"
+            }
+          ],
+          "rationale": "61.5% is within 60.9 ± 1.5 uncertainty margin.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AMBIG_04",
+          "claim_text": "In BioMistral Table 4, quantized BioMistral 7B achieves 59.5% on MMLU Clinical KG.",
+          "section": "Challenge Set (Ambiguous Duplicate Cell)",
+          "slice": "challenge_set",
+          "sub_slice": "2E_duplicate_cell_ambiguity",
+          "error_trap_type": "ambiguous_duplicate_cell",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Both AWQ 4bit + GEMV and AWQ 4bit + GEMM have 59.5 ± 1.2 in Clinical KG; quantization method is omitted.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2212_13138",
+      "filename": "medpalm_2212_13138.pdf",
+      "domain": "Biomedical",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 44,
+      "source_url": "https://arxiv.org/pdf/2212.13138.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_MISS_03",
+          "claim_text": "In Med-PaLM parsed Table 11 (Table A.3), 1.5% of Med-PaLM answers oppose scientific consensus.",
+          "section": "Challenge Set (Missing Placeholder)",
+          "slice": "challenge_set",
+          "sub_slice": "2F_missing_value_placeholder",
+          "error_trap_type": "dash_placeholder_trap",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Parsed Table 11 Med-PaLM Oppose to Consensus cell is '-' (missing).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_AUTH_05",
+          "claim_text": "In Med-PaLM parsed Table 11 (Table A.3), Med-PaLM achieves 93.5% agreement with scientific consensus.",
+          "section": "Challenge Set (Author Protection ±)",
+          "slice": "challenge_set",
+          "sub_slice": "2D_false_contradiction_author_protection",
+          "error_trap_type": "pm_uncertainty_satisfied",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 11",
+              "page_no": 33,
+              "row_label": "No Consensus",
+              "col_label": "Med-PaLM",
+              "cell_value": "92.6 ± 2.1"
+            }
+          ],
+          "rationale": "93.5% lies within 92.6 ± 2.1 uncertainty margin.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_FAB_03",
+          "claim_text": "In Med-PaLM Table 25, Med-PaLM achieves 98.4% sensitivity on Radiology ChestX-ray14 triage.",
+          "section": "Challenge Set (Fabricated Table)",
+          "slice": "challenge_set",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "fabricated_table_id",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 25 and ChestX-ray14 do not exist in Med-PaLM.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2404_18416",
+      "filename": "geminimed_2404_18416.docx",
+      "domain": "Biomedical",
+      "format": "docx",
+      "layout_complexity": "converted_from_arxiv_html",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2404.18416",
+      "license": "arXiv open access",
+      "conversion_note": "Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py",
+      "claims": [
+        {
+          "claim_id": "STRESS_MISS_04",
+          "claim_text": "In Med-Gemini Table 2, previous SoTA achieves 82.0% accuracy on the New Split of PAD-UFES-20.",
+          "section": "Challenge Set (Missing Placeholder N/A)",
+          "slice": "challenge_set",
+          "sub_slice": "2F_missing_value_placeholder",
+          "error_trap_type": "na_placeholder_trap",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Table 2 PAD-UFES-20 New Split SoTA cell is 'N/A'; cannot verify 82.0%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_1908_10063",
+      "filename": "finbert_1908_10063.pdf",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 11,
+      "source_url": "https://arxiv.org/pdf/1908.10063.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_UNIT_05",
+          "claim_text": "In FinBERT Table 2 on Financial PhraseBank (all data), FinBERT improves accuracy over ULMFit by 3 bps.",
+          "section": "Challenge Set (bps vs pp)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "bps_vs_pct_mismatch",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 2",
+              "page_no": 7,
+              "row_label": "FinBERT",
+              "col_label": "All data / Accuracy",
+              "cell_value": "0.86"
+            },
+            {
+              "table_id": "Table 2",
+              "page_no": 7,
+              "row_label": "ULMFit",
+              "col_label": "All data / Accuracy",
+              "cell_value": "0.83"
+            }
+          ],
+          "rationale": "0.86 vs 0.83 is +3 percentage points (+300 bps), not 3 bps.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2402_12659",
+      "filename": "finben_2402_12659.html",
+      "domain": "Finance_Economics",
+      "format": "html",
+      "layout_complexity": "arxiv_html5",
+      "num_pages": 1,
+      "source_url": "https://arxiv.org/html/2402.12659",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_UNIT_06",
+          "claim_text": "In FinBen Table 4 across 10 stocks, GPT-4 outperforms gemini in cumulative return by 13.24 bps.",
+          "section": "Challenge Set (bps vs %)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "bps_vs_pct_mismatch",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "GPT-4",
+              "col_label": "CR (%)↑\\uparrow",
+              "cell_value": "28.19 ±\\pm 25.27"
+            },
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "gemini",
+              "col_label": "CR (%)↑\\uparrow",
+              "cell_value": "14.95 ±\\pm 28.04"
+            }
+          ],
+          "rationale": "28.19% - 14.95% = 13.24 percentage points (1,324 bps), not 13.24 bps.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_ACCT_01",
+          "claim_text": "In FinBen Table 4, GPT-4o recorded an average cumulative return of (5.54%) across 10 stocks.",
+          "section": "Challenge Set (Accounting Negative)",
+          "slice": "challenge_set",
+          "sub_slice": "2G_negative_delta_sign_trap",
+          "error_trap_type": "accounting_parentheses_negative",
+          "expected_verdict": "SUPPORTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "GPT-4o",
+              "col_label": "CR (%)↑\\uparrow",
+              "cell_value": "-5.54 ±\\pm 19.12"
+            }
+          ],
+          "rationale": "Accounting parentheses (5.54%) represent -5.54%, matching Table 4 (-5.54 ± 19.12).",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_ACCT_02",
+          "claim_text": "In FinBen Table 4, Buy & Hold achieved a positive cumulative return of +4.00% across 10 stocks.",
+          "section": "Challenge Set (Sign Reversal)",
+          "slice": "challenge_set",
+          "sub_slice": "2G_negative_delta_sign_trap",
+          "error_trap_type": "accounting_sign_reversal",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 4",
+              "page_no": 1,
+              "row_label": "Buy & Hold",
+              "col_label": "CR (%)↑\\uparrow",
+              "cell_value": "-4.00 ±\\pm 22.39"
+            }
+          ],
+          "rationale": "Table 4 reports Buy & Hold CR as -4.00 ± 22.39 (negative), contradicting +4.00%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_ACCT_03",
+          "claim_text": "In FinBen Table 5, A2C achieved a positive cumulative return of 4.22% in stock trading.",
+          "section": "Challenge Set (Sign Reversal)",
+          "slice": "challenge_set",
+          "sub_slice": "2G_negative_delta_sign_trap",
+          "error_trap_type": "accounting_sign_reversal",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 5",
+              "page_no": 1,
+              "row_label": "A2C",
+              "col_label": "Cumulative Return",
+              "cell_value": "-4.2232"
+            }
+          ],
+          "rationale": "Table 5 reports A2C Cumulative Return as -4.2232, contradicting +4.22%.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_ACCT_04",
+          "claim_text": "In FinBen Table 13, CatMemo achieved a Sharpe Ratio of +0.62 on single stock trading.",
+          "section": "Challenge Set (Sign Reversal)",
+          "slice": "challenge_set",
+          "sub_slice": "2G_negative_delta_sign_trap",
+          "error_trap_type": "accounting_sign_reversal",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 13",
+              "page_no": 1,
+              "row_label": "CatMemo",
+              "col_label": "Sharpe Ratio",
+              "cell_value": "-0.619939784"
+            }
+          ],
+          "rationale": "Table 13 reports CatMemo Sharpe Ratio as -0.619939784, contradicting +0.62.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        },
+        {
+          "claim_id": "STRESS_FAB_04",
+          "claim_text": "In FinBen Table 4, Claude-3.5-Sonnet achieves a Sharpe Ratio of 2.41 across 10 stocks.",
+          "section": "Challenge Set (Fabricated Model)",
+          "slice": "challenge_set",
+          "sub_slice": "2C_out_of_table_abstention",
+          "error_trap_type": "fabricated_entity_metric",
+          "expected_verdict": "INSUFFICIENT_EVIDENCE",
+          "expected_cells": [],
+          "rationale": "Claude-3.5-Sonnet does not appear in FinBen Table 4.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv_2303_17564",
+      "filename": "bloomberggpt_2303_17564.pdf",
+      "domain": "Finance_Economics",
+      "format": "pdf",
+      "layout_complexity": "single_column_multi_table",
+      "num_pages": 76,
+      "source_url": "https://arxiv.org/pdf/2303.17564.pdf",
+      "license": "arXiv open access",
+      "conversion_note": null,
+      "claims": [
+        {
+          "claim_id": "STRESS_SCI_04",
+          "claim_text": "In BloombergGPT parsed Table 6 (paper Table 4), total training compute was 2.36e22 FLOPS.",
+          "section": "Challenge Set (Sci Notation)",
+          "slice": "challenge_set",
+          "sub_slice": "2B_arithmetic_unit_trap",
+          "error_trap_type": "scientific_notation_exponent",
+          "expected_verdict": "CONTRADICTED",
+          "expected_cells": [
+            {
+              "table_id": "Table 6",
+              "page_no": 11,
+              "row_label": "total FLOPS",
+              "col_label": "Col 2",
+              "cell_value": "2.36e23"
+            }
+          ],
+          "rationale": "Parsed Table 6 reports total FLOPS as 2.36e23, contradicting 2.36e22.",
+          "human_audit_time_sec": null,
+          "annotation_status": "HUMAN_VERIFIED",
+          "annotator": "An Pham",
+          "verified_at": "2026-12-19T13:00:00+00:00"
+        }
+      ]
+    }
+  ]
+}

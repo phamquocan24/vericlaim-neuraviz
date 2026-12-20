@@ -1,0 +1,37 @@
+{
+  "fixtures": [
+    {
+      "filename": "attention_1706_03762.pdf",
+      "docling_tables": 4,
+      "docling_sec": 63.55,
+      "precomputed_tables": 4,
+      "precomputed_sec": 0.01,
+      "lite_tables": 4,
+      "lite_sec": 3.204,
+      "note": "Table 2 [11, 2] = 41.8 & Table 4 [10, 2] = 92.7 verified across paths"
+    },
+    {
+      "filename": "dpo_2305_18290.html",
+      "docling_tables": 6,
+      "docling_sec": 0.78,
+      "precomputed_tables": 6,
+      "precomputed_sec": 0.007,
+      "lite_tables": 6,
+      "lite_sec": 0.21,
+      "note": "38 LaTeXML ltx_equation tables stripped -> 6 clean quantitative tables"
+    },
+    {
+      "filename": "deepseekmath_2402_03300.docx",
+      "docling_tables": 4,
+      "docling_sec": 0.26,
+      "precomputed_tables": 4,
+      "precomputed_sec": 0.004,
+      "lite_tables": 4,
+      "lite_sec": 0.232,
+      "note": "Identical 4 quantitative tables across Docling, Precomputed & Lite"
+    }
+  ],
+  "docling_cold_parse_sec": "63.55s (15p PDF) / 0.78s (HTML) / 0.26s (DOCX)",
+  "precomputed_parse_sec": "0.01s",
+  "lite_parse_sec": "3.204s (15p PDF)"
+}

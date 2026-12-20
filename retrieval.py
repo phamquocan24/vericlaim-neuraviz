@@ -18,8 +18,13 @@ _STOPWORDS: Set[str] = {
 }
 
 _TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9._+-]*")
-_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+_NUM_RE = re.compile(r"(?<!\d)-?\d+(?:\.\d+)?")
+_ACCT_NEG_NUM_RE = re.compile(
+    r"\(\s*[$€£¥]?\s*(\d+(?:\.\d+)?)\s*(?:%|bps|pp)?\s*\)",
+    re.IGNORECASE,
+)
 _TABLE_REF_RE = re.compile(r"\btable\s+(\d+)\b", re.IGNORECASE)
+_THOUSANDS_COMMA_RE = re.compile(r"(?<=\d),(?=\d{3}\b)")
 
 
 @dataclass
@@ -42,25 +47,74 @@ def _tokenize(text: str) -> Set[str]:
 def _extract_num_strings(text: str) -> Set[str]:
     if not text:
         return set()
-    return set(_NUM_RE.findall(text.replace(",", "")))
+    cleaned = _THOUSANDS_COMMA_RE.sub("", text)
+    nums: Set[str] = set()
+    for m in _NUM_RE.finditer(cleaned):
+        tok = m.group(0)
+        nums.add(tok)
+        if tok.startswith("-"):
+            nums.add(tok[1:])
+    for m in _ACCT_NEG_NUM_RE.finditer(cleaned):
+        val = m.group(1)
+        nums.add(val)
+        nums.add(f"-{val}")
+    return nums
+
+
+def _extract_unit_cues(text: str) -> Set[str]:
+    if not text:
+        return set()
+    cues: Set[str] = set()
+    if "%" in text or re.search(r"\bpercent(?:age)?\b", text, re.IGNORECASE):
+        cues.add("pct")
+    if re.search(r"\bbps\b|\bbasis\s+points?\b", text, re.IGNORECASE):
+        cues.add("bps")
+    if re.search(r"\bpp\b|\bpercentage\s+points?\b", text, re.IGNORECASE):
+        cues.add("pp")
+    if "$" in text or re.search(r"\busd\b", text, re.IGNORECASE):
+        cues.add("usd")
+    if "€" in text or re.search(r"\beur\b", text, re.IGNORECASE):
+        cues.add("eur")
+    if "£" in text or re.search(r"\bgbp\b", text, re.IGNORECASE):
+        cues.add("gbp")
+    if "¥" in text or re.search(r"\bjpy\b", text, re.IGNORECASE):
+        cues.add("jpy")
+    if re.search(r"\$\s*\d*(?:\.\d+)?\s*m\b|\b\$m\b|\bmillions?\b", text, re.IGNORECASE):
+        cues.add("millions")
+    if re.search(r"\$\s*\d*(?:\.\d+)?\s*b\b|\b\$b\b|\bbillions?\b", text, re.IGNORECASE):
+        cues.add("billions")
+    return cues
 
 
 def score_table_for_claim(claim_text: str, table: CanonicalTable) -> TableRetrievalScore:
-    """Compute a deterministic lexical + numeric + structural alignment score for one table."""
+    """Compute a deterministic lexical + numeric + structural + unit-cue alignment score for one table."""
     claim_tokens = _tokenize(claim_text)
     claim_nums = _extract_num_strings(claim_text)
+    claim_units = _extract_unit_cues(claim_text)
 
     # Check explicit "Table N" mention in the claim text
     explicit_refs = {f"table {m.group(1)}" for m in _TABLE_REF_RE.finditer(claim_text)}
     is_explicit = table.table_id.lower() in explicit_refs
 
+    effective_row_labels = table.row_labels or [r[0] for r in table.rows if r]
     caption_tokens = _tokenize(table.caption or "")
     header_tokens = _tokenize(" ".join(table.headers))
-    row_label_tokens = _tokenize(" ".join(table.row_labels))
+    row_label_tokens = _tokenize(" ".join(effective_row_labels))
 
     cap_overlap = len(claim_tokens & caption_tokens)
     hdr_overlap = len(claim_tokens & header_tokens)
     row_overlap = len(claim_tokens & row_label_tokens)
+
+    table_unit_text = " ".join(
+        [
+            table.caption or "",
+            " ".join(table.headers),
+            " ".join(effective_row_labels),
+            table.markdown[:2000],
+        ]
+    )
+    table_units = _extract_unit_cues(table_unit_text)
+    unit_overlap = len(claim_units & table_units)
 
     # Number overlap against table cells (strong signal for exact numeric grounding)
     table_nums = _extract_num_strings(table.markdown)
@@ -83,6 +137,7 @@ def score_table_for_claim(claim_text: str, table: CanonicalTable) -> TableRetrie
         + cap_overlap * 2.5
         + hdr_overlap * 2.0
         + row_overlap * 2.0
+        + unit_overlap * 1.5
         + len(matched_nums) * 3.0
     )
 

@@ -271,14 +271,59 @@
       }
     }
 
-    function jumpToTable(tableId) {
+    function slugifyTableId(tableId) {
+      return String(tableId || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    let tableHighlightTimeout = null;
+
+    function jumpToTable(tableId, rowIdx = null, colIdx = null, verdict = null) {
       if (window.innerWidth < 768) switchMobilePane('tables');
       switchLeftTab('tables');
-      const el = document.getElementById(`table-card-${tableId.replace(/\s+/g, '-')}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el.classList.add('ring-2', 'ring-blue-500');
-        setTimeout(() => el.classList.remove('ring-2', 'ring-blue-500'), 1800);
+
+      const highlightClasses = [
+        'vericlaim-cell-highlight',
+        'bg-emerald-100', 'ring-2', 'ring-emerald-500', 'font-bold',
+        'bg-rose-100', 'ring-rose-500',
+        'bg-amber-100', 'ring-amber-500',
+        'bg-blue-100', 'ring-blue-500'
+      ];
+      document.querySelectorAll('.vericlaim-cell-highlight').forEach(prev => {
+        prev.classList.remove(...highlightClasses);
+      });
+
+      const safeTidSlug = slugifyTableId(tableId);
+      const hasCoords = rowIdx !== null && rowIdx !== undefined && colIdx !== null && colIdx !== undefined;
+      const cellEl = hasCoords
+        ? document.getElementById(`cell-${safeTidSlug}-${rowIdx}-${colIdx}`)
+        : null;
+
+      if (cellEl) {
+        cellEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        const normVerdict = String(verdict || '').toUpperCase();
+        let colorClasses = ['bg-blue-100', 'ring-2', 'ring-blue-500'];
+        if (normVerdict === 'SUPPORTED' || normVerdict === 'VERIFIED') {
+          colorClasses = ['bg-emerald-100', 'ring-2', 'ring-emerald-500', 'font-bold'];
+        } else if (normVerdict === 'CONTRADICTED' || normVerdict === 'MISMATCH') {
+          colorClasses = ['bg-rose-100', 'ring-2', 'ring-rose-500', 'font-bold'];
+        } else if (normVerdict === 'WEAKLY_SUPPORTED') {
+          colorClasses = ['bg-amber-100', 'ring-2', 'ring-amber-500', 'font-bold'];
+        }
+        cellEl.classList.add('vericlaim-cell-highlight', ...colorClasses);
+        return;
+      }
+
+      const cardEl = document.getElementById(`table-card-${String(tableId || '').replace(/\s+/g, '-')}`)
+        || document.getElementById(`table-card-${safeTidSlug}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        cardEl.classList.add('ring-2', 'ring-blue-500');
+        if (tableHighlightTimeout) clearTimeout(tableHighlightTimeout);
+        tableHighlightTimeout = setTimeout(() => cardEl.classList.remove('ring-2', 'ring-blue-500'), 1800);
       }
     }
 
@@ -614,6 +659,7 @@
     });
 
     function renderCanonicalTableHtml(t) {
+      const safeTidSlug = slugifyTableId(t.table_id);
       if (t.rows && t.rows.length > 0) {
         const headerRow = (t.headers && t.headers.length > 0) ? t.headers : t.rows[0];
         const bodyRows = t.rows;
@@ -626,7 +672,7 @@
               <tbody>
                 ${bodyRows.map((row, rIdx) => `
                   <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
-                    ${row.map(cell => `<td class="border px-2 py-1 font-mono text-slate-700">${formatSciHtml(cell)}</td>`).join('')}
+                    ${row.map((cell, cIdx) => `<td id="cell-${safeTidSlug}-${rIdx}-${cIdx}" data-row-idx="${rIdx}" data-col-idx="${cIdx}" class="border px-2 py-1 font-mono text-slate-700 transition-colors">${formatSciHtml(cell)}</td>`).join('')}
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -732,6 +778,8 @@
             : `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-semibold">UNVERIFIED</span>`;
           const pageNo = Number(ev.page_no) || 0;
           const safeTid = escapeHtml(ev.table_id || '');
+          const rowArg = Number.isInteger(ev.matched_row_idx) ? ev.matched_row_idx : 'null';
+          const colArg = Number.isInteger(ev.matched_col_idx) ? ev.matched_col_idx : 'null';
           return `
             <div class="mt-2 p-2 bg-slate-50 border rounded text-xs font-mono text-slate-700">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
@@ -740,7 +788,7 @@
                 </div>
                 <div class="flex gap-1.5">
                   ${pageNo && data.is_pdf ? `<button onclick="jumpToEvidence(${pageNo}, '${safeTid}')" class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-700 hover:bg-blue-200 font-sans font-medium">View PDF p.${pageNo}</button>` : ''}
-                  ${safeTid ? `<button onclick="jumpToTable('${safeTid}')" class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 font-sans font-medium">Inspect Table</button>` : ''}
+                  ${safeTid ? `<button onclick="jumpToTable('${safeTid}', ${rowArg}, ${colArg}, '${escapeHtml(c.verdict)}')" class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 hover:bg-slate-300 font-sans font-medium">Inspect Table</button>` : ''}
                 </div>
               </div>
               <div class="text-[11px]">

@@ -1,94 +1,195 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>VeriClaim — Stage 4 Evaluation &amp; Reproducibility Appendix</title><style>
-@page { size: A4 portrait; margin: 16mm 15mm 16mm 15mm; }
+@page { size: A4 portrait; margin: 14mm 14mm 14mm 14mm; }
 * { box-sizing: border-box; }
-body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.52; font-size: 10.5pt; margin: 0; padding: 0; }
-.cover { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; padding: 26px 28px; border-radius: 10px; margin-bottom: 18px; }
-.cover h1 { margin: 0 0 6px 0; font-size: 22pt; border: none; padding: 0; color: #ffffff; }
-.cover .sub { color: #94a3b8; font-size: 11pt; margin: 0 0 12px 0; }
-.cover .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 8.8pt; color: #cbd5e1; }
-.cover .pill { background: rgba(16, 185, 129, 0.18); border: 1px solid #34d399; color: #6ee7b7; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
-h2 { font-size: 13.5pt; color: #0f172a; margin: 20px 0 8px 0; border-left: 4px solid #10b981; padding-left: 10px; page-break-after: avoid; }
-h3 { font-size: 11pt; color: #1e293b; margin: 14px 0 6px 0; page-break-after: avoid; }
-p { margin: 0 0 8px 0; text-align: left; }
-ul, ol { margin: 4px 0 10px 0; padding-left: 20px; }
-li { margin-bottom: 4px; }
-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px 0; font-size: 8.8pt; page-break-inside: auto; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; line-height: 1.48; font-size: 9.8pt; margin: 0; padding: 0; }
+.cover { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; padding: 22px 26px; border-radius: 10px; margin-bottom: 14px; }
+.cover h1 { margin: 0 0 5px 0; font-size: 20pt; border: none; padding: 0; color: #ffffff; }
+.cover .sub { color: #cbd5e1; font-size: 10.5pt; margin: 0 0 10px 0; }
+.cover .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 8.5pt; color: #cbd5e1; }
+.cover .pill { display: inline-block; background: rgba(16, 185, 129, 0.2); border: 1px solid #34d399; color: #6ee7b7; padding: 2px 9px; border-radius: 99px; font-weight: 600; font-size: 8.3pt; margin-bottom: 6px; }
+h2 { font-size: 12.5pt; color: #0f172a; margin: 16px 0 7px 0; border-left: 4px solid #10b981; padding-left: 9px; page-break-after: avoid; }
+h3 { font-size: 10.5pt; color: #1e293b; margin: 12px 0 5px 0; page-break-after: avoid; }
+p { margin: 0 0 7px 0; text-align: left; }
+ul, ol { margin: 3px 0 8px 0; padding-left: 19px; }
+li { margin-bottom: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.3pt; page-break-inside: auto; }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; }
-th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
 th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
 tbody tr:nth-child(even) { background: #f8fafc; }
-.callout { background: #f0fdf4; border-left: 4px solid #10b981; padding: 9px 12px; border-radius: 4px; font-size: 9.5pt; margin: 10px 0; }
-.warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; padding: 9px 12px; border-radius: 4px; font-size: 9.2pt; margin: 10px 0; color: #78350f; }
-.arch-box { background: #0f172a; color: #e2e8f0; font-family: ui-monospace, Consolas, monospace; font-size: 8.5pt; padding: 12px 14px; border-radius: 6px; white-space: pre; overflow-x: hidden; margin: 10px 0; }
-.fig { margin: 12px 0; page-break-inside: avoid; text-align: center; }
-.fig img { max-width: 100%; max-height: 290px; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
-.fig-cap { font-size: 8.5pt; color: #475569; margin-top: 5px; font-style: italic; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
-.card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff; page-break-inside: avoid; }
-.card h4 { margin: 0 0 5px 0; font-size: 10pt; color: #0f172a; }
-code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: ui-monospace, Consolas, monospace; font-size: 8.8pt; }
-pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 8.2pt; overflow-x: hidden; white-space: pre-wrap; }
+.highlight-row { background: #ecfdf5 !important; font-weight: 600; }
+.callout { background: #f0fdf4; border-left: 4px solid #10b981; padding: 8px 11px; border-radius: 4px; font-size: 9.1pt; margin: 8px 0; page-break-inside: avoid; }
+.finding { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; padding: 9px 12px; border-radius: 4px; font-size: 9.1pt; margin: 9px 0; page-break-inside: avoid; }
+.warn { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; padding: 8px 11px; border-radius: 4px; font-size: 8.9pt; margin: 8px 0; color: #78350f; page-break-inside: avoid; }
+.svg-wrap { margin: 10px 0; text-align: center; page-break-inside: avoid; }
+.svg-wrap svg { width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+.fig { margin: 10px 0; page-break-inside: avoid; break-inside: avoid; text-align: center; min-width: 0; }
+.fig img { display: block; margin: 0 auto; width: auto; max-width: 100%; max-height: 250px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 5px rgba(15,23,42,0.08); background: #ffffff; }
+.fig-tall img { max-height: 295px; }
+.fig-cap { font-size: 8.1pt; color: #475569; margin-top: 4px; font-style: italic; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 11px; margin: 8px 0; align-items: start; }
+.grid2 > * { min-width: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px 11px; background: #ffffff; page-break-inside: avoid; }
+.card h4 { margin: 0 0 4px 0; font-size: 9.5pt; color: #0f172a; }
+.kpi { text-align: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 6px; }
+.kpi .num { font-size: 14pt; font-weight: 800; color: #059669; line-height: 1.15; }
+.kpi .lbl { font-size: 7.8pt; color: #475569; margin-top: 2px; }
+code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: 'Courier New', Consolas, monospace; font-size: 8.3pt; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; letter-spacing: 0; }
+pre { background: #0f172a; color: #e2e8f0; padding: 9px 11px; border-radius: 6px; font-family: 'Courier New', Consolas, monospace; font-size: 8.0pt; line-height: 1.42; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; letter-spacing: 0; word-spacing: 0.08em; overflow-x: hidden; white-space: pre; page-break-inside: avoid; break-inside: avoid; }
+.badge-ok { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+.badge-fail { display: inline-block; background: #ffe4e6; color: #9f1239; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+.badge-warn { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 7.8pt; }
+.cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 8px 0; page-break-inside: avoid; break-inside: avoid; }
+.cm-grid > div, .cm-grid table { page-break-inside: avoid; break-inside: avoid; }
 .pb { page-break-before: always; }
 </style></head><body>
 
 <div class="cover">
-  <span class="pill">NeuraViz AI Challenge 2026–27 · Supporting Document</span>
+  <span class="pill">NeuraViz AI Challenge 2026–27 &bull; Supporting Evaluation &amp; Reproducibility Appendix</span>
   <h1>VeriClaim — Evaluation &amp; Reproducibility Appendix</h1>
-  <p class="sub">Annotation Protocol, Open-Access Dataset Manifest, Automated Test Matrix &amp; Reproducibility Commands</p>
+  <p class="sub">22-Paper Open-Access Corpus, Ground-Truth Audit Gates, Full Confusion Matrices, E1–E10 Log &amp; Exact CLI Reproduction</p>
+  <div class="meta">
+    <span><b>Locked Model:</b> gemini-3.1-flash-lite (temperature=0.0, fallback disabled)</span>
+    <span><b>Splits:</b> Holdout N=113 &bull; Stress Set N=36</span>
+    <span><b>GT Audit Status:</b> 0 Errors (Holdout, Dev/Val &amp; Verifier Stress Set)</span>
+    <span><b>Automated Regression Suite:</b> 87/87 pytest passing</span>
+  </div>
 </div>
 
-<h2>1. Ground-Truth Annotation Protocol (Anti-Bias Lock)</h2>
+<h2>1. Anti-Bias Ground-Truth Protocol &amp; Automated Cross-Audit Gates</h2>
 <ul>
-  <li><b>Blind Annotation &amp; SHA-256 Lock:</b> All Holdout labels are reviewed by a human via <code>benchmark/annotate_cli.py</code> (with built-in stopwatch for <code>human_audit_time_sec</code>) and locked with a <code>.sha256</code> hash before running Config A, B, or C.</li>
-  <li><b>Table-Only Ground Truth:</b> Claims backed solely by prose setup or figures/charts are labeled <code>INSUFFICIENT_EVIDENCE</code> with <code>expected_cells: []</code>.</li>
-  <li><b>Two-Slice Composition:</b> Slice 1 (~60% Natural Wild: verbatim Abstract/Results quantitative sentences) + Slice 2 (~40% Peer-Review Stress: minimal 1-parameter perturbations, pp/% traps, out-of-table abstention traps).</li>
+  <li><b>Deterministic <code>(domain, format)</code> Stratified Split &amp; SHA-256 Lock:</b> Our 22-paper corpus (223 verified claims) is split 50/50 by <code>(domain, format)</code> via <code>benchmark/lock_split.py --seed 42</code> into <code>ground_truth_dev_val.json</code> (11 docs, 110 claims) and <code>ground_truth_holdout_locked.json</code> (11 docs, <code>N=113</code> claims), sealed by <code>ground_truth_holdout_locked.json.sha256</code> prior to running Config A, B, or C.</li>
+  <li><b>Programmatic Cross-Verification (<code>benchmark/audit_ground_truth.py</code>):</b> Parses every source manuscript directly and verifies that (1) every non-abstaining claim attaches non-empty <code>expected_cells</code> existing in the parsed table grid with matching <code>row_label</code> and <code>col_label</code> tokens; (2) no S2A contradiction trap mutates publication/benchmark years instead of metric values; (3) no LaTeXML equation prose contaminates tabular slices; and (4) dataset-level balance gates pass (<code>INSUFFICIENT_EVIDENCE = 15.0% &le; 35%</code>, <code>CONTRADICTED = 19.5% &ge; 8%</code>, every format <code>n &ge; 31</code>).</li>
+  <li><b>Methodological Honesty on Manual Timing:</b> We intentionally removed automated click timing because it was not equivalent to manual scientific verification (<code>human_audit_time_sec: null</code> across all benchmark JSONs).</li>
 </ul>
 
-<h2>2. Open-Access Dataset Manifest (16 Candidate Papers · 3 Domains &times; 3 Formats)</h2>
-<p>All DOCX items are programmatically converted from open-access arXiv HTML5 sources via <code>benchmark/fetch_papers.py</code> and disclosed below. Synthetic fixtures in <code>sample test/</code> are strictly excluded from the Main Holdout.</p>
-<table><thead><tr><th>Document ID</th><th>Title</th><th>Domain</th><th>Format</th><th>Provenance / Conversion Disclosure</th></tr></thead><tbody><tr><td><code>arxiv_1706_03762</code></td><td>Attention Is All You Need</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2106_09685</code></td><td>LoRA: Low-Rank Adaptation of Large Language Models</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_1810_04805</code></td><td>BERT: Pre-training of Deep Bidirectional Transformers</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2005_11401</code></td><td>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</td><td>AI_ML</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2305_18290</code></td><td>Direct Preference Optimization (DPO)</td><td>AI_ML</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2402_03300</code></td><td>DeepSeekMath: Pushing the Limits of Mathematical Reasoning</td><td>AI_ML</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2003_08271</code></td><td>PubMedBERT: Domain-Specific Language Model Pretraining for Biomedical NLP</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_1901_08746</code></td><td>BioBERT: Pre-trained Biomedical Language Representation Model</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2212_13138</code></td><td>Large Language Models Encode Clinical Knowledge (Med-PaLM)</td><td>Biomedical</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2402_10373</code></td><td>BioMistral: Open-Source Pretrained LLMs for Medical Domains</td><td>Biomedical</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2311_16452</code></td><td>MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning</td><td>Biomedical</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_1908_10063</code></td><td>FinBERT: Financial Sentiment Analysis with Pre-trained Language Models</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2303_17564</code></td><td>BloombergGPT: A Large Language Model for Finance</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2306_06031</code></td><td>FinGPT: Open-Source Financial Large Language Models</td><td>Finance_Economics</td><td>PDF</td><td>Native source</td></tr><tr><td><code>arxiv_2402_12659</code></td><td>FinBen: A Holistic Financial Benchmark for Large Language Models</td><td>Finance_Economics</td><td>HTML</td><td>Native source</td></tr><tr><td><code>arxiv_2311_10723</code></td><td>DocFinQA: A Long-Context Financial Reasoning Dataset</td><td>Finance_Economics</td><td>DOCX</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr></tbody></table>
+<h2>2. Complete Open-Access Dataset Manifest (22 Papers &bull; 3 Domains &times; 3 Formats)</h2>
+<p>All DOCX benchmark files are converted programmatically from open-access arXiv HTML5 sources via <code>benchmark/fetch_papers.py</code> with explicit provenance disclosure below. DOCX cases validate parser behavior on Word representation, while source-content provenance remains rooted in open-access arXiv HTML. Synthetic unit-test fixtures in <code>sample test/</code> are excluded from all benchmark splits.</p>
+<table><thead><tr><th>Document ID</th><th>Title</th><th>Domain</th><th>Format</th><th>Split (Claims)</th><th>Provenance / Conversion Disclosure</th></tr></thead><tbody><tr><td><code>arxiv_1706_03762</code></td><td>Attention Is All You Need</td><td>AI_ML</td><td><b>PDF</b></td><td>Holdout (10), Stress (8)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2106_09685</code></td><td>LoRA: Low-Rank Adaptation of Large Language Models</td><td>AI_ML</td><td><b>PDF</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_1810_04805</code></td><td>BERT: Pre-training of Deep Bidirectional Transformers</td><td>AI_ML</td><td><b>PDF</b></td><td>Holdout (10), Stress (3)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2005_11401</code></td><td>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</td><td>AI_ML</td><td><b>PDF</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2305_18290</code></td><td>Direct Preference Optimization (DPO)</td><td>AI_ML</td><td><b>HTML</b></td><td>Holdout (10), Stress (1)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2402_03300</code></td><td>DeepSeekMath: Pushing the Limits of Mathematical Reasoning</td><td>AI_ML</td><td><b>DOCX</b></td><td>Holdout (10), Stress (5)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2007_15779</code></td><td>PubMedBERT: Domain-Specific Language Model Pretraining for Biomedical NLP</td><td>Biomedical</td><td><b>PDF</b></td><td>Holdout (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_1901_08746</code></td><td>BioBERT: Pre-trained Biomedical Language Representation Model</td><td>Biomedical</td><td><b>PDF</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2212_13138</code></td><td>Large Language Models Encode Clinical Knowledge (Med-PaLM)</td><td>Biomedical</td><td><b>PDF</b></td><td>Holdout (10), Stress (3)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2402_10373</code></td><td>BioMistral: Open-Source Pretrained LLMs for Medical Domains</td><td>Biomedical</td><td><b>HTML</b></td><td>Holdout (10), Stress (5)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2311_16452</code></td><td>MedAgents: Large Language Models as Collaborators for Zero-shot Medical Reasoning</td><td>Biomedical</td><td><b>DOCX</b></td><td>Holdout (10), Stress (2)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_1908_10063</code></td><td>FinBERT: Financial Sentiment Analysis with Pre-trained Language Models</td><td>Finance_Economics</td><td><b>PDF</b></td><td>Holdout (11), Stress (1)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2303_17564</code></td><td>BloombergGPT: A Large Language Model for Finance</td><td>Finance_Economics</td><td><b>PDF</b></td><td>Dev/Val (10), Stress (1)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2306_06031</code></td><td>FinGPT: Open-Source Financial Large Language Models</td><td>Finance_Economics</td><td><b>PDF</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2402_12659</code></td><td>FinBen: A Holistic Financial Benchmark for Large Language Models</td><td>Finance_Economics</td><td><b>HTML</b></td><td>Holdout (11), Stress (6)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2311_10723</code></td><td>DocFinQA: A Long-Context Financial Reasoning Dataset</td><td>Finance_Economics</td><td><b>DOCX</b></td><td>Dev/Val (10)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2310_06825</code></td><td>Mistral 7B</td><td>AI_ML</td><td><b>HTML</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2401_04088</code></td><td>Mixtral of Experts</td><td>AI_ML</td><td><b>DOCX</b></td><td>Dev/Val (10)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2311_16079</code></td><td>MediTron-70B: Scaling Medical Pretraining for Large Language Models</td><td>Biomedical</td><td><b>HTML</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2404_18416</code></td><td>Capabilities of Gemini Models in Medicine</td><td>Biomedical</td><td><b>DOCX</b></td><td>Dev/Val (10), Stress (1)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr><tr><td><code>arxiv_2306_05443</code></td><td>PIXIU: A Large Language Model, Instruction Data and Evaluation Benchmark for Finance</td><td>Finance_Economics</td><td><b>HTML</b></td><td>Dev/Val (10)</td><td>Native open-access source</td></tr><tr><td><code>arxiv_2402_06698</code></td><td>FNSPID: A Comprehensive Financial News Dataset in Time Series</td><td>Finance_Economics</td><td><b>DOCX</b></td><td>Holdout (11)</td><td>Converted programmatically from open-access arXiv HTML5 to DOCX via benchmark/fetch_papers.py</td></tr></tbody></table>
 
 <div class="pb"></div>
-<h2>3. Automated Regression Test Matrix (36 / 36 Passing)</h2>
+<h2>3. Main Locked Holdout (N=113) — Complete 3-Way Ablation &amp; Confusion Matrices</h2>
+<p><b>Macro-F1 Formula Definition:</b> Unweighted arithmetic mean of per-class F1 scores across all 4 verdict classes in <code>VERDICTS = [SUPPORTED, CONTRADICTED, WEAKLY_SUPPORTED, INSUFFICIENT_EVIDENCE]</code>, accompanied by 500-resample 95% bootstrap confidence intervals (<code>seed=42</code>).</p>
+<table><thead><tr><th>Configuration</th><th>Tabular Cell Attribution ↑</th><th>Overall Evid. Attribution ↑</th><th>Pre-Verifier Citation Match ↑</th><th>Post-Verifier Cell Accept ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid. ↓</th><th>Abstention Prec. ↑</th><th>Macro-F1 (95% CI) ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Flattened Prose, No Verifier)</b></td><td>20.8%</td><td>28.3%</td><td>43.1%</td><td>N/A (unverified)</td><td>4.4% (1.1–9.2%)</td><td>15.9%</td><td>21.8%</td><td>53.3% (40.0–63.6%)</td></tr><tr><td><b>B — LLM + Canonical Tables (Pre-Verifier)</b></td><td>76.0%</td><td>78.8%</td><td>76.0%</td><td>N/A (unverified)</td><td>0.0% (0.0–0.0%)</td><td>0.9%</td><td>94.1%</td><td>97.1% (91.9–100.0%)</td></tr><tr class='highlight-row'><td><b>C — VeriClaim Full (Retrieval + Deterministic Verifier v2.1)</b></td><td>95.8%</td><td>96.5%</td><td>77.2%</td><td>100.0%</td><td>0.0% (0.0–0.0%)</td><td>0.0%</td><td>81.0%</td><td>94.3% (87.8–98.8%)</td></tr></tbody></table>
+<p style='font-size:8.6pt;color:#334155;margin:4px 0 10px 0;'><b>Why Tabular Cell Attribution (95.8%) Exceeds Pre-Verifier Citation Match (77.2%):</b> Raw LLM citations frequently abbreviate or paraphrase multi-line <code>row_label</code>/<code>col_label</code> strings (penalizing strict pre-verifier label matching), whereas <code>verifier.py</code> v2.1 resolves each verified cell back to its exact <code>[row, col]</code> grid coordinate and canonical table headers. While Config C trades a modest aggregate Macro-F1 margin relative to Config B (<b>94.3%</b> vs. <b>97.1%</b>) because precision-first abstention conservatively downgrades multi-value claims where the LLM's structured <code>numeric_spec</code> echoes a matching reference cell (Rule 4 Author-Protection override, 3 E5 cases) or appends an unsupported extrapolation (1 E6 case), it eliminates accepted hallucinated evidence from <b>0.9%</b> to <b>0.0%</b>.</p>
+<div class="cm-grid">
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config A (Pure LLM) — Per-Class Precision / Recall / F1</th></tr>
+          <tr><th>Verdict Class</th><th>Support</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody><tr><td><code>SUPPORTED</code></td><td>63</td><td>84.2%</td><td>50.8%</td><td><b>63.4%</b></td></tr><tr><td><code>CONTRADICTED</code></td><td>22</td><td>75.0%</td><td>54.5%</td><td><b>63.2%</b></td></tr><tr><td><code>WEAKLY_SUPPORTED</code></td><td>11</td><td>100.0%</td><td>36.4%</td><td><b>53.3%</b></td></tr><tr><td><code>INSUFFICIENT_EVIDENCE</code></td><td>17</td><td>21.8%</td><td>70.6%</td><td><b>33.3%</b></td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config A (Pure LLM) — 4&times;4 Confusion Matrix</th></tr>
+          <tr><th>Expected \ Pred</th><th style="text-align:center;">SUP</th><th style="text-align:center;">CON</th><th style="text-align:center;">WEAK</th><th style="text-align:center;">INSUF</th></tr></thead>
+          <tbody><tr><td><b>GT: SUP</b></td><td style='text-align:center;background:#dcfce7;font-weight:700;'>32</td><td style='text-align:center;'>1</td><td style='text-align:center;'>0</td><td style='text-align:center;'>30</td></tr><tr><td><b>GT: CON</b></td><td style='text-align:center;'>1</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>12</td><td style='text-align:center;'>0</td><td style='text-align:center;'>9</td></tr><tr><td><b>GT: WEAK</b></td><td style='text-align:center;'>0</td><td style='text-align:center;'>3</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>4</td><td style='text-align:center;'>4</td></tr><tr><td><b>GT: INSUF</b></td><td style='text-align:center;'>5</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>12</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+<div class="cm-grid">
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config B (LLM + Canonical Tables) — Per-Class Precision / Recall / F1</th></tr>
+          <tr><th>Verdict Class</th><th>Support</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody><tr><td><code>SUPPORTED</code></td><td>63</td><td>98.4%</td><td>100.0%</td><td><b>99.2%</b></td></tr><tr><td><code>CONTRADICTED</code></td><td>22</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b></td></tr><tr><td><code>WEAKLY_SUPPORTED</code></td><td>11</td><td>100.0%</td><td>90.9%</td><td><b>95.2%</b></td></tr><tr><td><code>INSUFFICIENT_EVIDENCE</code></td><td>17</td><td>94.1%</td><td>94.1%</td><td><b>94.1%</b></td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config B (LLM + Canonical Tables) — 4&times;4 Confusion Matrix</th></tr>
+          <tr><th>Expected \ Pred</th><th style="text-align:center;">SUP</th><th style="text-align:center;">CON</th><th style="text-align:center;">WEAK</th><th style="text-align:center;">INSUF</th></tr></thead>
+          <tbody><tr><td><b>GT: SUP</b></td><td style='text-align:center;background:#dcfce7;font-weight:700;'>63</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td></tr><tr><td><b>GT: CON</b></td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>22</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td></tr><tr><td><b>GT: WEAK</b></td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>10</td><td style='text-align:center;'>1</td></tr><tr><td><b>GT: INSUF</b></td><td style='text-align:center;'>1</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>16</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+<div class="cm-grid">
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config C (VeriClaim Full) — Per-Class Precision / Recall / F1</th></tr>
+          <tr><th>Verdict Class</th><th>Support</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody><tr><td><code>SUPPORTED</code></td><td>63</td><td>100.0%</td><td>100.0%</td><td><b>100.0%</b></td></tr><tr><td><code>CONTRADICTED</code></td><td>22</td><td>100.0%</td><td>86.4%</td><td><b>92.7%</b></td></tr><tr><td><code>WEAKLY_SUPPORTED</code></td><td>11</td><td>100.0%</td><td>90.9%</td><td><b>95.2%</b></td></tr><tr><td><code>INSUFFICIENT_EVIDENCE</code></td><td>17</td><td>81.0%</td><td>100.0%</td><td><b>89.5%</b></td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th colspan="5">Main Holdout — Config C (VeriClaim Full) — 4&times;4 Confusion Matrix</th></tr>
+          <tr><th>Expected \ Pred</th><th style="text-align:center;">SUP</th><th style="text-align:center;">CON</th><th style="text-align:center;">WEAK</th><th style="text-align:center;">INSUF</th></tr></thead>
+          <tbody><tr><td><b>GT: SUP</b></td><td style='text-align:center;background:#dcfce7;font-weight:700;'>63</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td></tr><tr><td><b>GT: CON</b></td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>19</td><td style='text-align:center;'>0</td><td style='text-align:center;'>3</td></tr><tr><td><b>GT: WEAK</b></td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>10</td><td style='text-align:center;'>1</td></tr><tr><td><b>GT: INSUF</b></td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;'>0</td><td style='text-align:center;background:#dcfce7;font-weight:700;'>17</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+<div class="pb"></div>
+<h2>4. Verifier Safety / Stress Set Scorecard &amp; Parser Parity Verification</h2>
+<h3>4.1 Verifier Stress Set (Config B vs. Config C, N=36)</h3>
+<table><thead><tr><th>Verifier Stress Set Configuration (Same Claims &amp; Tables)</th><th>Tabular Cell Attr. ↑</th><th>Overall Evid. Attr. ↑</th><th>Trap / Contradiction Recall ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid. ↓</th><th>Macro-F1 ↑</th></tr></thead><tbody><tr><td><b>B — LLM + Canonical Tables (Pre-Verifier)</b></td><td>46.2%</td><td>44.4%</td><td>64.7%</td><td>31.6%</td><td>11.1%</td><td>60.9% (40.1–75.0%)</td></tr><tr class='highlight-row'><td><b>C — VeriClaim Full (Deterministic Verifier v2.1)</b></td><td>84.6%</td><td>86.1%</td><td>88.2%</td><td>10.5%</td><td>0.0%</td><td>85.5% (70.5–96.2%)</td></tr></tbody></table><table><thead><tr><th>Safety-Critical Failure Mode (Verifier Stress Set, N=36)</th><th style='text-align:center;'>Config B Safe Pass</th><th style='text-align:center;'>Config C Safe Pass</th><th>Deterministic Python Verifier v2.1 Mechanism</th></tr></thead><tbody><tr><td><b>Fabricated Cell / Phantom Table Traps</b> (n=4)</td><td style='text-align:center;'><span class='badge-ok'>4/4</span></td><td style='text-align:center;'><span class='badge-ok'>4/4</span></td><td>Downgrades unverified table/cell coordinates to INSUFFICIENT_EVIDENCE</td></tr><tr><td><b>Duplicate-Cell / Row-Label Ambiguity Traps</b> (n=4)</td><td style='text-align:center;'><span class='badge-warn'>2/4</span></td><td style='text-align:center;'><span class='badge-ok'>3/4</span></td><td>Abstains (AMBIGUOUS_EVIDENCE) when duplicate values tie on header alignment</td></tr><tr><td><b>pp vs. Relative % &amp; Unit (bps) Traps</b> (n=6)</td><td style='text-align:center;'><span class='badge-warn'>0/6</span></td><td style='text-align:center;'><span class='badge-ok'>4/6</span></td><td>Deterministic Python delta/ratio/bps math catches unit confusions</td></tr><tr><td><b>Scientific Notation Exponent Swaps (10^k)</b> (n=4)</td><td style='text-align:center;'><span class='badge-warn'>3/4</span></td><td style='text-align:center;'><span class='badge-ok'>4/4</span></td><td>Repairs 10^18 vs 10^19 exponents and overrides exponent mismatches</td></tr><tr><td><b>Inequalities (&gt;, &lt;, &gt;=, &lt;=) &amp; +/- Margins</b> (n=4)</td><td style='text-align:center;'><span class='badge-warn'>2/4</span></td><td style='text-align:center;'><span class='badge-ok'>4/4</span></td><td>Evaluates directional operators and uncertainty tolerances deterministically</td></tr><tr><td><b>Accounting Negatives (12.4) &amp; Sign Traps</b> (n=5)</td><td style='text-align:center;'><span class='badge-warn'>3/5</span></td><td style='text-align:center;'><span class='badge-ok'>4/5</span></td><td>Parses financial (12.4) -&gt; -12.4 without flipping inline std-dev 85.2 (0.4)</td></tr><tr><td><b>Missing-Value Placeholders (—, N/A)</b> (n=4)</td><td style='text-align:center;'><span class='badge-warn'>0/4</span></td><td style='text-align:center;'><span class='badge-ok'>4/4</span></td><td>Rejects placeholder cells rather than treating dashes as numeric confirmation</td></tr><tr><td><b>Author-Protection False-Contradiction Traps</b> (n=5)</td><td style='text-align:center;'><span class='badge-warn'>2/5</span></td><td style='text-align:center;'><span class='badge-ok'>4/5</span></td><td>Overrides false LLM CONTRADICTED flags when verified math matches within tolerance</td></tr></tbody></table>
+
+<h3>4.2 Local Docling vs. Cloud Showcase Pre-Cache vs. Lite Parser Parity</h3>
+<table><thead><tr><th>Validation Fixture</th><th>Docling (Benchmark/Local)</th><th>Pre-Cached Canonical (Render Showcase)</th><th>Lite Parser (512 MB Arbitrary Uploads)</th><th>Canonical Provenance Verification</th></tr></thead><tbody><tr><td><code>attention_1706_03762.pdf</code></td><td>4 (63.55s)</td><td>4 (0.01s)</td><td>4 (3.204s)</td><td>Table 2 [11, 2] = 41.8 &amp; Table 4 [10, 2] = 92.7 verified across paths</td></tr><tr><td><code>dpo_2305_18290.html</code></td><td>6 (0.78s)</td><td>6 (0.007s)</td><td>6 (0.21s)</td><td>38 LaTeXML ltx_equation tables stripped -&gt; 6 clean quantitative tables</td></tr><tr><td><code>deepseekmath_2402_03300.docx</code></td><td>4 (0.26s)</td><td>4 (0.004s)</td><td>4 (0.232s)</td><td>Identical 4 quantitative tables across Docling, Precomputed &amp; Lite</td></tr></tbody></table>
+<p style="font-size:8.4pt;color:#334155;margin:4px 0 8px 0;"><b>Track 3 Operational Profile &amp; Canonical Index Check (<code>[11,2]</code>):</b> On the Locked Holdout (<code>N=113</code>), Config C averages <b>0.88s / claim</b> Stage 2+3 verification latency, <b>3.40 ms / claim (~3.4ms)</b> deterministic Python Verifier v2.1 overhead, and <b>$0.0014 / paper</b> estimated Flash-Lite API cost, while indexing Table 2 <code>[11,2] = 41.8</code> identically across local Docling and Render pre-cached showcase runs.</p>
+
+<h2>5. Complete E1–E10 Error Taxonomy Log (Config C on Locked Holdout)</h2>
+<table><thead><tr><th>Error Code</th><th style='text-align:center;'>Count</th><th style='text-align:center;'>Share</th><th>Failure Mode Description</th></tr></thead><tbody><tr><td><code>E1_PARSER</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Docling/Lite layout or table parsing discrepancy (merged cell, header split, OCR noise)</td></tr><tr><td><code>E2_EXTRACTION</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Claim extraction omission or boundary truncation (Track 2 end-to-end mode)</td></tr><tr><td><code>E3_RETRIEVAL</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Candidate table/row retrieval or cell coordinate misalignment on valid verdict</td></tr><tr><td><code>E4_AMBIGUITY</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Multi-cell ambiguity abstention (duplicate numeric values without unique label disambiguation)</td></tr><tr><td><code>E5_NUMERIC_UNIT</code></td><td style='text-align:center;font-weight:700;'>3</td><td style='text-align:center;'>75.0%</td><td>Numeric, unit, or operator mismatch override (pp vs %, bps, exponent, inequality, rounding)</td></tr><tr><td><code>E6_CONSERVATIVE_ABSTENTION</code></td><td style='text-align:center;font-weight:700;'>1</td><td style='text-align:center;'>25.0%</td><td>Conservative abstention on valid claim (author-protection precision-first trade-off)</td></tr><tr><td><code>E7_FALSE_SUPPORT</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Predicted SUPPORTED when ground truth is CONTRADICTED or INSUFFICIENT_EVIDENCE</td></tr><tr><td><code>E8_FALSE_CONTRADICTION</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Predicted CONTRADICTED on a non-CONTRADICTED claim (author-protection miss)</td></tr><tr><td><code>E9_FORMAT</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>Format-specific table/span rendering discrepancy across HTML5, DOCX, or PDF</td></tr><tr><td><code>E10_SCHEMA_OR_LLM</code></td><td style='text-align:center;font-weight:700;'>0</td><td style='text-align:center;'>0.0%</td><td>LLM structured output omission or semantic misinterpretation (e.g. WEAKLY_SUPPORTED nuance)</td></tr></tbody></table><h3>Complete Residual Error Log (4 Claim(s) on Locked Holdout)</h3><table><thead><tr><th>Claim ID</th><th>Document (Fmt)</th><th>Error Code</th><th>Expected &rarr; Predicted</th><th>Verifier Status</th><th>Audited Root Cause</th></tr></thead><tbody><tr><td><code>ARXIV_1810_04805_S2A_01</code></td><td><code>arxiv_1810_04805</code> (PDF)</td><td><code>E5_NUMERIC_UNIT</code></td><td><code>CONTRADICTED</code> &rarr; <code>INSUFFICIENT_EVIDENCE</code></td><td><code>OVERRIDDEN_FALSE_CONTRADICTION</code></td><td>Claim states &#x27;87.4 instead of 82.1&#x27;; LLM emitted numeric_spec claimed_value=82.1 (matching verified Table 1 cell [5, 9] = 82.1), causing Rule 4 Author-Protection override to conservatively downgrade CONTRADICTED -&gt; INSUFFICIENT_EVIDENCE.</td></tr><tr><td><code>ARXIV_1810_04805_S2B_01</code></td><td><code>arxiv_1810_04805</code> (PDF)</td><td><code>E5_NUMERIC_UNIT</code></td><td><code>CONTRADICTED</code> &rarr; <code>INSUFFICIENT_EVIDENCE</code></td><td><code>OVERRIDDEN_FALSE_CONTRADICTION</code></td><td>Multi-value transition claim (&#x27;from 3.54 to 4.23&#x27;); LLM emitted absolute numeric_spec on starting value 3.54 (matching Table 6 cell [6, 3] = 3.54), triggering conservative Rule 4 Author-Protection abstention.</td></tr><tr><td><code>ARXIV_2402_06698_S2A_01</code></td><td><code>arxiv_2402_06698</code> (DOCX)</td><td><code>E5_NUMERIC_UNIT</code></td><td><code>CONTRADICTED</code> &rarr; <code>INSUFFICIENT_EVIDENCE</code></td><td><code>OVERRIDDEN_FALSE_CONTRADICTION</code></td><td>Compound two-metric perturbation claim (&#x27;MAE of 0.02544 and R^2 of 0.78785&#x27;); LLM emitted table reference value in numeric_spec alongside CONTRADICTED verdict, triggering conservative Rule 4 Author-Protection abstention.</td></tr><tr><td><code>ARXIV_1908_10063_S1_07</code></td><td><code>arxiv_1908_10063</code> (PDF)</td><td><code>E6_CONSERVATIVE_ABSTENTION</code></td><td><code>WEAKLY_SUPPORTED</code> &rarr; <code>INSUFFICIENT_EVIDENCE</code></td><td><code>NO_EVIDENCE_CLAIMED</code></td><td>Table 2 verifies FinBERT 0.97 accuracy, but because the claim appends an unsupported intraday live-trading profit extrapolation, the pipeline conservatively abstained as INSUFFICIENT_EVIDENCE rather than WEAKLY_SUPPORTED.</td></tr></tbody></table>
+
+<div class="pb"></div>
+<h2>6. Automated Safeguard &amp; Security Regression Matrix (87/87 Passing)</h2>
 <table>
-  <thead><tr><th>Test Module</th><th>Count</th><th>Coverage</th></tr></thead>
+  <thead><tr><th>Test Module</th><th style="text-align:center;width:52px;">Tests</th><th>Verified Safeguards &amp; Edge Cases</th></tr></thead>
   <tbody>
-    <tr><td><code>tests/test_verifier.py</code></td><td>7</td><td>Cell provenance, markdown/footnote stripping, page correction, hallucination downgrade, absolute numeric override, <code>pp</code> vs <code>%</code>, scientific notation repair &amp; parsing</td></tr>
-    <tr><td><code>tests/test_verifier_v2.py</code></td><td>6</td><td>Duplicate-cell ambiguity abstention, layered table retrieval, inequalities (<code>gt/lt/ge/le/approx</code>), <code>&plusmn;</code> uncertainty &amp; negative delta, missing-token rejection, author-protection override</td></tr>
-    <tr><td><code>tests/test_app.py</code></td><td>11</td><td>Health secret non-leakage, unsupported format (415), corrupt PDF (400), path traversal, SSRF &amp; arXiv/OpenReview auto-resolve, <code>LOW_TEXT_QUALITY</code>, <code>NO_TABLES_FOUND</code>, <code>NON_RESEARCH_DOCUMENT</code> + force override, NDJSON stream, <code>DELETE /api/cleanup</code></td></tr>
-    <tr><td><code>tests/test_security_regression.py</code></td><td>4</td><td>Prompt-injection downgrade verification, XSS escaping &amp; Responsible AI banners in UI, SSRF scheme/IP blocks, security fixture integrity</td></tr>
-    <tr><td><code>tests/test_formats.py</code></td><td>5</td><td>Docling HTML &amp; DOCX parity + Render Free <code>lite</code> booktabs parser across PDF (<code>28.4</code>/<code>41.8</code> verified), HTML, and DOCX</td></tr>
-    <tr><td><code>tests/test_benchmark_metrics.py</code></td><td>3</td><td>Hand-computed Macro-F1, Evidence Attribution Accuracy, False-Contradiction Rate, SHA-256 lock-hash tamper detection, end-to-end <code>--dry-run</code></td></tr>
+    <tr><td><code>tests/test_verifier.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>7</td><td>Exact cell provenance, markdown/footnote stripping, page-number auto-correction, hallucinated cell downgrade, absolute numeric mismatch override, <code>pp</code> vs. relative <code>%</code>, scientific notation repair &amp; verification.</td></tr><tr><td><code>tests/test_verifier_v2.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>40</td><td>Verifier v2.1 safeguards: leading-dot decimals (<code>.98785 &rarr; 0.98785</code> &amp; <code>90.6&plusmn;.2</code>), compound score+delta cells (<code>51.8 +1.5</code>) with prefix/std-dev/range/sci-notation guards, multi-cell ambiguity abstention, accounting negatives <code>(12.4) &rarr; -12.4</code>, <code>bps</code> vs. <code>%</code>/<code>pp</code> unit guards, directional sign checks, strict <code>OVERRIDDEN_FALSE_CONTRADICTION</code>, and <code>per_claim_table_ids</code> serialization.</td></tr><tr><td><code>tests/test_formats.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>14</td><td>LaTeXML <code>ltx_equation</code> stripping (synthetic + <code>dpo_2305_18290.html</code>), <code>is_quantitative_table()</code> sparse/macro rejection, Render <code>RENDER=true</code> precomputed canonical parity (<code>Table 2 [11, 2] = 41.8</code> &amp; <code>Table 4 = 92.7</code>), <code>_parse_cache</code> isolation from <code>backend_override="lite"</code>, and Docling vs. Lite multi-format parity.</td></tr><tr><td><code>tests/test_app.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>11</td><td><code>/api/health</code> secret non-leakage, unsupported format (415), corrupt/password PDF (400), path traversal, SSRF private-IP block &amp; arXiv/OpenReview auto-PDF resolution, <code>LOW_TEXT_QUALITY</code>, <code>NO_TABLES_FOUND</code>, overridable <code>NON_RESEARCH_DOCUMENT</code>, NDJSON streaming, and <code>DELETE /api/cleanup</code>.</td></tr><tr><td><code>tests/test_security_regression.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>4</td><td>Prompt-injection downgrade neutralization, UI XSS escaping, Responsible AI <i>Human Review Required</i> &amp; Strategy A banners, and SSRF scheme/loopback blocks.</td></tr><tr><td><code>tests/test_benchmark_metrics.py</code></td><td style='text-align:center;font-weight:700;white-space:nowrap;'>11</td><td>Hand-computed 4-class Macro-F1, row/col label mismatch rejection in <code>cells_match()</code>, <code>tabular_cell_attribution_accuracy</code> under 100%-abstention collapse, <code>LLM_MISSING_ITEM_E10</code> tracking, dynamic Config C <code>hallucinated_evidence</code>, pre- vs. post-verifier grounding rates, 4&times;4 confusion matrix, SHA-256 tamper detection, null human-timing state handling, stale error CSV overwrite, full <code>all_rows</code> taxonomy export, and 36-claim Stress Set bucket partition checks.</td></tr>
   </tbody>
 </table>
 
-<h2>4. Fair 3-Way Ablation Summary</h2>
-<table><thead><tr><th>Configuration</th><th>Evidence Attribution Acc ↑</th><th>Grounding Prec ↑</th><th>False-Contradiction ↓</th><th>Hallucinated Evid ↓</th><th>Abstention Prec ↑</th><th>Macro-F1 (95% CI) ↑</th></tr></thead><tbody><tr><td><b>A — Pure LLM (Raw Prose Text)</b></td><td>37.8%</td><td>41.2%</td><td>11.1% (2.7–22.2%)</td><td>46.0%</td><td>70.0%</td><td>36.7% (20.2–52.0%)</td></tr><tr><td><b>B — LLM + Docling Canonical Tables</b></td><td>59.5%</td><td>0.0%</td><td>2.8% (0.0–8.6%)</td><td>0.0%</td><td>62.9%</td><td>18.6% (15.1–22.0%)</td></tr><tr class='highlight-row'><td><b>C — VeriClaim Full (Retrieval + Cell & Python Verifier)</b></td><td>59.5%</td><td>0.0%</td><td>2.8% (0.0–8.6%)</td><td>0.0%</td><td>62.9%</td><td>18.6% (15.1–22.0%)</td></tr></tbody></table>
-
-<h2>5. Exact Reproducibility Commands</h2>
-<pre># 1. Run full 36-test automated regression suite
+<h2>7. Exact 100% Reproducibility Commands (Windows PowerShell)</h2>
+<pre># 1. Run full 87-test safeguard &amp; regression suite (87/87 passing)
 .\.venv\Scripts\python.exe -m pytest -v
 
-# 2. Fetch open-access papers &amp; generate DRAFT_UNVERIFIED candidates
-.\.venv\Scripts\python.exe -m benchmark.fetch_papers
-.\.venv\Scripts\python.exe -m benchmark.draft_annotations
+# 2. Cross-audit Ground Truth &amp; verify SHA-256 Holdout Lock (0 errors required)
+.\.venv\Scripts\python.exe -m benchmark.audit_ground_truth `
+  --ground-truth benchmark/data/ground_truth_holdout_locked.json `
+  --fixtures-dir benchmark/papers `
+  --output-dir artifacts/gt_audit `
+  --split-mode holdout
+.\.venv\Scripts\python.exe -m benchmark.audit_ground_truth `
+  --ground-truth benchmark/data/challenge_set_verifier_stress.json `
+  --fixtures-dir benchmark/papers `
+  --output-dir artifacts/gt_audit_stress `
+  --split-mode challenge_set
+.\.venv\Scripts\python.exe -m benchmark.validate_dataset `
+  --file benchmark/data/ground_truth_holdout_locked.json `
+  --require-verified `
+  --check-lock
 
-# 3. Human verification with stopwatch -&gt; HUMAN_VERIFIED
-.\.venv\Scripts\python.exe -m benchmark.annotate_cli --input benchmark/data/draft_annotations.json --annotator ANNOTATOR_ID
+# 3. Run live Fair 3-Way Ablation (Holdout N=113 + Stress N=36) &amp; Track 2 (gemini-3.1-flash-lite)
+.\.venv\Scripts\python.exe -m benchmark.run_benchmark `
+  --ground-truth benchmark/data/ground_truth_holdout_locked.json `
+  --fixtures-dir benchmark/papers `
+  --output-dir artifacts/stage4_evaluation `
+  --model gemini-3.1-flash-lite `
+  --no-cache
+.\.venv\Scripts\python.exe -m benchmark.run_benchmark `
+  --ground-truth benchmark/data/challenge_set_verifier_stress.json `
+  --fixtures-dir benchmark/papers `
+  --output-dir artifacts/stage4_stress `
+  --model gemini-3.1-flash-lite `
+  --no-cache
+.\.venv\Scripts\python.exe -m benchmark.track2_extraction_eval `
+  --ground-truth benchmark/data/ground_truth_holdout_locked.json `
+  --fixtures-dir benchmark/papers `
+  --out artifacts/stage4_evaluation/track2_extraction.json
 
-# 4. Create deterministic 50/50 Dev-Val &amp; SHA-256 Locked Holdout
-.\.venv\Scripts\python.exe -m benchmark.lock_split --input benchmark/data/draft_annotations.json --out-dir benchmark/data --seed 42
-
-# 5. Validate locked Holdout &amp; run Fair 3-Way Ablation ONCE (locked gemini-3.5-flash-lite, temp=0.0)
-.\.venv\Scripts\python.exe -m benchmark.validate_dataset --file benchmark/data/ground_truth_holdout_locked.json --require-verified --check-lock
-.\.venv\Scripts\python.exe -m benchmark.run_benchmark --ground-truth benchmark/data/ground_truth_holdout_locked.json --fixtures-dir benchmark/papers
-
-# 6. Classify E1-E10 errors, generate 4 plots &amp; rebuild all 3 Stage 4 PDFs (&lt; 20 MB combined)
+# 4. Classify E1-E10 errors, render 300-DPI plots, and compile Stage 4 PDFs (&lt; 20 MB)
 .\.venv\Scripts\python.exe -m benchmark.analyze_errors
-.\.venv\Scripts\python.exe -m benchmark.make_plots
-.\.venv\Scripts\python.exe deliverablesuild_deliverables.py --pdf
+.\.venv\Scripts\python.exe -m benchmark.make_plots `
+  --results artifacts/stage4_evaluation/ablation_results.json `
+  --stress-results artifacts/stage4_stress/ablation_results.json `
+  --out-dir artifacts/stage4_evaluation/plots
+.\.venv\Scripts\python.exe deliverables\build_deliverables.py --pdf --pytest-count 87
 .\.venv\Scripts\python.exe deliverables\check_summary_length.py</pre>
 
 </body></html>

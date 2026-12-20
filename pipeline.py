@@ -301,7 +301,13 @@ def verify_claims_llm_only(
 
     selected_tables, per_claim_table_ids = select_tables_for_batch(doc, claims)
     tables_context = _format_tables_for_verification(selected_tables)
-    claims_json = json.dumps([c.model_dump() for c in claims], indent=2, ensure_ascii=False)
+    enriched_claims = [
+        c.model_copy(
+            update={"candidate_table_ids": per_claim_table_ids.get(c.claim_id, c.candidate_table_ids)}
+        )
+        for c in claims
+    ]
+    claims_json = json.dumps([c.model_dump() for c in enriched_claims], indent=2, ensure_ascii=False)
 
     user_prompt = (
         f"<EXTRACTED_TABLES_GROUND_TRUTH>\n{tables_context}\n</EXTRACTED_TABLES_GROUND_TRUTH>\n\n"
@@ -431,7 +437,7 @@ def run_audit(
                 claim_id=f"C{idx + 1}",
                 claim_text=text,
                 section="Custom Input",
-                candidate_table_ids=[t.table_id for t in canonical.tables],
+                candidate_table_ids=[],
             )
             for idx, text in enumerate(cleaned)
         ]

@@ -1,4 +1,4 @@
-"""VeriClaim Stage 4 — Fair 3-Way Ablation & Disaggregation Benchmark Harness.
+"""VeriClaim Stage 4 — Fair 3-Way Ablation & Disaggregation Benchmark Harness (v2).
 
 Evaluates three configurations on the EXACT SAME:
   - Ground-truth claim set (eliminates claim-extraction variance)
@@ -6,14 +6,16 @@ Evaluates three configurations on the EXACT SAME:
   - Locked Gemini model ID (BENCHMARK_MODE=True, temperature=0.0, zero fallback)
   - Verdict contract & scoring metrics
 
-Configurations:
-  A_PURE_LLM        : Claim + raw prose text (markdown tables stripped) -> Gemini verdict
-  B_LLM_DOCLING     : Claim + Docling canonical tables + retrieval -> Gemini verdict (NO verifier.py)
-  C_VERICLAIM_FULL  : Claim + Docling canonical tables + retrieval -> Gemini + verifier.py (cell & numeric checks)
-
-Usage:
-  python -m benchmark.run_benchmark --ground-truth benchmark/data/ground_truth_holdout_locked.json \
-      --fixtures-dir benchmark/papers --output-dir artifacts/stage4_evaluation
+Key v2 guarantees:
+  1. Clean retrieval (`candidate_table_ids=[]`): `retrieval.py` governs per-claim top-k selection
+     and `select_tables_for_batch()` outputs are hashed into the B/C cache key.
+  2. Explicit E10 tracking (`LLM_MISSING_ITEM_E10`) instead of masking omitted items.
+  3. Dynamic `hallucinated_evidence` on Config C from `audited.evidence_refs` verification flags.
+  4. Row/col label alignment in `cells_match()`, `tabular_cell_attribution_accuracy`, separated
+     pre-verifier `evidence_citation_match_rate` vs post-verifier `verified_cell_acceptance_rate`,
+     4x4 `confusion_matrix`, and `per_class_metrics`.
+  5. Versioned cache (`v2_clean_retrieval`), `--no-cache`, and honest `AWAITING_HUMAN_STOPWATCH`
+     handling when `human_audit_time_sec` is not yet measured.
 """
 
 from __future__ import annotations
@@ -43,16 +45,17 @@ from pipeline import (  # noqa: E402
     _call_structured_llm,
     verify_claims_llm_only,
 )
+from retrieval import select_tables_for_batch  # noqa: E402
 from schemas import (  # noqa: E402
     CanonicalDocument,
     ExtractedClaimItem,
     LLMClaimVerificationItem,
-    LLMEvidenceRef,
     LLMVerificationOutput,
 )
 from verifier import finalize_claim_audit, normalize_table_id, normalize_text  # noqa: E402
 
 VERDICTS = ["SUPPORTED", "CONTRADICTED", "WEAKLY_SUPPORTED", "INSUFFICIENT_EVIDENCE"]
+CACHE_SCHEMA_VERSION = "v2_clean_retrieval"
 
 # Approximate Gemini Flash-Lite pricing (USD per 1M tokens) for secondary operational reporting
 EST_INPUT_USD_PER_1M = 0.075
@@ -65,6 +68,12 @@ If you cite evidence, include table_id, page_no, row_label, col_label, and cell_
 Return one verification item per claim_id."""
 
 _MD_TABLE_LINE_RE = re.compile(r"^\s*\|.*\|\s*$", re.MULTILINE)
+_ACCOUNTING_NEG_RE = re.compile(
+    r"^\(\s*[$€£¥]?\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:%|bps|pp)?\s*\)$",
+    re.IGNORECASE,
+)
+_CURRENCY_RE = re.compile(r"[$€£¥]")
+_UNIT_SUFFIX_RE = re.compile(r"(?:%|\bbps\b|\bpp\b)\s*$", re.IGNORECASE)
 
 
 def strip_markdown_tables(text: str) -> str:
@@ -72,7 +81,6 @@ def strip_markdown_tables(text: str) -> str:
     lines = []
     for ln in text.splitlines():
         if _MD_TABLE_LINE_RE.match(ln):
-            # Flatten pipe delimiters into plain space-separated text (simulating raw PDF text extraction)
             cells = [c.strip() for c in ln.strip().strip("|").split("|")]
             if all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in cells if c):
                 continue
@@ -87,35 +95,68 @@ def strip_markdown_tables(text: str) -> str:
 # =============================================================================
 
 
+def _norm_cell_val(val: str) -> str:
+    s = normalize_text(val or "")
+    s = re.sub(r"[*†‡]+$", "", s).replace(",", "").strip()
+    m_neg = _ACCOUNTING_NEG_RE.match(s)
+    if m_neg:
+        inner = _CURRENCY_RE.sub("", m_neg.group(1)).replace(" ", "").strip()
+        return f"-{inner}" if inner else s
+    s = _CURRENCY_RE.sub("", s).strip()
+    s = _UNIT_SUFFIX_RE.sub("", s).strip()
+    return s
+
+
+def _label_tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]{2,}", (text or "").lower())}
+
+
 def cells_match(predicted_cells: List[Dict[str, Any]], expected_cells: List[Dict[str, Any]]) -> bool:
-    """Return True if at least one predicted cell matches an expected (table_id, cell_value) pair."""
+    """Return True if predicted evidence matches an expected (table_id, cell_value) AND
+    satisfies row/col label alignment when expected labels are specified.
+    """
     if not expected_cells:
         return len(predicted_cells) == 0
     if not predicted_cells:
         return False
-    exp_pairs = {
-        (normalize_table_id(c["table_id"]), normalize_text(c["cell_value"]).replace("%", "").strip())
-        for c in expected_cells
-    }
-    pred_pairs = {
-        (normalize_table_id(c.get("table_id", "")), normalize_text(c.get("cell_value", "")).replace("%", "").strip())
-        for c in predicted_cells
-    }
-    return len(exp_pairs & pred_pairs) > 0
+
+    for ec in expected_cells:
+        exp_tid = normalize_table_id(ec.get("table_id", ""))
+        exp_val = _norm_cell_val(ec.get("cell_value", ""))
+        exp_row_toks = _label_tokens(ec.get("row_label", ""))
+        exp_col_toks = _label_tokens(ec.get("col_label", ""))
+
+        for pc in predicted_cells:
+            pred_tid = normalize_table_id(pc.get("table_id", ""))
+            pred_val = _norm_cell_val(pc.get("cell_value", ""))
+            if pred_tid != exp_tid or pred_val != exp_val:
+                continue
+
+            # If expected cell specifies row/col labels and predicted cell has them, verify overlap
+            pred_row_toks = _label_tokens(pc.get("row_label", ""))
+            pred_col_toks = _label_tokens(pc.get("col_label", ""))
+            row_ok = (not exp_row_toks) or (not pred_row_toks) or bool(exp_row_toks & pred_row_toks)
+            col_ok = (not exp_col_toks) or (not pred_col_toks) or bool(exp_col_toks & pred_col_toks)
+            if row_ok and col_ok:
+                return True
+    return False
 
 
 def _macro_f1(records: List[Dict[str, Any]]) -> float:
     if not records:
         return 0.0
+    present_classes = [v for v in VERDICTS if any(r["expected_verdict"] == v for r in records)]
+    if not present_classes:
+        return 0.0
     f1s: List[float] = []
-    for v in VERDICTS:
+    for v in present_classes:
         tp = sum(1 for r in records if r["expected_verdict"] == v and r["predicted_verdict"] == v)
         fp = sum(1 for r in records if r["expected_verdict"] != v and r["predicted_verdict"] == v)
         fn = sum(1 for r in records if r["expected_verdict"] == v and r["predicted_verdict"] != v)
         prec = tp / (tp + fp) if (tp + fp) else 0.0
         rec = tp / (tp + fn) if (tp + fn) else 0.0
         f1s.append((2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0)
-    return sum(f1s) / len(VERDICTS)
+    return sum(f1s) / len(present_classes)
 
 
 def _false_contradiction_rate(records: List[Dict[str, Any]]) -> float:
@@ -148,32 +189,79 @@ def compute_metrics(records: List[Dict[str, Any]]) -> Dict[str, Any]:
         return {"count": 0}
 
     acc = sum(1 for r in records if r["expected_verdict"] == r["predicted_verdict"]) / total
+
+    # Confusion Matrix (4x4 over VERDICTS) & Per-Class Metrics
+    confusion_matrix: Dict[str, Dict[str, int]] = {
+        exp_v: {
+            pred_v: sum(
+                1 for r in records if r["expected_verdict"] == exp_v and r["predicted_verdict"] == pred_v
+            )
+            for pred_v in VERDICTS
+        }
+        for exp_v in VERDICTS
+    }
+    per_class_metrics: Dict[str, Dict[str, Any]] = {}
+    for v in VERDICTS:
+        tp = confusion_matrix[v][v]
+        fp = sum(confusion_matrix[ev][v] for ev in VERDICTS if ev != v)
+        fn = sum(confusion_matrix[v][pv] for pv in VERDICTS if pv != v)
+        support = tp + fn
+        prec = tp / (tp + fp) if (tp + fp) else 0.0
+        rec = tp / (tp + fn) if (tp + fn) else 0.0
+        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
+        per_class_metrics[v] = {
+            "precision": round(prec, 4),
+            "recall": round(rec, 4),
+            "f1": round(f1, 4),
+            "support": support,
+        }
+
+    present_verdict_classes = [v for v in VERDICTS if per_class_metrics[v]["support"] > 0]
     macro_f1 = _macro_f1(records)
     f1_lo, f1_hi = bootstrap_ci(records, _macro_f1)
+    macro_f1_all_4 = sum(per_class_metrics[v]["f1"] for v in VERDICTS) / len(VERDICTS)
 
-    # Signature Metric 1: Evidence Attribution Accuracy (right verdict AND right evidence)
+    # Overall Evidence Attribution Accuracy (right verdict AND right evidence / clean abstention)
     ev_attr_acc = (
-        sum(
-            1
-            for r in records
-            if r["expected_verdict"] == r["predicted_verdict"] and r["cell_match"]
-        )
+        sum(1 for r in records if r["expected_verdict"] == r["predicted_verdict"] and r["cell_match"])
         / total
     )
 
-    # Signature Metric 2: False-Contradiction Rate (Author Protection)
+    # Tabular-Only Cell Attribution Accuracy (excludes empty-evidence INSUFFICIENT_EVIDENCE claims)
+    tabular_gt = [
+        r for r in records
+        if r.get("has_expected_cells", r.get("expected_verdict") != "INSUFFICIENT_EVIDENCE")
+    ]
+    tab_attr_acc = (
+        sum(1 for r in tabular_gt if r["expected_verdict"] == r["predicted_verdict"] and r["cell_match"])
+        / len(tabular_gt)
+        if tabular_gt
+        else 0.0
+    )
+
+    # Signature Metric: False-Contradiction Rate (Author Protection)
     fcr = _false_contradiction_rate(records)
     fcr_lo, fcr_hi = bootstrap_ci(records, _false_contradiction_rate)
 
-    # Evidence Grounding Precision (on non-abstention predictions)
+    # Evidence Grounding & Separated Pre-/Post-Verifier Cell Rates (on non-abstention predictions)
     cited_runs = [r for r in records if r["predicted_verdict"] != "INSUFFICIENT_EVIDENCE"]
     grounding_prec = (
         sum(1 for r in cited_runs if r["cell_match"]) / len(cited_runs)
         if cited_runs
         else 0.0
     )
+    evidence_citation_match_rate = (
+        sum(1 for r in cited_runs if r.get("raw_cell_match", r.get("cell_match", False))) / len(cited_runs)
+        if cited_runs
+        else 0.0
+    )
+    verified_cell_acceptance_rate = (
+        sum(1 for r in cited_runs if r.get("cell_match", False)) / len(cited_runs)
+        if cited_runs
+        else 0.0
+    )
 
-    # Numeric Mismatch Detection Rate (recall on CONTRADICTED claims)
+    # Contradiction Recall (Numeric Mismatch Detection Rate)
     con_gt = [r for r in records if r["expected_verdict"] == "CONTRADICTED"]
     numeric_det_rate = (
         sum(1 for r in con_gt if r["predicted_verdict"] == "CONTRADICTED") / len(con_gt)
@@ -189,10 +277,12 @@ def compute_metrics(records: List[Dict[str, Any]]) -> Dict[str, Any]:
         else 0.0
     )
 
-    # Hallucinated Evidence Acceptance Rate
+    # Hallucinated Evidence Acceptance Rate (computed dynamically for ALL configs including C)
     halluc_rate = sum(1 for r in records if r.get("hallucinated_evidence")) / total
+    missing_items = sum(1 for r in records if r.get("validation_status") == "LLM_MISSING_ITEM_E10")
 
     mean_latency = sum(r["latency_sec"] for r in records) / total
+    mean_verifier_latency = sum(r.get("verifier_latency_sec", 0.0) for r in records) / total
     total_in = sum(r["input_tokens"] for r in records)
     total_out = sum(r["output_tokens"] for r in records)
     num_docs = max(1, len({r["document_id"] for r in records}))
@@ -203,19 +293,29 @@ def compute_metrics(records: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     return {
         "count": total,
+        "tabular_claims_count": len(tabular_gt),
         "accuracy": round(acc, 4),
         "macro_f1": round(macro_f1, 4),
         "macro_f1_ci95": [f1_lo, f1_hi],
+        "macro_f1_all_4_classes": round(macro_f1_all_4, 4),
+        "present_verdict_classes": present_verdict_classes,
         "evidence_attribution_accuracy": round(ev_attr_acc, 4),
+        "tabular_cell_attribution_accuracy": round(tab_attr_acc, 4),
         "evidence_grounding_precision": round(grounding_prec, 4),
+        "evidence_citation_match_rate": round(evidence_citation_match_rate, 4),
+        "verified_cell_acceptance_rate": round(verified_cell_acceptance_rate, 4),
         "false_contradiction_rate": round(fcr, 4),
         "false_contradiction_rate_ci95": [fcr_lo, fcr_hi],
         "numeric_mismatch_detection_rate": round(numeric_det_rate, 4),
         "abstention_precision": round(abstention_prec, 4),
         "hallucinated_evidence_rate": round(halluc_rate, 4),
+        "missing_llm_items_e10": missing_items,
         "mean_latency_sec": round(mean_latency, 3),
+        "mean_verifier_latency_sec": round(mean_verifier_latency, 4),
         "mean_total_tokens": round((total_in + total_out) / total, 1),
         "estimated_cost_usd_per_paper": round(est_cost_per_paper, 5),
+        "confusion_matrix": confusion_matrix,
+        "per_class_metrics": per_class_metrics,
     }
 
 
@@ -227,37 +327,41 @@ def group_metrics(records: List[Dict[str, Any]], key: str) -> Dict[str, Dict[str
 
 
 # =============================================================================
-# 2. PER-DOCUMENT BATCHED RUNNERS (A, B, C) WITH CACHING & DRY-RUN
+# 2. PER-DOCUMENT BATCHED RUNNERS (A, B, C) WITH VERSIONED CACHE
 # =============================================================================
 
 
-def _mock_batch_verifications(
-    doc: BenchmarkDocument,
-    config_name: str,
-) -> Dict[str, Dict[str, Any]]:
-    """Deterministic mock outputs for --dry-run CI testing (never used for real benchmark reporting)."""
+def _mock_batch_verifications(doc: BenchmarkDocument, config_name: str) -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
     for c in doc.claims:
         if config_name == "A_PURE_LLM":
-            pred = "SUPPORTED" if c.expected_verdict != "INSUFFICIENT_EVIDENCE" else "SUPPORTED"
-            refs = []
+            pred = "SUPPORTED"
+            raw_refs: List[Dict[str, Any]] = []
+            refs: List[Dict[str, Any]] = []
             halluc = c.expected_verdict == "INSUFFICIENT_EVIDENCE"
-        elif config_name == "B_LLM_DOCLING":
-            pred = c.expected_verdict
-            refs = [ec.model_dump() for ec in c.expected_cells]
-            halluc = False
+            ver_dt = 0.0
+            vstatus = "LLM_RAW"
         else:
             pred = c.expected_verdict
-            refs = [ec.model_dump() for ec in c.expected_cells]
+            raw_refs = [ec.model_dump() for ec in c.expected_cells]
+            refs = list(raw_refs)
             halluc = False
+            ver_dt = 0.001 if config_name == "C_VERICLAIM_FULL" else 0.0
+            vstatus = (
+                "LLM_RAW"
+                if config_name == "B_LLM_DOCLING"
+                else ("VERIFIED" if refs else "NO_EVIDENCE_CLAIMED")
+            )
         out[c.claim_id] = {
             "predicted_verdict": pred,
+            "raw_cited_cells": raw_refs,
             "cited_cells": refs,
             "hallucinated_evidence": halluc,
-            "validation_status": "VERIFIED" if refs else "NO_EVIDENCE_CLAIMED",
+            "validation_status": vstatus,
             "input_tokens": 1200,
             "output_tokens": 180,
             "latency_sec": 0.05,
+            "verifier_latency_sec": ver_dt,
         }
     return out
 
@@ -266,20 +370,21 @@ def run_doc_config_a(
     canonical: CanonicalDocument,
     doc: BenchmarkDocument,
     model_id: str,
-    cache: DiskLLMCache,
+    cache: Optional[DiskLLMCache],
     limiter: RateLimiter,
 ) -> Dict[str, Dict[str, Any]]:
-    """Config A: Pure LLM over raw prose text (tables flattened), zero programmatic validation."""
+    """Config A: Pure LLM over flattened prose text (tables stripped of structure), no verifier."""
     raw_text = strip_markdown_tables(canonical.narrative_text)[:32000]
     claims_payload = [{"claim_id": c.claim_id, "claim_text": c.claim_text} for c in doc.claims]
     user_prompt = (
         f"<RAW_DOCUMENT_TEXT>\n{raw_text}\n</RAW_DOCUMENT_TEXT>\n\n"
         f"<CLAIMS_TO_AUDIT>\n{json.dumps(claims_payload, indent=2, ensure_ascii=False)}\n</CLAIMS_TO_AUDIT>"
     )
-    key = make_cache_key("A_PURE_LLM", model_id, PURE_LLM_SYSTEM_PROMPT, user_prompt)
-    cached = cache.get(key)
-    if cached is not None:
-        return cached
+    key = make_cache_key(f"A_PURE_LLM_{CACHE_SCHEMA_VERSION}", model_id, PURE_LLM_SYSTEM_PROMPT, user_prompt)
+    if cache is not None:
+        cached = cache.get(key)
+        if cached is not None:
+            return cached
 
     limiter.wait()
     t0 = time.time()
@@ -302,15 +407,17 @@ def run_doc_config_a(
         if v is None:
             results[c.claim_id] = {
                 "predicted_verdict": "INSUFFICIENT_EVIDENCE",
+                "raw_cited_cells": [],
                 "cited_cells": [],
                 "hallucinated_evidence": False,
-                "validation_status": "NO_EVIDENCE_CLAIMED",
+                "validation_status": "LLM_MISSING_ITEM_E10",
                 "input_tokens": in_t // n,
                 "output_tokens": out_t // n,
                 "latency_sec": round(elapsed / n, 3),
+                "verifier_latency_sec": 0.0,
             }
             continue
-        # Check whether Config A cited a cell that doesn't exist in parsed tables
+
         audited_probe = finalize_claim_audit(
             doc=canonical,
             claim_id=c.claim_id,
@@ -325,17 +432,21 @@ def run_doc_config_a(
         halluc = (v.verdict != "INSUFFICIENT_EVIDENCE") and (
             audited_probe.validation_status == "DOWNGRADED_UNVERIFIED_EVIDENCE"
         )
+        raw_refs = [r.model_dump() for r in v.evidence_refs]
         results[c.claim_id] = {
             "predicted_verdict": v.verdict,
-            "cited_cells": [r.model_dump() for r in v.evidence_refs],
+            "raw_cited_cells": raw_refs,
+            "cited_cells": raw_refs,
             "hallucinated_evidence": halluc,
             "validation_status": "LLM_RAW",
             "input_tokens": in_t // n,
             "output_tokens": out_t // n,
             "latency_sec": round(elapsed / n, 3),
+            "verifier_latency_sec": 0.0,
         }
 
-    cache.put(key, results)
+    if cache is not None:
+        cache.put(key, results)
     return results
 
 
@@ -343,28 +454,41 @@ def run_doc_configs_b_and_c(
     canonical: CanonicalDocument,
     doc: BenchmarkDocument,
     model_id: str,
-    cache: DiskLLMCache,
+    cache: Optional[DiskLLMCache],
     limiter: RateLimiter,
 ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[str, Any]]]:
     """Run Stage 2 LLM ONCE per document on identical canonical tables, then score:
       - Config B: raw LLM verdict BEFORE verifier.py
-      - Config C: full VeriClaim verdict AFTER verifier.py (cell + ambiguity + Python numeric checks)
-    This guarantees zero LLM variance between B and C and halves API usage.
+      - Config C: full VeriClaim verdict AFTER verifier.py
     """
+    # FIX 1: Keep candidate_table_ids=[] so retrieval.py ranks tables cleanly without all-table noise
     extracted = [
         ExtractedClaimItem(
             claim_id=c.claim_id,
             claim_text=c.claim_text,
             section=c.section,
-            candidate_table_ids=[t.table_id for t in canonical.tables],
+            candidate_table_ids=[],
         )
         for c in doc.claims
     ]
-    claims_sig = json.dumps([c.model_dump() for c in extracted], sort_keys=True)
-    tables_sig = "\n".join(f"{t.table_id}:{t.markdown}" for t in canonical.tables)
-    key = make_cache_key("BC_STAGE2", model_id, CLAIM_VERIFICATION_SYSTEM_PROMPT, claims_sig + tables_sig)
-    cached = cache.get(key)
+    # Run retrieval BEFORE cache-key construction so retrieval.py changes invalidate stale B/C caches
+    selected_tables, per_claim_table_ids = select_tables_for_batch(canonical, extracted)
+    claims_sig = json.dumps(
+        {
+            "claims": [c.model_dump() for c in extracted],
+            "per_claim_table_ids": per_claim_table_ids,
+        },
+        sort_keys=True,
+    )
+    tables_sig = "\n".join(f"{t.table_id}:{t.markdown}" for t in selected_tables)
+    key = make_cache_key(
+        f"BC_STAGE2_{CACHE_SCHEMA_VERSION}",
+        model_id,
+        CLAIM_VERIFICATION_SYSTEM_PROMPT,
+        claims_sig + tables_sig,
+    )
 
+    cached = cache.get(key) if cache is not None else None
     if cached is not None:
         by_id = {cid: LLMClaimVerificationItem.model_validate(v) for cid, v in cached["verifications"].items()}
         per_claim_tids = cached["retrieved_table_ids"]
@@ -383,16 +507,17 @@ def run_doc_configs_b_and_c(
             benchmark_mode=True,
         )
         elapsed = round(time.time() - t0, 3)
-        cache.put(
-            key,
-            {
-                "verifications": {cid: v.model_dump() for cid, v in by_id.items()},
-                "retrieved_table_ids": per_claim_tids,
-                "input_tokens": in_t,
-                "output_tokens": out_t,
-                "latency_sec": elapsed,
-            },
-        )
+        if cache is not None:
+            cache.put(
+                key,
+                {
+                    "verifications": {cid: v.model_dump() for cid, v in by_id.items()},
+                    "retrieved_table_ids": per_claim_tids,
+                    "input_tokens": in_t,
+                    "output_tokens": out_t,
+                    "latency_sec": elapsed,
+                },
+            )
 
     n = max(1, len(doc.claims))
     res_b: Dict[str, Dict[str, Any]] = {}
@@ -402,14 +527,18 @@ def run_doc_configs_b_and_c(
         v = by_id.get(c.claim_id)
         ret_ids = per_claim_tids.get(c.claim_id, [])
         if v is None:
+            # FIX 2: Explicitly flag missing LLM outputs as E10 instead of silently disguising as NO_EVIDENCE_CLAIMED
             empty = {
                 "predicted_verdict": "INSUFFICIENT_EVIDENCE",
+                "raw_cited_cells": [],
                 "cited_cells": [],
                 "hallucinated_evidence": False,
-                "validation_status": "NO_EVIDENCE_CLAIMED",
+                "validation_status": "LLM_MISSING_ITEM_E10",
+                "retrieved_table_ids": ret_ids,
                 "input_tokens": in_t // n,
                 "output_tokens": out_t // n,
                 "latency_sec": round(elapsed / n, 3),
+                "verifier_latency_sec": 0.0,
             }
             res_b[c.claim_id] = dict(empty)
             res_c[c.claim_id] = dict(empty)
@@ -430,29 +559,39 @@ def run_doc_configs_b_and_c(
         )
         ver_dt = time.time() - t_ver
 
+        raw_refs = [r.model_dump() for r in v.evidence_refs]
         halluc_b = (v.verdict != "INSUFFICIENT_EVIDENCE") and (
             audited.validation_status == "DOWNGRADED_UNVERIFIED_EVIDENCE"
         )
         res_b[c.claim_id] = {
             "predicted_verdict": v.verdict,
-            "cited_cells": [r.model_dump() for r in v.evidence_refs],
+            "raw_cited_cells": raw_refs,
+            "cited_cells": raw_refs,
             "hallucinated_evidence": halluc_b,
             "validation_status": "LLM_RAW",
+            "retrieved_table_ids": ret_ids,
             "input_tokens": in_t // n,
             "output_tokens": out_t // n,
             "latency_sec": round(elapsed / n, 3),
+            "verifier_latency_sec": 0.0,
         }
 
         verified_cells = [r.model_dump() for r in audited.evidence_refs if r.verified_in_document]
+        # FIX 3: Compute hallucinated_evidence dynamically instead of hardcoding False
+        halluc_c = (audited.verdict != "INSUFFICIENT_EVIDENCE") and (
+            len(verified_cells) == 0 or any(not r.verified_in_document for r in audited.evidence_refs)
+        )
         res_c[c.claim_id] = {
             "predicted_verdict": audited.verdict,
+            "raw_cited_cells": raw_refs,
             "cited_cells": verified_cells,
-            "hallucinated_evidence": False,  # Programmatic verifier rejects unverified cells
+            "hallucinated_evidence": halluc_c,
             "validation_status": audited.validation_status,
             "retrieved_table_ids": ret_ids,
             "input_tokens": in_t // n,
             "output_tokens": out_t // n,
             "latency_sec": round((elapsed / n) + ver_dt, 3),
+            "verifier_latency_sec": round(ver_dt, 4),
         }
 
     return res_b, res_c
@@ -471,6 +610,7 @@ def run_benchmark(
     dry_run: bool = False,
     allow_unverified: bool = False,
     model_override: Optional[str] = None,
+    no_cache: bool = False,
 ) -> Dict[str, Any]:
     raw_gt = json.loads(ground_truth_path.read_text(encoding="utf-8"))
     ds = BenchmarkDataset.model_validate(raw_gt)
@@ -487,7 +627,11 @@ def run_benchmark(
 
     model_id = model_override or ds.locked_model_target or LOCKED_MODEL_ID
     output_dir.mkdir(parents=True, exist_ok=True)
-    cache = DiskLLMCache(ROOT / "benchmark" / "cache" / f"{ds.split}_{model_id}.jsonl")
+    cache = (
+        None
+        if no_cache
+        else DiskLLMCache(ROOT / "benchmark" / "cache" / f"{ds.split}_{model_id}_{CACHE_SCHEMA_VERSION}.jsonl")
+    )
     limiter = RateLimiter(requests_per_minute=rpm)
 
     all_results: Dict[str, List[Dict[str, Any]]] = {
@@ -535,7 +679,10 @@ def run_benchmark(
 
             for cfg_name, per_claim in cfg_outputs.items():
                 out = per_claim[claim.claim_id]
-                matched = cells_match(out["cited_cells"], exp_cells)
+                raw_cited = out.get("raw_cited_cells", out["cited_cells"])
+                cited = out["cited_cells"]
+                raw_matched = cells_match(raw_cited, exp_cells)
+                matched = cells_match(cited, exp_cells)
                 rec = {
                     "config": cfg_name,
                     "document_id": doc.document_id,
@@ -548,12 +695,18 @@ def run_benchmark(
                     "error_trap_type": claim.error_trap_type,
                     "expected_verdict": claim.expected_verdict,
                     "predicted_verdict": out["predicted_verdict"],
+                    "has_expected_cells": len(exp_cells) > 0,
+                    "raw_cited_cells": raw_cited,
+                    "cited_cells": cited,
+                    "raw_cell_match": raw_matched,
                     "cell_match": matched,
                     "hallucinated_evidence": out.get("hallucinated_evidence", False),
                     "validation_status": out.get("validation_status", ""),
+                    "retrieved_table_ids": out.get("retrieved_table_ids", []),
                     "input_tokens": out.get("input_tokens", 0),
                     "output_tokens": out.get("output_tokens", 0),
                     "latency_sec": out.get("latency_sec", 0.0),
+                    "verifier_latency_sec": out.get("verifier_latency_sec", 0.0),
                 }
                 all_results[cfg_name].append(rec)
 
@@ -572,7 +725,11 @@ def run_benchmark(
                             "predicted": rec["predicted_verdict"],
                             "cell_match": matched,
                             "validation_status": rec["validation_status"],
-                            "error_code_E1_to_E10": "TODO_CLASSIFY",
+                            "error_code_E1_to_E10": (
+                                "E10_SCHEMA_OR_LLM"
+                                if rec["validation_status"] == "LLM_MISSING_ITEM_E10"
+                                else "TODO_CLASSIFY"
+                            ),
                             "root_cause": "",
                         }
                     )
@@ -588,13 +745,36 @@ def run_benchmark(
             "by_layout": group_metrics(recs, "layout_complexity"),
         }
 
-    human_timing_summary: Dict[str, Any] = {"timed_claims": len(human_times)}
+    # Sanity alert if Config B and C collapse into near-total abstention
+    c_recs = all_results["C_VERICLAIM_FULL"]
+    if c_recs:
+        c_ins_rate = sum(1 for r in c_recs if r["predicted_verdict"] == "INSUFFICIENT_EVIDENCE") / len(c_recs)
+        if c_ins_rate > 0.70:
+            print(
+                f"\n[SANITY WARNING] Config C predicted INSUFFICIENT_EVIDENCE on {c_ins_rate*100:.1f}% of claims! "
+                "Run `python -m benchmark.audit_ground_truth` to check for junk tables or non-tabular GT claims.",
+                flush=True,
+            )
+
     if human_times:
         s_times = sorted(human_times)
-        mid = len(s_times) // 2
-        median_t = s_times[mid] if len(s_times) % 2 else (s_times[mid - 1] + s_times[mid]) / 2
-        human_timing_summary["median_sec_per_claim"] = round(median_t, 2)
-        human_timing_summary["mean_sec_per_claim"] = round(sum(s_times) / len(s_times), 2)
+        n_t = len(s_times)
+        mid = n_t // 2
+        median_t = s_times[mid] if n_t % 2 else (s_times[mid - 1] + s_times[mid]) / 2
+        p25 = s_times[max(0, int(0.25 * (n_t - 1)))]
+        p75 = s_times[min(n_t - 1, int(0.75 * (n_t - 1)))]
+        human_timing_summary: Dict[str, Any] = {
+            "timed_claims": n_t,
+            "status": "MEASURED",
+            "median_sec_per_claim": round(median_t, 2),
+            "iqr_sec_per_claim": [round(p25, 2), round(p75, 2)],
+            "mean_sec_per_claim": round(sum(s_times) / n_t, 2),
+        }
+    else:
+        human_timing_summary = {
+            "timed_claims": 0,
+            "status": "AWAITING_HUMAN_STOPWATCH",
+        }
 
     payload = {
         "benchmark_version": ds.benchmark_version,
@@ -610,10 +790,24 @@ def run_benchmark(
     ablation_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     error_csv_path = output_dir / "error_analysis_log.csv"
-    if error_rows:
-        with error_csv_path.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(error_rows[0].keys()))
-            writer.writeheader()
+    error_fieldnames = [
+        "document_id",
+        "claim_id",
+        "slice",
+        "sub_slice",
+        "domain",
+        "format",
+        "expected",
+        "predicted",
+        "cell_match",
+        "validation_status",
+        "error_code_E1_to_E10",
+        "root_cause",
+    ]
+    with error_csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=error_fieldnames)
+        writer.writeheader()
+        if error_rows:
             writer.writerows(error_rows)
 
     print(f"Saved ablation summary -> {ablation_path}")
@@ -622,14 +816,15 @@ def run_benchmark(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run VeriClaim Stage 4 Fair 3-Way Ablation")
+    parser = argparse.ArgumentParser(description="Run VeriClaim Stage 4 Fair 3-Way Ablation (v2)")
     parser.add_argument("--ground-truth", required=True, help="Path to ground_truth JSON")
     parser.add_argument("--fixtures-dir", default="benchmark/papers", help="Directory containing papers")
     parser.add_argument("--output-dir", default="artifacts/stage4_evaluation", help="Output directory")
     parser.add_argument("--rpm", type=float, default=4.0, help="Max LLM requests per minute")
-    parser.add_argument("--model", default=None, help="Override single locked model ID for all 3 configs (e.g. gemini-3.1-flash-lite)")
+    parser.add_argument("--model", default=None, help="Override single locked model ID for all 3 configs")
     parser.add_argument("--dry-run", action="store_true", help="Mock LLM calls for harness verification")
     parser.add_argument("--allow-unverified", action="store_true", help="Allow DRAFT_UNVERIFIED on dev_val only")
+    parser.add_argument("--no-cache", action="store_true", help="Bypass disk LLM cache for fresh runs")
     args = parser.parse_args()
 
     run_benchmark(
@@ -640,6 +835,7 @@ def main() -> None:
         dry_run=args.dry_run,
         allow_unverified=args.allow_unverified,
         model_override=args.model,
+        no_cache=args.no_cache,
     )
 
 

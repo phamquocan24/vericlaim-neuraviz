@@ -1,0 +1,2 @@
+severity,code,document_id,claim_id,message,suggestion
+WARN,EQUATION_OR_JUNK_TABLES_DETECTED,arxiv_2311_10723,*,"2/3 parsed tables in docfinqa_2311_10723.docx look like non-data/equation wrapper tables (e.g. ['Table 1', 'Table 2']).",Add HTML5 ltx_equation table filtering in parser.py and clear benchmark/cache/.

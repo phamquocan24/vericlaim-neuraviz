@@ -17,15 +17,13 @@ GEMINI_KEY_FILE = BASE_DIR / "gemini_key.txt"
 GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 # Stage 4 locked model & deterministic decoding parameters
-LOCKED_MODEL_ID = "gemini-3.5-flash-lite"
+LOCKED_MODEL_ID = "gemini-3.1-flash-lite"
 LLM_TEMPERATURE = 0.0
 
 DEFAULT_GEMINI_MODEL = LOCKED_MODEL_ID
 DEFAULT_GEMINI_FALLBACK_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite-preview",
 ]
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 

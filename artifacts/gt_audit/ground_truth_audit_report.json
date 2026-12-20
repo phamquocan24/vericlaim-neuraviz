@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "ground_truth_file": "benchmark\\data\\ground_truth_holdout_locked.json",
+    "split": "holdout_locked",
+    "split_mode": "holdout",
+    "total_documents": 11,
+    "total_claims": 113,
+    "verdict_distribution": {
+      "INSUFFICIENT_EVIDENCE": 17,
+      "SUPPORTED": 63,
+      "WEAKLY_SUPPORTED": 11,
+      "CONTRADICTED": 22
+    },
+    "domain_distribution": {
+      "AI_ML": 40,
+      "Biomedical": 40,
+      "Finance_Economics": 33
+    },
+    "format_distribution": {
+      "docx": 31,
+      "html": 31,
+      "pdf": 51
+    },
+    "slice_distribution": {
+      "natural_wild": 81,
+      "audit_stress": 32
+    },
+    "error_count": 0,
+    "warning_count": 1
+  },
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "EQUATION_OR_JUNK_TABLES_DETECTED",
+      "document_id": "arxiv_2305_18290",
+      "claim_id": "*",
+      "message": "4/6 parsed tables in dpo_2305_18290.html look like non-data/equation wrapper tables (e.g. ['Table 3', 'Table 4', 'Table 5', 'Table 6']).",
+      "suggestion": "Add HTML5 ltx_equation table filtering in parser.py and clear benchmark/cache/."
+    }
+  ]
+}

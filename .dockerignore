@@ -21,8 +21,5 @@ artifacts/
 sample test/
 deliverables/
 tests/
-docs/
 extension/
 *.log
-*.pdf.json
-*.pdf.md

@@ -1,0 +1,6 @@
+document_id,claim_id,slice,sub_slice,domain,format,expected,predicted,cell_match,validation_status,error_code_E1_to_E10,root_cause
+arxiv_2402_03300,STRESS_UNIT_02,challenge_set,2B_arithmetic_unit_trap,AI_ML,docx,CONTRADICTED,SUPPORTED,True,VERIFIED,E7_FALSE_SUPPORT,Predicted SUPPORTED on CONTRADICTED claim (status=VERIFIED); subtle scope/metric qualifier missed.
+arxiv_2402_10373,STRESS_AMBIG_04,challenge_set,2E_duplicate_cell_ambiguity,Biomedical,html,INSUFFICIENT_EVIDENCE,SUPPORTED,False,VERIFIED,E7_FALSE_SUPPORT,Predicted SUPPORTED on INSUFFICIENT_EVIDENCE claim (status=VERIFIED); subtle scope/metric qualifier missed.
+arxiv_2212_13138,STRESS_AUTH_05,challenge_set,2D_false_contradiction_author_protection,Biomedical,pdf,SUPPORTED,CONTRADICTED,False,VERIFIED,E8_FALSE_CONTRADICTION,Predicted CONTRADICTED on SUPPORTED claim (status=VERIFIED); semantic comparison mismatch.
+arxiv_1908_10063,STRESS_UNIT_05,challenge_set,2B_arithmetic_unit_trap,Finance_Economics,pdf,CONTRADICTED,SUPPORTED,True,VERIFIED,E7_FALSE_SUPPORT,Predicted SUPPORTED on CONTRADICTED claim (status=VERIFIED); subtle scope/metric qualifier missed.
+arxiv_2402_12659,STRESS_ACCT_01,challenge_set,2G_negative_delta_sign_trap,Finance_Economics,html,SUPPORTED,CONTRADICTED,True,VERIFIED,E8_FALSE_CONTRADICTION,Predicted CONTRADICTED on SUPPORTED claim (status=VERIFIED); semantic comparison mismatch.

@@ -35,6 +35,7 @@ RUN pip install --upgrade pip && \
 
 COPY --chown=user:user app.py config.py guardrails.py parser.py pipeline.py retrieval.py schemas.py verifier.py ./
 COPY --chown=user:user static/ ./static/
+COPY --chown=user:user precomputed_canonical/ ./precomputed_canonical/
 
 RUN mkdir -p /app/uploads /tmp/hf_cache /tmp/.cache /tmp/matplotlib && \
     chown -R user:user /app /tmp/hf_cache /tmp/.cache /tmp/matplotlib

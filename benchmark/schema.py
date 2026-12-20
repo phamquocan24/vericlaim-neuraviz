@@ -54,5 +54,5 @@ class BenchmarkDataset(BaseModel):
     benchmark_version: str = "stage4_v1.0"
     split: Literal["dev_val", "holdout_locked", "challenge_set", "draft"] = "draft"
     locked_date: Optional[str] = None
-    locked_model_target: str = "gemini-3.5-flash-lite"
+    locked_model_target: str = "gemini-3.1-flash-lite"
     documents: List[BenchmarkDocument] = Field(default_factory=list)

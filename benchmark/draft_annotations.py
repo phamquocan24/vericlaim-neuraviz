@@ -22,7 +22,29 @@ from benchmark.schema import BenchmarkClaim, BenchmarkDataset, BenchmarkDocument
 from parser import parse_document_canonical  # noqa: E402
 from retrieval import retrieve_candidate_tables  # noqa: E402
 
+try:
+    from parser import is_quantitative_table  # type: ignore  # noqa: E402
+except ImportError:  # Fallback if parser.is_quantitative_table is not yet imported
+    _NUM_TOK_FALLBACK_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
+
+    def is_quantitative_table(table) -> bool:  # type: ignore[misc]
+        if len(getattr(table, "rows", [])) < 2:
+            return False
+        non_hdr = [c for c in getattr(table, "cells", []) if not getattr(c, "is_column_header", False)]
+        num_cells = [c for c in non_hdr if _NUM_TOK_FALLBACK_RE.search(getattr(c, "text", "") or "")]
+        if len(num_cells) < 2:
+            return False
+        md = getattr(table, "markdown", "") or ""
+        if "\\displaystyle" in md or "\\frac" in md:
+            return False
+        return True
+
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+_EQUATION_PROSE_RE = re.compile(
+    r"\b(following eq\.?|equation\s+\d+|log-linearize|summing over|theorem\s+\d+|lemma\s+\d+|proof\s+of)\b",
+    re.IGNORECASE,
+)
+_YEAR_RE = re.compile(r"\b(199\d|20[0-3]\d)\b")
 _QUANT_RE = re.compile(
     r"(?:\b\d+(?:\.\d+)?\s*(?:%|pp\b|BLEU|F1|ROUGE|accuracy|AUC|TEDS|EM\b|MMLU|GSM8K|MATH|points?|x\b|×|·\s*10\^))|"
     r"(?:\b(?:achieves?|outperforms?|improves?|reaches?|obtains?|surpasses?|reduces?|increases?|beats?)\b[^.]{0,60}\b\d+(?:\.\d+)?\b)",
@@ -53,6 +75,8 @@ def _extract_slice1_sentences(doc, max_sentences: int = 5) -> List[tuple[str, st
             sent = " ".join(sent.split()).strip()
             if len(sent) < 40 or len(sent) > 360:
                 continue
+            if _EQUATION_PROSE_RE.search(sent):
+                continue
             key = sent.lower()
             if key in seen:
                 continue
@@ -65,15 +89,16 @@ def _extract_slice1_sentences(doc, max_sentences: int = 5) -> List[tuple[str, st
 
 
 def _prefill_cells(doc, claim_text: str) -> List[ExpectedCell]:
-    ranked = retrieve_candidate_tables(doc, claim_text, top_k=1)
+    quant_tables = [t for t in doc.tables if is_quantitative_table(t)]
+    if not quant_tables:
+        return []
+    filtered_doc = doc.model_copy(update={"tables": quant_tables})
+    ranked = retrieve_candidate_tables(filtered_doc, claim_text, top_k=1)
     if not ranked:
         return []
     top = ranked[0]
-    table = next((t for t in doc.tables if t.table_id == top.table_id), None)
+    table = next((t for t in quant_tables if t.table_id == top.table_id), None)
     if table is None or not top.matched_numbers:
-        return []
-    # Skip arXiv HTML LaTeX equation layout tables
-    if "\\displaystyle" in table.markdown or "\\frac" in table.markdown:
         return []
     cells: List[ExpectedCell] = []
     for num_str in top.matched_numbers[:2]:
@@ -95,18 +120,22 @@ def _prefill_cells(doc, claim_text: str) -> List[ExpectedCell]:
 
 
 def _perturb_digit(sentence: str) -> str | None:
-    """Create a minimal 1-number contradiction perturbation (Slice 2A)."""
-    m = _NUM_RE.search(sentence)
-    if not m:
-        return None
-    orig = m.group(1)
-    try:
-        val = float(orig)
-        new_val = round(val + (5.2 if "." in orig else 7), 1 if "." in orig else 0)
-        replacement = f"{new_val:.1f}" if "." in orig else str(int(new_val))
-        return sentence[: m.start(1)] + replacement + sentence[m.end(1) :]
-    except ValueError:
-        return None
+    """Create a minimal 1-number contradiction perturbation (Slice 2A), never mutating years (1990-2039)."""
+    year_spans = {(m.start(), m.end()) for m in _YEAR_RE.finditer(sentence)}
+    for m in _NUM_RE.finditer(sentence):
+        orig = m.group(1)
+        if (m.start(1), m.end(1)) in year_spans:
+            continue
+        if "." not in orig and len(orig) == 4 and 1990 <= int(orig) <= 2039:
+            continue
+        try:
+            val = float(orig)
+            new_val = round(val + (5.2 if "." in orig else 7), 1 if "." in orig else 0)
+            replacement = f"{new_val:.1f}" if "." in orig else str(int(new_val))
+            return sentence[: m.start(1)] + replacement + sentence[m.end(1) :]
+        except ValueError:
+            continue
+    return None
 
 
 def draft_dataset(

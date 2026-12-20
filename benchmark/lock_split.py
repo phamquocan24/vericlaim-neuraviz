@@ -32,17 +32,22 @@ def lock_split(
     ds = BenchmarkDataset.model_validate(json.loads(input_path.read_text(encoding="utf-8")))
     rng = random.Random(seed)
 
-    by_domain: dict[str, List[BenchmarkDocument]] = defaultdict(list)
+    by_stratum: dict[tuple[str, str], List[BenchmarkDocument]] = defaultdict(list)
     for doc in ds.documents:
-        by_domain[doc.domain].append(doc)
+        by_stratum[(doc.domain, doc.format)].append(doc)
 
     dev_docs: List[BenchmarkDocument] = []
     holdout_docs: List[BenchmarkDocument] = []
+    odd_to_dev = False
 
-    for domain in sorted(by_domain.keys()):
-        group = list(by_domain[domain])
+    for stratum in sorted(by_stratum.keys()):
+        group = list(by_stratum[stratum])
         rng.shuffle(group)
-        mid = len(group) // 2
+        if len(group) % 2 == 1:
+            mid = (len(group) + 1) // 2 if odd_to_dev else len(group) // 2
+            odd_to_dev = not odd_to_dev
+        else:
+            mid = len(group) // 2
         dev_docs.extend(group[:mid])
         holdout_docs.extend(group[mid:])
 

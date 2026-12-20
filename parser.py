@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import os
 import re
+import tempfile
 import threading
 import time
 from collections import OrderedDict
@@ -23,12 +25,71 @@ _converter_lock = threading.Lock()
 _converter_instance: Optional["DocumentConverter"] = None
 _parse_cache_lock = threading.Lock()
 _parse_cache: "OrderedDict[str, CanonicalDocument]" = OrderedDict()
-_MAX_PARSE_CACHE = 8
+_MAX_PARSE_CACHE = 24
+
+PRECOMPUTED_DIR = Path(__file__).resolve().parent / "precomputed_canonical"
 
 # Matches flattened PDF scientific notation such as "3.3 · 1018", "2.3 × 1019", "1.5 * 10-4"
 _SCI_NOTATION_RE = re.compile(
     r"(\d+(?:\.\d+)?)\s*([·•×⋅\*])\s*10([+-]?\d{1,2})(?!\d)"
 )
+
+# Matches LaTeXML equation layout tables (<table class="...ltx_equation...">, ltx_eqn_table, ltx_equationgroup)
+_LATEXML_EQ_TABLE_RE = re.compile(
+    r"<table\b[^>]*\bclass\s*=\s*(?:(['\"])[^'\"]*\b(?:ltx_equation|ltx_eqn_table|ltx_equationgroup)\b[^'\"]*\1|\b(?:ltx_equation|ltx_eqn_table|ltx_equationgroup)\b)[^>]*>.*?</table>",
+    re.IGNORECASE | re.DOTALL,
+)
+_NUM_TOKEN_RE = re.compile(r"-?\d+(?:,\d{3})*(?:\.\d+)?")
+_LATEX_MACRO_RE = re.compile(r"\\(?:displaystyle|frac|mathcal|sum|mathbb)\b")
+
+
+def strip_html_equation_tables(html_text: str) -> str:
+    """Remove LaTeXML equation-layout <table> elements before HTML parsing."""
+    if not html_text:
+        return html_text
+    return _LATEXML_EQ_TABLE_RE.sub(" ", html_text)
+
+
+def is_quantitative_table(table: CanonicalTable) -> bool:
+    """Return True only for multi-row tables containing quantitative data (filtering equations/prose)."""
+    if not table.rows or len(table.rows) < 2:
+        return False
+
+    num_cols = max((len(r) for r in table.rows), default=0)
+    if num_cols < 2:
+        return False
+
+    if table.cells:
+        all_non_empty = [(c.text or "").strip() for c in table.cells if (c.text or "").strip()]
+        non_header_texts = [
+            (c.text or "").strip()
+            for c in table.cells
+            if (c.text or "").strip() and c.row_idx >= 1 and not c.is_column_header
+        ]
+    else:
+        all_non_empty = [str(cell).strip() for row in table.rows for cell in row if str(cell).strip()]
+        non_header_texts = [str(cell).strip() for row in table.rows[1:] for cell in row if str(cell).strip()]
+
+    if not all_non_empty:
+        return False
+
+    # Reject tables dominated by LaTeX math macros
+    latex_cells = sum(1 for txt in all_non_empty if _LATEX_MACRO_RE.search(txt))
+    if latex_cells >= 2 or (latex_cells / len(all_non_empty)) >= 0.30:
+        return False
+
+    # Require at least 2 non-header cells containing a numeric token
+    numeric_cells = sum(1 for txt in non_header_texts if _NUM_TOKEN_RE.search(txt))
+    if numeric_cells < 2:
+        return False
+
+    # Reject ultra-wide sparse attention/token matrices
+    if num_cols > 20:
+        fill_ratio = len(all_non_empty) / max(1, len(table.rows) * num_cols)
+        if fill_ratio < 0.35 or numeric_cells < len(table.rows):
+            return False
+
+    return True
 
 
 def repair_scientific_notation(text: str) -> str:
@@ -434,7 +495,7 @@ def _extract_booktabs_tables(page) -> List[List[List[str]]]:
                     col_bounds.append((x0 + c_start, x0 + i))
         if in_col:
             col_bounds.append((x0 + c_start, x0 + width_int))
-        if len(col_bounds) < 2:
+        if len(col_bounds) < 2 or len(col_bounds) > 20:
             continue
 
         grid: List[List[str]] = []
@@ -448,6 +509,18 @@ def _extract_booktabs_tables(page) -> List[List[List[str]]]:
                 )
                 row[best_c] = (row[best_c] + " " + sp["text"]).strip()
             grid.append(row)
+
+        non_empty = [c for row in grid for c in row if c.strip()]
+        data_cells = [c for row in grid[1:] for c in row if c.strip()]
+        numeric_data_cells = sum(1 for c in data_cells if _NUM_TOKEN_RE.search(c))
+        total_slots = max(1, len(grid) * len(col_bounds))
+        fill_ratio = len(non_empty) / total_slots
+        avg_cell_len = sum(len(c) for c in non_empty) / max(1, len(non_empty))
+        if numeric_data_cells < 2:
+            continue
+        if fill_ratio < 0.20 or (len(col_bounds) > 10 and avg_cell_len <= 2.5):
+            continue
+
         tables.append(grid)
     return tables
 
@@ -471,9 +544,14 @@ def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
                     text_parts.append(f"## Page {p_idx}\n{page_txt.strip()}")
 
                 # Prefer strict gridded tables first; fall back to booktabs horizontal-rule geometry
-                extracted_tables = page.extract_tables(
+                raw_extracted = page.extract_tables(
                     {"vertical_strategy": "lines", "horizontal_strategy": "lines"}
                 ) or []
+                extracted_tables = [
+                    tbl
+                    for tbl in raw_extracted
+                    if tbl and len(tbl) >= 2 and 2 <= max((len(r) for r in tbl), default=0) <= 20
+                ]
                 if not extracted_tables:
                     extracted_tables = _extract_booktabs_tables(page)
 
@@ -485,16 +563,21 @@ def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
                         page_no=p_idx,
                         raw_rows=[[c or "" for c in row] for row in raw_tbl],
                     )
-                    if ct is not None:
+                    if ct is not None and is_quantitative_table(ct):
                         tables_data.append(ct)
 
     elif ext in (".html", ".htm"):
         from bs4 import BeautifulSoup
 
-        soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="ignore"), "html.parser")
+        cleaned_html = strip_html_equation_tables(path.read_text(encoding="utf-8", errors="ignore"))
+        soup = BeautifulSoup(cleaned_html, "html.parser")
         for tag in soup(["script", "style", "noscript"]):
             tag.decompose()
-        for tbl in soup.find_all("table"):
+        for tbl in list(soup.find_all("table")):
+            classes = {c.lower() for c in (tbl.get("class") or [])}
+            if classes & {"ltx_equation", "ltx_eqn_table", "ltx_equationgroup"}:
+                tbl.decompose()
+                continue
             cap_tag = tbl.find("caption")
             cap_text = cap_tag.get_text(" ", strip=True) if cap_tag else None
             raw_rows = [
@@ -507,7 +590,7 @@ def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
                 raw_rows=raw_rows,
                 caption=cap_text,
             )
-            if ct is not None:
+            if ct is not None and is_quantitative_table(ct):
                 tables_data.append(ct)
 
         for elem in soup.find_all(["h1", "h2", "h3", "h4", "p"]):
@@ -541,7 +624,7 @@ def _parse_document_lite(file_path: str, t0: float) -> CanonicalDocument:
                 page_no=1,
                 raw_rows=raw_rows,
             )
-            if ct is not None:
+            if ct is not None and is_quantitative_table(ct):
                 tables_data.append(ct)
 
     full_markdown = repair_scientific_notation("\n\n".join(text_parts))
@@ -575,11 +658,62 @@ def get_active_parser_backend() -> str:
     return "docling"
 
 
+def _load_precomputed_canonical(sha256: str, t0: float) -> Optional[CanonicalDocument]:
+    """Load precomputed Docling CanonicalDocument by SHA-256 if indexed under PRECOMPUTED_DIR."""
+    index_path = PRECOMPUTED_DIR / "index.json"
+    if not index_path.is_file():
+        return None
+    try:
+        index_data = json.loads(index_path.read_text(encoding="utf-8"))
+        entries = index_data.get("entries") or {}
+        entry = entries.get(sha256)
+        if not isinstance(entry, dict):
+            return None
+        rel_name = entry.get("canonical_file")
+        if not rel_name:
+            return None
+        precomp_root = PRECOMPUTED_DIR.resolve()
+        canon_path = (precomp_root / rel_name).resolve()
+        if canon_path.parent != precomp_root or not canon_path.is_file():
+            return None
+        doc = CanonicalDocument.model_validate_json(canon_path.read_text(encoding="utf-8"))
+        return doc.model_copy(update={"parse_time_sec": round(time.time() - t0, 3)})
+    except Exception as exc:
+        logger.warning("Failed loading precomputed canonical for sha256=%s: %s", sha256[:12], exc)
+        return None
+
+
+def _store_parse_cache(cache_key: str, canonical_doc: CanonicalDocument) -> None:
+    with _parse_cache_lock:
+        _parse_cache[cache_key] = canonical_doc
+        _parse_cache.move_to_end(cache_key)
+        while len(_parse_cache) > _MAX_PARSE_CACHE:
+            _parse_cache.popitem(last=False)
+
+
 def parse_document_canonical(file_path: str, backend_override: Optional[str] = None) -> CanonicalDocument:
     """Parse PDF/DOCX/HTML into a CanonicalDocument with cell-level provenance."""
     t0 = time.time()
+    sha256 = _file_sha256(file_path)
+
+    # Check precomputed Docling canonical index before lite/docling branching unless backend_override is set
+    if backend_override is None:
+        pre_key = f"precomputed:{sha256}"
+        with _parse_cache_lock:
+            cached_pre = _parse_cache.get(pre_key)
+            if cached_pre is not None:
+                _parse_cache.move_to_end(pre_key)
+                logger.info("Using cached precomputed CanonicalDocument for sha256=%s", sha256[:12])
+                return cached_pre.model_copy(update={"parse_time_sec": round(time.time() - t0, 3)})
+
+        precomputed_doc = _load_precomputed_canonical(sha256, t0)
+        if precomputed_doc is not None:
+            logger.info("Loaded precomputed Docling CanonicalDocument for %s (sha256=%s)", Path(file_path).name, sha256[:12])
+            _store_parse_cache(pre_key, precomputed_doc)
+            return precomputed_doc
+
     backend = backend_override or get_active_parser_backend()
-    file_hash = f"{backend}:{_file_sha256(file_path)}"
+    file_hash = f"{backend}:{sha256}"
     with _parse_cache_lock:
         cached = _parse_cache.get(file_hash)
         if cached is not None:
@@ -590,15 +724,29 @@ def parse_document_canonical(file_path: str, backend_override: Optional[str] = N
     if backend == "lite":
         logger.info("Parsing %s with low-RAM lite backend (pdfplumber/BS4/python-docx)...", Path(file_path).name)
         canonical_doc = _parse_document_lite(file_path, t0)
-        with _parse_cache_lock:
-            _parse_cache[file_hash] = canonical_doc
-            _parse_cache.move_to_end(file_hash)
-            while len(_parse_cache) > _MAX_PARSE_CACHE:
-                _parse_cache.popitem(last=False)
+        _store_parse_cache(file_hash, canonical_doc)
         return canonical_doc
 
     converter = get_converter()
-    result = converter.convert(file_path)
+    src_path = Path(file_path)
+    tmp_html_path: Optional[str] = None
+    try:
+        if src_path.suffix.lower() in (".html", ".htm"):
+            raw_html = src_path.read_text(encoding="utf-8", errors="ignore")
+            stripped_html = strip_html_equation_tables(raw_html)
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".html", delete=False) as tf:
+                tf.write(stripped_html)
+                tmp_html_path = tf.name
+            result = converter.convert(tmp_html_path)
+        else:
+            result = converter.convert(file_path)
+    finally:
+        if tmp_html_path:
+            try:
+                Path(tmp_html_path).unlink(missing_ok=True)
+            except OSError:
+                pass
+
     doc = result.document
 
     num_pages = 1
@@ -609,8 +757,7 @@ def parse_document_canonical(file_path: str, backend_override: Optional[str] = N
         num_pages = 1
 
     tables_data: List[CanonicalTable] = []
-    for idx, table in enumerate(getattr(doc, "tables", [])):
-        table_id = f"Table {idx + 1}"
+    for table in getattr(doc, "tables", []):
         page_no = 1
         bbox = None
         prov = getattr(table, "prov", None)
@@ -639,19 +786,19 @@ def parse_document_canonical(file_path: str, backend_override: Optional[str] = N
 
         headers, row_labels, rows, cells = _extract_table_grid(table, doc, md_table)
 
-        tables_data.append(
-            CanonicalTable(
-                table_id=table_id,
-                page_no=page_no,
-                caption=caption,
-                bbox=bbox,
-                headers=headers,
-                row_labels=row_labels,
-                rows=rows,
-                cells=cells,
-                markdown=md_table,
-            )
+        candidate = CanonicalTable(
+            table_id=f"Table {len(tables_data) + 1}",
+            page_no=page_no,
+            caption=caption,
+            bbox=bbox,
+            headers=headers,
+            row_labels=row_labels,
+            rows=rows,
+            cells=cells,
+            markdown=md_table,
         )
+        if is_quantitative_table(candidate):
+            tables_data.append(candidate)
 
     full_markdown = repair_scientific_notation(doc.export_to_markdown())
     sections = _split_into_sections(full_markdown)
@@ -665,9 +812,5 @@ def parse_document_canonical(file_path: str, backend_override: Optional[str] = N
         sections=sections,
         narrative_text=narrative_text,
     )
-    with _parse_cache_lock:
-        _parse_cache[file_hash] = canonical_doc
-        _parse_cache.move_to_end(file_hash)
-        while len(_parse_cache) > _MAX_PARSE_CACHE:
-            _parse_cache.popitem(last=False)
+    _store_parse_cache(file_hash, canonical_doc)
     return canonical_doc

@@ -1,0 +1,34 @@
+{
+  "schema_version": "stage4_precomputed_v1",
+  "parser_backend": "docling",
+  "entries": {
+    "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697": {
+      "document_id": "arxiv_1706_03762",
+      "filename": "attention_1706_03762.pdf",
+      "canonical_file": "arxiv_1706_03762.canonical.json",
+      "num_pages": 15,
+      "num_tables": 4
+    },
+    "54e14d8230f1b10d2530ecc7294871593d77aa5d7a49af63769ca2ef333e96e8": {
+      "document_id": "arxiv_2305_18290",
+      "filename": "dpo_2305_18290.html",
+      "canonical_file": "arxiv_2305_18290.canonical.json",
+      "num_pages": 1,
+      "num_tables": 6
+    },
+    "0e0ef19db2a0941c12095f54f6232ad6b05bb644633017c0749bf6ded672911d": {
+      "document_id": "arxiv_2402_03300",
+      "filename": "deepseekmath_2402_03300.docx",
+      "canonical_file": "arxiv_2402_03300.canonical.json",
+      "num_pages": 1,
+      "num_tables": 4
+    },
+    "dca847fd9f9f9a1cc431cce0526194045f8a32be9e16afcf7d752367be9f8bf4": {
+      "document_id": "arxiv_2303_17564",
+      "filename": "bloomberggpt_2303_17564.pdf",
+      "canonical_file": "arxiv_2303_17564.canonical.json",
+      "num_pages": 76,
+      "num_tables": 22
+    }
+  }
+}

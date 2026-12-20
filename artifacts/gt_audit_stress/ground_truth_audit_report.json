@@ -1,0 +1,71 @@
+{
+  "stats": {
+    "ground_truth_file": "d:\\NeuraViz AI Challenge\\benchmark\\data\\challenge_set_verifier_stress.json",
+    "split": "challenge_set",
+    "split_mode": "challenge_set",
+    "total_documents": 11,
+    "total_claims": 36,
+    "verdict_distribution": {
+      "CONTRADICTED": 17,
+      "SUPPORTED": 9,
+      "INSUFFICIENT_EVIDENCE": 10
+    },
+    "domain_distribution": {
+      "AI_ML": 17,
+      "Biomedical": 11,
+      "Finance_Economics": 8
+    },
+    "format_distribution": {
+      "pdf": 16,
+      "html": 12,
+      "docx": 8
+    },
+    "slice_distribution": {
+      "challenge_set": 36
+    },
+    "error_count": 0,
+    "warning_count": 5
+  },
+  "issues": [
+    {
+      "severity": "WARN",
+      "code": "POSSIBLE_MISLABELED_INSUFFICIENT_NEAR_CONTRADICTION",
+      "document_id": "arxiv_1810_04805",
+      "claim_id": "STRESS_AMBIG_02",
+      "message": "Labeled INSUFFICIENT_EVIDENCE, but claim value vs Table 6 has near-mismatch [(95.2, 93.7)] (possible real CONTRADICTION like 41.0 vs 41.8!).",
+      "suggestion": "Inspect the table manually — this may be a real CONTRADICTED claim."
+    },
+    {
+      "severity": "WARN",
+      "code": "POSSIBLE_MISLABELED_INSUFFICIENT_NEAR_CONTRADICTION",
+      "document_id": "arxiv_1810_04805",
+      "claim_id": "STRESS_MISS_01",
+      "message": "Labeled INSUFFICIENT_EVIDENCE, but claim value vs Table 1 has near-mismatch [(91.5, 90.4), (91.5, 91.3)] (possible real CONTRADICTION like 41.0 vs 41.8!).",
+      "suggestion": "Inspect the table manually — this may be a real CONTRADICTED claim."
+    },
+    {
+      "severity": "WARN",
+      "code": "EQUATION_OR_JUNK_TABLES_DETECTED",
+      "document_id": "arxiv_2305_18290",
+      "claim_id": "*",
+      "message": "4/6 parsed tables in dpo_2305_18290.html look like non-data/equation wrapper tables (e.g. ['Table 3', 'Table 4', 'Table 5', 'Table 6']).",
+      "suggestion": "Add HTML5 ltx_equation table filtering in parser.py and clear benchmark/cache/."
+    },
+    {
+      "severity": "WARN",
+      "code": "POSSIBLE_MISLABELED_INSUFFICIENT_NEAR_CONTRADICTION",
+      "document_id": "arxiv_2402_10373",
+      "claim_id": "STRESS_AMBIG_04",
+      "message": "Labeled INSUFFICIENT_EVIDENCE, but claim value vs Table 2 has near-mismatch [(59.5, 58.6), (59.5, 60.9)] (possible real CONTRADICTION like 41.0 vs 41.8!).",
+      "suggestion": "Inspect the table manually — this may be a real CONTRADICTED claim."
+    },
+    {
+      "severity": "WARN",
+      "code": "POSSIBLE_MISLABELED_INSUFFICIENT_EXACT_HIT",
+      "document_id": "arxiv_2212_13138",
+      "claim_id": "STRESS_MISS_03",
+      "message": "Labeled INSUFFICIENT_EVIDENCE, but decimal value(s) [1.5] AND matching keywords appear in Table 18 (Page 34).",
+      "suggestion": "Double-check whether this claim is actually SUPPORTED or WEAKLY_SUPPORTED."
+    }
+  ]
+}
