@@ -1,8 +1,9 @@
 # VeriClaim Stage 4 — 3–4 Minute Demo Video Script & Shot List
 
-- **Target Length:** 3:30 – 3:45 (1080p, 30 fps, English narration + subtitles)
+- **Target Length:** 3:00 – 3:45 (1080p, 30 fps, English narration + subtitles)
 - **Locked Benchmark & Demo Model:** `gemini-3.1-flash-lite` (`temperature=0.0`, `Verifier v2.1`)
-- **Hosting:** YouTube Unlisted + Google Drive public view backup
+- **YouTube Demo Link:** https://youtu.be/p83dqbNf6ZU
+- **Google Drive Backup Link:** https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing
 - **Pre-recording Checklist:**
   1. Start local server: `.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000`
   2. Confirm `precomputed_canonical/` is present so *Attention Is All You Need* (`arXiv:1706.03762`) resolves 4/4 tables in `< 0.02s`.

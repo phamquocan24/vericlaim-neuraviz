@@ -1,5 +1,7 @@
 # VeriClaim — Stage 4 Final Summary (NeuraViz AI Challenge 2026–27)
 
+Live Demo: https://vericlaim-neuraviz.onrender.com | Demo Video: https://youtu.be/p83dqbNf6ZU (Backup: https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing)
+
 ## 1. What VeriClaim Does
 VeriClaim is a three-layer scientific evidence-verification architecture (Neural Understanding -> Canonical Evidence -> Deterministic Trust), instantiated in our working Stage 4 Finalist PoC on structured tables across PDF, HTML5, and DOCX manuscripts:
 

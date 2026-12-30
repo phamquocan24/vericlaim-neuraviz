@@ -2,7 +2,8 @@
 
 > **NeuraViz AI Challenge 2026–27 · Stage 4 Finalist**  
 > **Core Architecture:** `Scientific Manuscript → Claim → Canonical 2D Table Grid → Deterministic Python Verification → Traceable Verdict`  
-> **Live Hosted Demo:** [https://vericlaim-neuraviz.onrender.com](https://vericlaim-neuraviz.onrender.com) · **Locked Benchmark Model:** `gemini-3.1-flash-lite` (`temperature=0.0`) · **Tests:** `87/87 pytest passing`
+> **Live Hosted Demo:** [https://vericlaim-neuraviz.onrender.com](https://vericlaim-neuraviz.onrender.com) · **Demo Video:** [YouTube](https://youtu.be/p83dqbNf6ZU) ([Google Drive Backup](https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing))  
+> **Locked Benchmark Model:** `gemini-3.1-flash-lite` (`temperature=0.0`) · **Safeguard Suite:** `87/87 pytest passing`
 
 ---
 
@@ -200,5 +201,5 @@ Open **`http://127.0.0.1:8000`** in Chrome or Edge.
 - **Final Technical Report (PDF, 10 pages):** [deliverables/report/VeriClaim_Stage4_Final_Report.pdf](deliverables/report/VeriClaim_Stage4_Final_Report.pdf)
 - **Finalist Pitch Deck (PDF, 12 slides 16:9):** [deliverables/deck/VeriClaim_Stage4_Pitch_Deck.pdf](deliverables/deck/VeriClaim_Stage4_Pitch_Deck.pdf)
 - **Evaluation & Reproducibility Appendix (PDF, 5 pages):** [deliverables/appendix/VeriClaim_Stage4_Evaluation_Appendix.pdf](deliverables/appendix/VeriClaim_Stage4_Evaluation_Appendix.pdf)
-- **Demo Video Script & Subtitles:** [deliverables/demo_video_script.md](deliverables/demo_video_script.md) · [deliverables/demo_subtitles.srt](deliverables/demo_subtitles.srt)
+- **Demo Video (3 min 1080p):** [YouTube](https://youtu.be/p83dqbNf6ZU) · [Google Drive Backup](https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing) · [deliverables/demo_video_script.md](deliverables/demo_video_script.md) · [deliverables/demo_subtitles.srt](deliverables/demo_subtitles.srt)
 - **Submission Checklist:** [deliverables/SUBMISSION_CHECKLIST.md](deliverables/SUBMISSION_CHECKLIST.md)

@@ -832,8 +832,9 @@ def build_report_html(
   <h1>VeriClaim: Evidence-Grounded Scientific Claim Auditing</h1>
   <p class="sub">Separating Neural Claim Understanding from Deterministic Programmatic Evidence Verification</p>
   <div class="meta">
-    <span><b>Live Demo:</b> https://vericlaim-neuraviz.onrender.com</span>
-    <span><b>Repository:</b> github.com/phamquocan24/vericlaim-neuraviz</span>
+    <span><b>Live Demo:</b> <a href="https://vericlaim-neuraviz.onrender.com" style="color:#6ee7b7;text-decoration:none;">vericlaim-neuraviz.onrender.com</a></span>
+    <span><b>Demo Video:</b> <a href="https://youtu.be/p83dqbNf6ZU" style="color:#6ee7b7;text-decoration:none;">youtu.be/p83dqbNf6ZU</a> (<a href="https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing" style="color:#cbd5e1;">Drive Backup</a>)</span>
+    <span><b>Repository:</b> <a href="https://github.com/phamquocan24/vericlaim-neuraviz" style="color:#cbd5e1;text-decoration:none;">github.com/phamquocan24/vericlaim-neuraviz</a></span>
     <span><b>Locked Benchmark Model:</b> {_esc(model_id)} (temperature=0.0)</span>
     <span><b>Holdout:</b> N={total_n} claims ({num_docs} papers) + N={stress_n} Verifier Stress Set</span>
     <span><b>Safeguard Suite:</b> {pytest_count}/{pytest_count} pytest passing</span>
@@ -1186,7 +1187,7 @@ def build_deck_html(
             "VeriClaim: LLM Reasons, Python Verifies, Humans Decide",
             f"""<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;">{FUTURE_GRAPH_SVG}</div>
             <div class="cols3" style="margin-top:10px;">
-              <div class="box"><h3>Live Hosted Demo</h3><p><b>vericlaim-neuraviz.onrender.com</b><br/>Instant pre-cached showcase + custom uploads</p></div>
+              <div class="box"><h3>Live Demo &amp; Video</h3><p><b>vericlaim-neuraviz.onrender.com</b><br/>Video: <b>youtu.be/p83dqbNf6ZU</b> (<a href="https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing" style="color:#6ee7b7;">Drive</a>)</p></div>
               <div class="box"><h3>Reproducible Repository</h3><p><b>github.com/phamquocan24/vericlaim-neuraviz</b><br/>SHA-256 locked holdout &amp; {pytest_count}/{pytest_count} pytest</p></div>
               <div class="box"><h3>Canonical Evidence Graph</h3><p>Extend figures, code &amp; datasets into the exact same deterministic trust layer.</p></div>
             </div>""",
@@ -1239,6 +1240,7 @@ def build_appendix_html(
   <p class="sub">22-Paper Open-Access Corpus, Ground-Truth Audit Gates, Full Confusion Matrices, E1–E10 Log &amp; Exact CLI Reproduction</p>
   <div class="meta">
     <span><b>Locked Model:</b> {_esc(model_id)} (temperature=0.0, fallback disabled)</span>
+    <span><b>Demo Video:</b> <a href="https://youtu.be/p83dqbNf6ZU" style="color:#6ee7b7;text-decoration:none;">youtu.be/p83dqbNf6ZU</a> (<a href="https://drive.google.com/file/d/1R19DH6wcpjj0bvS03Jj0kQnTRYTz7x7o/view?usp=sharing" style="color:#cbd5e1;">Drive</a>)</span>
     <span><b>Splits:</b> Holdout N={total_n} &bull; Stress Set N={stress_n}</span>
     <span><b>GT Audit Status:</b> 0 Errors (Holdout, Dev/Val &amp; Verifier Stress Set)</span>
     <span><b>Automated Regression Suite:</b> {pytest_count}/{pytest_count} pytest passing</span>

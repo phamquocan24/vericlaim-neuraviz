@@ -17,9 +17,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Runtime uploads & temporary evaluation files
+# Runtime uploads & temporary evaluation/recording files
 uploads/
 *.log
+*.mp4
 
 # OS / IDE
 .DS_Store
